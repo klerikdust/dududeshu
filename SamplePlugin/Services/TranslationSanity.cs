@@ -79,6 +79,24 @@ internal static class TranslationSanity
         return decoded.Trim();
     }
 
+    // Google writes a long vowel mark (ー) as a combining macron on the space after
+    // the vowel: "Konbanwa ̄", "Iki ma ̄ su". Moved onto the vowel it lengthens, those
+    // read "Konbanwā" and "Iki mā su"; one after anything else is dropped.
+    private static readonly Regex DetachedMacron = new(@"([AEIOUaeiou])\s*̄", RegexOptions.CultureInvariant);
+    private static readonly Regex StrayMacron = new(@"\s*̄", RegexOptions.CultureInvariant);
+    private static readonly Regex Spaces = new(@"\s{2,}", RegexOptions.CultureInvariant);
+
+    /// <summary><see cref="Normalize"/>, plus Google's long vowel marks put back on their vowels.</summary>
+    public static string NormalizeRomanization(string? text)
+    {
+        var normalized = Normalize(text);
+        if (!normalized.Contains('̄'))
+            return normalized;
+
+        normalized = DetachedMacron.Replace(normalized, "$1̄").Normalize(System.Text.NormalizationForm.FormC);
+        return Spaces.Replace(StrayMacron.Replace(normalized, string.Empty), " ").Trim();
+    }
+
     /// <summary>
     /// True when the text looks like markup or API plumbing rather than a
     /// translation. Blank input is not suspect — callers treat empty as its own

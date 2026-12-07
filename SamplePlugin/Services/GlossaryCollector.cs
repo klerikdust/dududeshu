@@ -54,6 +54,7 @@ public sealed class GlossaryCollector : IDisposable
     private Dictionary<string, CollectedLine> lines = new(StringComparer.Ordinal);
     private HashSet<string> dismissed = new(StringComparer.Ordinal);
     private bool dirty;
+    private int version;
 
     public GlossaryCollector(string configDirectory, Func<FfxivGlossary> glossary)
     {
@@ -72,6 +73,16 @@ public sealed class GlossaryCollector : IDisposable
     public int Count
     {
         get { lock (gate) return lines.Count; }
+    }
+
+    /// <summary>Goes up on every change to the lines, so a cache built from a snapshot knows when it's stale.</summary>
+    public int Version => Volatile.Read(ref version);
+
+    // Called under the gate whenever the lines change.
+    private void Changed()
+    {
+        dirty = true;
+        Interlocked.Increment(ref version);
     }
 
     /// <summary>
@@ -112,7 +123,7 @@ public sealed class GlossaryCollector : IDisposable
                 line.TranslationLang = translationLang;
             }
 
-            dirty = true;
+            Changed();
         }
     }
 
@@ -137,7 +148,7 @@ public sealed class GlossaryCollector : IDisposable
         lock (gate)
         {
             if (lines.Remove(FfxivGlossary.KeyOf(japanese)))
-                dirty = true;
+                Changed();
         }
         Flush();
     }
@@ -150,18 +161,7 @@ public sealed class GlossaryCollector : IDisposable
         {
             lines.Remove(key);
             dismissed.Add(key);
-            dirty = true;
-        }
-        Flush();
-    }
-
-    /// <summary>Forgets every collected line. Dismissed lines stay dismissed.</summary>
-    public void Clear()
-    {
-        lock (gate)
-        {
-            lines.Clear();
-            dirty = true;
+            Changed();
         }
         Flush();
     }
@@ -175,7 +175,7 @@ public sealed class GlossaryCollector : IDisposable
             foreach (var key in lines.Where(p => current.Knows(p.Value.Japanese)).Select(p => p.Key).ToList())
             {
                 lines.Remove(key);
-                dirty = true;
+                Changed();
             }
         }
         Flush();

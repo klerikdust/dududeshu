@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,8 +12,10 @@ using Dalamud.IoC;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
+using Glasswork.Dalamud;
 using SamplePlugin.Services;
 using SamplePlugin.Windows;
+using SamplePlugin.Windows.Shell;
 
 namespace SamplePlugin;
 
@@ -35,15 +38,27 @@ public sealed class Plugin : IDalamudPlugin
     public Configuration Configuration { get; }
     public WindowSystem WindowSystem { get; } = new("DuduBook");
 
-    private readonly ConfigWindow configWindow;
-    private readonly GlossaryReviewWindow reviewWindow;
+    /// <summary>Glasswork's link to Dalamud: the Look, fonts and glass the app window draws with.</summary>
+    public GlassworkHost GlassworkHost { get; }
+
+    private readonly AppWindow appWindow;
     private readonly Translator translator;
     private readonly PartyFinderContextMenu partyFinderContextMenu;
     private readonly CancellationTokenSource cts = new();
 
-    // Swapped whole when the user approves a glossary entry; readers on
-    // translation threads always see one complete glossary.
-    private volatile FfxivGlossary glossary;
+    // The Verified source alone: what /jp's Verified step looks up.
+    private readonly FfxivGlossary verifiedGlossary;
+    // Verified with Personal on top, whatever the settings: the lines the collector
+    // treats as known. Swapped whole when the user's entries change.
+    private volatile FfxivGlossary knownGlossary;
+    // What translations use: the sources the player turned on, the higher one
+    // winning a line both have. Rebuilt on first use after the settings or the
+    // user's entries change; readers on translation threads see one whole glossary.
+    private volatile ActiveGlossary activeGlossary = new(null, FfxivGlossary.Empty);
+    private int userGlossaryVersion;
+    private volatile NativeLineCache nativeLines = new(-1, NativeLineMatcher.Empty);
+    private volatile IReadOnlyList<NativeLineMatcher.Line>? shippedNativeLines;
+    private volatile IReadOnlyList<GlossaryRow>? verifiedRows;
     private long userGlossaryCheckedAt;
 
     private static readonly TimeSpan UserGlossaryCheckInterval = TimeSpan.FromSeconds(2);
@@ -54,11 +69,52 @@ public sealed class Plugin : IDalamudPlugin
         get
         {
             RefreshUserGlossary();
-            return glossary;
+            var settings = new GlossarySettings(Configuration.UseFfxivGlossary, Configuration.UsePersonalGlossary,
+                                                Configuration.PersonalBeforeVerified(), Volatile.Read(ref userGlossaryVersion));
+            var current = activeGlossary;
+            if (current.Settings == settings)
+                return current.Glossary;
+
+            var composed = ComposeGlossary(settings);
+            activeGlossary = new ActiveGlossary(settings, composed);
+            return composed;
         }
     }
 
-    public string DuduImagePath { get; }
+    /// <summary>The number of entries in the shipped glossary, for the settings page.</summary>
+    public int VerifiedGlossaryCount => verifiedGlossary.Count;
+
+    /// <summary>The number of native lines that ship with the plugin, for the settings page.</summary>
+    public int SharedNativeLineCount => ShippedNativeLines().Count;
+
+    /// <summary>
+    /// Changes when the player changes what the Dictionary page lists: their own entries
+    /// (hand edits to user_glossary.json included) or the source order. The collection
+    /// has its own <see cref="GlossaryCollector.Version"/>.
+    /// </summary>
+    public string DictionaryEditsKey()
+    {
+        RefreshUserGlossary();
+        return $"{Volatile.Read(ref userGlossaryVersion)}|{string.Join(",", Configuration.GlossaryOrder())}";
+    }
+
+    /// <summary>
+    /// Personal, Verified and Collected merged into one list for the Dictionary page, in
+    /// the player's source order, whether or not a source is switched on for translating.
+    /// Safe off the draw thread.
+    /// </summary>
+    public IReadOnlyList<DictionaryEntry> BuildDictionary() =>
+        GlossaryDictionary.Build(Configuration.GlossaryOrder(), VerifiedRows(), UserGlossary.Snapshot(), NativeLines().Lines);
+
+    // Read once: the shipped file doesn't change while the plugin runs.
+    private IReadOnlyList<GlossaryRow> VerifiedRows()
+    {
+        if (verifiedRows != null)
+            return verifiedRows;
+        using var stream = FfxivGlossary.OpenEmbedded();
+        return verifiedRows = FfxivGlossary.ReadRows(stream);
+    }
+
     public Translator Translator => translator;
     public CancellationToken Token => cts.Token;
     public UserGlossary UserGlossary { get; }
@@ -70,18 +126,16 @@ public sealed class Plugin : IDalamudPlugin
         if (Configuration.Migrate())
             Configuration.Save();
 
-        DuduImagePath = System.IO.Path.Combine(
-            PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty, "dudu.png");
-
         translator = new Translator();
         var configDirectory = PluginInterface.GetPluginConfigDirectory();
         UserGlossary = new UserGlossary(configDirectory);
-        glossary = LoadGlossary(UserGlossary);
-        Collector = new GlossaryCollector(configDirectory, () => glossary);
-        configWindow = new ConfigWindow(this);
-        reviewWindow = new GlossaryReviewWindow(this);
-        WindowSystem.AddWindow(configWindow);
-        WindowSystem.AddWindow(reviewWindow);
+        verifiedGlossary = LoadBuiltInGlossary();
+        knownGlossary = LoadGlossary(UserGlossary);
+        Collector = new GlossaryCollector(configDirectory, () => knownGlossary);
+        GlassworkHost = new GlassworkHost(PluginInterface, Log);
+        Theme.Apply(GlassworkHost);
+        appWindow = new AppWindow(this);
+        WindowSystem.AddWindow(appWindow);
         partyFinderContextMenu = new PartyFinderContextMenu(
             Configuration, translator, () => Glossary, ContextMenu, Framework, ChatGui, Log, cts.Token);
 
@@ -108,9 +162,9 @@ public sealed class Plugin : IDalamudPlugin
             HelpMessage = "Translate the rest of the line into English and copy it to the clipboard.",
         });
 
-        PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
+        PluginInterface.UiBuilder.Draw += OnDraw;
         PluginInterface.UiBuilder.OpenConfigUi += ToggleConfigUi;
-        PluginInterface.UiBuilder.OpenMainUi += ToggleConfigUi;
+        PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
 
         ChatGui.ChatMessage += OnChatMessage;
     }
@@ -118,13 +172,14 @@ public sealed class Plugin : IDalamudPlugin
     public void Dispose()
     {
         ChatGui.ChatMessage -= OnChatMessage;
-        PluginInterface.UiBuilder.Draw -= WindowSystem.Draw;
+        // Unhook drawing before the host goes, so no glass callback outlives it.
+        PluginInterface.UiBuilder.Draw -= OnDraw;
         PluginInterface.UiBuilder.OpenConfigUi -= ToggleConfigUi;
-        PluginInterface.UiBuilder.OpenMainUi -= ToggleConfigUi;
+        PluginInterface.UiBuilder.OpenMainUi -= ToggleMainUi;
 
         WindowSystem.RemoveAllWindows();
-        configWindow.Dispose();
-        reviewWindow.Dispose();
+        appWindow.Dispose();
+        GlassworkHost.Dispose();
 
         CommandManager.RemoveHandler(CommandNames[0]);
         for (var i = 1; i < CommandNames.Length; i++)
@@ -140,14 +195,24 @@ public sealed class Plugin : IDalamudPlugin
         translator.Dispose();
     }
 
-    public void ToggleConfigUi() => configWindow.Toggle();
+    public void ToggleConfigUi() => appWindow.TogglePage(AppWindow.Page.Settings);
 
-    public void ToggleReviewUi() => reviewWindow.Toggle();
+    public void ToggleMainUi() => appWindow.Toggle();
+
+    // Glasswork's widgets read the frame the host opens, so every window draws between its begin and end.
+    private void OnDraw()
+    {
+        Theme.SyncTextScale(GlassworkHost, PluginInterface.UiBuilder.DefaultFontSpec.SizePx);
+        GlassworkHost.BeginFrame();
+        WindowSystem.Draw();
+        GlassworkHost.EndFrame();
+    }
 
     /// <summary>Rebuilds the glossary after the user's own entries changed.</summary>
     public void ReloadGlossary()
     {
-        glossary = LoadGlossary(UserGlossary);
+        knownGlossary = LoadGlossary(UserGlossary);
+        Interlocked.Increment(ref userGlossaryVersion);
         Collector.Prune();
     }
 
@@ -167,7 +232,7 @@ public sealed class Plugin : IDalamudPlugin
         }
     }
 
-    private void OnCommand(string command, string args) => ToggleConfigUi();
+    private void OnCommand(string command, string args) => ToggleMainUi();
 
     private void OnTranslateAndCopy(string command, string args)
     {
@@ -190,39 +255,79 @@ public sealed class Plugin : IDalamudPlugin
         // "en" for any Latin-script text, so /jp on Indonesian/Spanish/etc. would
         // be sent as sl=en and produce garbage. gtx accepts sl=auto and returns
         // the detected language in the response, which we surface in the echo.
-        var useGlossary = Configuration.UseFfxivGlossary;
+        var useGlossary = Configuration.UsesGlossary();
+        // /jp tries the sources the player turned on, in their order; Google is the last resort.
+        var sources = IsJapanese(target)
+            ? Configuration.GlossaryOrder().Where(Configuration.Uses).ToArray()
+            : [];
+        // /jp reads the game's job abbreviations as the jobs they name, as typed in
+        // capitals only: "PLD, can you stop?" is looked up as "Paladin, can you stop?".
+        var input = IsJapanese(target) ? verifiedGlossary.ExpandAbbreviations(text) : text;
         var ct = cts.Token;
         _ = Task.Run(async () =>
         {
             try
             {
                 RefreshUserGlossary();
+                if (input != text)
+                    Log.Debug($"[dudu的書] {command} abbreviations: '{text}' → '{input}'");
 
-                // /jp looks for an exact line first: your own entries, then the
-                // built-in phrases. A match is used as-is and never reaches Google.
-                string? translated;
-                string detectedSource;
-                (string Japanese, string Lang)? exact = null;
-                var from = string.Empty;
-                if (IsJapanese(target))
+                // Google's wording, asked for at most once: Collected compares
+                // against it, and it is what's copied when every source misses.
+                (string? Text, string Source)? google = null;
+                async Task<(string? Text, string Source)> Google() =>
+                    google ??= await TranslateForCopyAsync(input, target, useGlossary, ct).ConfigureAwait(false);
+
+                string? translated = null;
+                var detectedSource = string.Empty;
+                GlossarySource? from = null;
+                foreach (var source in sources)
                 {
-                    if ((exact = UserGlossary.ToJapanese(text)) != null)
-                        from = "your glossary";
-                    else if ((exact = Glossary.ToJapanese(text)) != null)
-                        from = "FFXIV glossary";
+                    switch (source)
+                    {
+                        // Personal and Verified take exact lines only, used as they are.
+                        case GlossarySource.Personal when UserGlossary.ToJapanese(input) is { } personal:
+                            (translated, detectedSource) = personal;
+                            break;
+                        case GlossarySource.Verified when verifiedGlossary.ToJapanese(input) is { } verified:
+                            (translated, detectedSource) = verified;
+                            break;
+                        // Collected swaps Google's wording for a line players said that means the same.
+                        case GlossarySource.Collected:
+                        {
+                            var (wording, language) = await Google().ConfigureAwait(false);
+                            if (!string.IsNullOrWhiteSpace(wording) && !IsJapanese(language) &&
+                                await FindNativeLineAsync(input, language, wording, ct).ConfigureAwait(false) is { } line)
+                            {
+                                Log.Debug($"[dudu的書] {command}: native line said by {line.Players} player(s)");
+                                translated = line.Japanese;
+                                detectedSource = language;
+                            }
+
+                            break;
+                        }
+                    }
+
+                    if (translated != null)
+                    {
+                        from = source;
+                        break;
+                    }
                 }
 
-                if (exact is { } hit)
+                if (from is { } used)
                 {
-                    Log.Debug($"[dudu的書] {command} from {from}: '{hit.Japanese}'");
-                    translated = hit.Japanese;
-                    detectedSource = hit.Lang;
+                    // A job on its own is someone being called: ナイトさん.
+                    if (used != GlossarySource.Collected && verifiedGlossary.IsJob(translated!))
+                        translated += "さん";
+                    Log.Debug($"[dudu的書] {command} from {used}: '{translated}' (Google: '{google?.Text}')");
                 }
+                // No source knows the whole line: they answer for the parts they know, Google for the rest.
+                else if (sources.Length > 0 && LanguageDetector.Detect(input) != "ja" &&
+                         await TranslatePartsAsync(input, sources, useGlossary, ct).ConfigureAwait(false) is { } parts)
+                    (translated, detectedSource) = parts;
                 else
-                {
-                    (translated, detectedSource) = await TranslateForCopyAsync(text, target, useGlossary, ct)
-                                                       .ConfigureAwait(false);
-                }
+                    (translated, detectedSource) = await Google().ConfigureAwait(false);
 
                 if (string.IsNullOrWhiteSpace(translated))
                 {
@@ -238,12 +343,12 @@ public sealed class Plugin : IDalamudPlugin
                 // appended to the echo preview only, never to what we copy.
                 var copied = TryCopyToClipboard(translated);
 
-                // Romanize the translated target text for the echo preview only
-                // (e.g. /jp -> romaji, /zh -> pinyin), gated on the same toggles
-                // the inbound pipeline uses. dt=rm romanizes the source, so we
-                // need a separate RomanizeAsync pass against the target text.
+                // Romanize the translated target text for the echo preview only.
+                // /jp always gets romaji, so you can check how a line sounds before
+                // you paste it; /zh's pinyin follows the Show pinyin toggle. dt=rm
+                // romanizes the source, so this is a separate pass on the target text.
                 var translit = string.Empty;
-                if (ShouldShowTransliterationFor(target) &&
+                if ((IsJapanese(target) || ShouldShowTransliterationFor(target)) &&
                     LanguageDetector.NeedsTransliteration(target))
                 {
                     translit = await translator.RomanizeAsync(translated, target, ct)
@@ -261,21 +366,18 @@ public sealed class Plugin : IDalamudPlugin
                     var detectedTag = string.IsNullOrWhiteSpace(detectedSource)
                         ? string.Empty
                         : LanguageTag(detectedSource);
-                    var directionTag = string.IsNullOrEmpty(detectedTag)
-                        ? $"[{LanguageTag(target)}] "
-                        : $"[{detectedTag}->{LanguageTag(target)}] ";
+                    var direction = string.IsNullOrEmpty(detectedTag)
+                        ? $"[{LanguageTag(target)}]"
+                        : $"[{detectedTag}→{LanguageTag(target)}]";
 
-                    var previewBody = string.IsNullOrWhiteSpace(translit)
-                        ? translated
-                        : $"{translated} ({translit})";
-
+                    // The prefix, the direction and the line: the first two stay in the Echo
+                    // colour, so the translation and its reading, in brackets after it, stand out.
+                    var line = string.IsNullOrWhiteSpace(translit) ? translated : $"{translated} ({translit})";
                     var preview = new SeStringBuilder()
-                        .AddUiForeground(T("clipboard.prefix"), 52)
-                        .AddUiForeground(directionTag, 45)
-                        .AddText(T("clipboard.copied"))
-                        .AddUiForeground(previewBody, 60)
-                        .Build();
-                    ChatGui.Print(new XivChatEntry { Type = XivChatType.Echo, Message = preview });
+                        .AddText($"{T("clipboard.prefix")}{direction} ")
+                        .AddUiForeground(line, TranslationColor);
+
+                    ChatGui.Print(new XivChatEntry { Type = XivChatType.Echo, Message = preview.Build() });
                 });
             }
             catch (OperationCanceledException) { }
@@ -287,6 +389,9 @@ public sealed class Plugin : IDalamudPlugin
     }
 
     private string T(string key) => Localization.Get(Configuration.UiLanguage, key);
+
+    // UIColor row for the translation in the /jp /zh /en echo (#FFFF66, a yellow).
+    private const ushort TranslationColor = 25;
 
     private async Task<(string? Translated, string DetectedSource)> TranslateForCopyAsync(
         string text, string target, bool useGlossary, CancellationToken ct)
@@ -317,6 +422,97 @@ public sealed class Plugin : IDalamudPlugin
         return (translated, detectedSource);
     }
 
+    /// <summary>
+    /// /jp built from the parts of <paramref name="text"/> the sources know (in the
+    /// player's order), with Google translating the rest; null when they know no part,
+    /// or Google lost a stand-in, so the caller translates the plain line.
+    /// </summary>
+    private async Task<(string Translated, string DetectedSource)?> TranslatePartsAsync(
+        string text, GlossarySource[] order, bool useGlossary, CancellationToken ct)
+    {
+        var references = order.Select(source => source switch
+        {
+            GlossarySource.Personal => new ReferenceSpans.Source("Personal", UserGlossary.Lookup, UserGlossary.LookupTerm),
+            GlossarySource.Verified => new ReferenceSpans.Source("Verified", verifiedGlossary.Lookup, verifiedGlossary.LookupTerm),
+            _ => new ReferenceSpans.Source("Collected", CollectedLine, null),
+        }).ToList();
+
+        var result = await ReferenceSpans.TranslateAsync(text, references, async part =>
+        {
+            var (translated, detected) = await TranslateForCopyAsync(part, "ja", useGlossary, ct).ConfigureAwait(false);
+            return (translated, detected);
+        }, verifiedGlossary.IsJob).ConfigureAwait(false);
+        if (result == null)
+            return null;
+
+        Log.Debug($"[dudu的書] /jp from parts: {string.Join("; ", result.Matched)} → '{result.Japanese}'");
+        return (result.Japanese, result.Lang);
+    }
+
+    /// <summary>A collected line whose checked English is exactly <paramref name="text"/>, as a whole-line reference.</summary>
+    private ReferenceHit? CollectedLine(string text) =>
+        NativeLines().FindExact(text) is { } line ? new ReferenceHit(line.Japanese, "en", false) : null;
+
+    /// <summary>
+    /// A collected native line that means what <paramref name="text"/> says, or null.
+    /// The lines were read into English when collected, so the text is compared in
+    /// English too: as typed when it is English, through Google otherwise.
+    /// </summary>
+    private async Task<NativeLineMatcher.Match?> FindNativeLineAsync(
+        string text, string detectedSource, string googleJapanese, CancellationToken ct)
+    {
+        var matcher = NativeLines();
+        if (matcher.Count == 0)
+            return null;
+
+        var english = text;
+        if (!detectedSource.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+        {
+            var source = string.IsNullOrWhiteSpace(detectedSource) ? "auto" : detectedSource;
+            english = (await translator.TranslateAsync(text, source, "en", false, ct).ConfigureAwait(false))?.Translated;
+            if (string.IsNullOrWhiteSpace(english))
+                return null;
+        }
+
+        return matcher.Find(english, googleJapanese);
+    }
+
+    /// <summary>
+    /// The matcher over the shipped lines and the user's own collection, rebuilt only
+    /// after the collection changed. Shipped lines go first: their English was checked.
+    /// </summary>
+    private NativeLineMatcher NativeLines()
+    {
+        var version = Collector.Version;
+        var cache = nativeLines;
+        if (cache.Version == version)
+            return cache.Matcher;
+
+        var matcher = NativeLineMatcher.Build(
+            ShippedNativeLines().Concat(NativeLineMatcher.FromCollected(Collector.Snapshot())));
+        nativeLines = new NativeLineCache(version, matcher);
+        return matcher;
+    }
+
+    private IReadOnlyList<NativeLineMatcher.Line> ShippedNativeLines()
+    {
+        if (shippedNativeLines != null)
+            return shippedNativeLines;
+        try
+        {
+            shippedNativeLines = NativeLineMatcher.LoadShipped();
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[dudu的書] shipped native lines unavailable: {ex.Message}");
+            shippedNativeLines = Array.Empty<NativeLineMatcher.Line>();
+        }
+
+        return shippedNativeLines;
+    }
+
+    private sealed record NativeLineCache(int Version, NativeLineMatcher Matcher);
+
     private static string ResolveDetectedSource(
         string text, string googleSource, out bool sourceCorrected)
     {
@@ -344,6 +540,38 @@ public sealed class Plugin : IDalamudPlugin
 
     private static bool IsJapanese(string lang) =>
         string.Equals(lang, "ja", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The glossary made of the sources in <paramref name="settings"/>. Where Personal
+    /// and Verified both have an entry for a line, the one ranked higher wins and takes
+    /// any language it leaves blank from the other.
+    /// </summary>
+    private FfxivGlossary ComposeGlossary(GlossarySettings settings)
+    {
+        if (!settings.Personal || UserGlossary.Count == 0)
+            return settings.Verified ? verifiedGlossary : FfxivGlossary.Empty;
+
+        try
+        {
+            using var personal = UserGlossary.ToStream();
+            if (!settings.Verified)
+                return FfxivGlossary.Parse(personal);
+
+            // Parse lays the second glossary over the first.
+            using var verified = FfxivGlossary.OpenEmbedded();
+            return settings.PersonalFirst ? FfxivGlossary.Parse(verified, personal) : FfxivGlossary.Parse(personal, verified);
+        }
+        catch (Exception ex)
+        {
+            // A bad user entry must not take the built-in glossary down with it.
+            Log.Warning($"[dudu的書] your glossary entries could not be applied: {ex.Message}");
+            return settings.Verified ? verifiedGlossary : FfxivGlossary.Empty;
+        }
+    }
+
+    private readonly record struct GlossarySettings(bool Verified, bool Personal, bool PersonalFirst, int UserVersion);
+
+    private sealed record ActiveGlossary(GlossarySettings? Settings, FfxivGlossary Glossary);
 
     private static FfxivGlossary LoadGlossary(UserGlossary userGlossary)
     {
@@ -464,7 +692,7 @@ public sealed class Plugin : IDalamudPlugin
         var capturedEnabledSources = enabledSources;
         var capturedShowRomaji = showRomaji;
         var capturedShowPinyin = showPinyin;
-        var capturedUseGlossary = Configuration.UseFfxivGlossary;
+        var capturedUseGlossary = Configuration.UsesGlossary();
         // Decided here: ObjectTable may only be read on the framework thread.
         var capturedCollect = Configuration.CollectGlossaryCandidates && !IsLocalPlayer(senderName);
         var ct = cts.Token;
@@ -699,8 +927,9 @@ public sealed class Plugin : IDalamudPlugin
 
     private static bool LooksLikeOurEcho(string senderName, string text)
     {
-        // Our Echo-channel output prefixes the body with "[XX] Sender: ...".
-        if (StartsWithLangTag(text)) return true;
+        // Our Echo-channel output prefixes the body with "[XX] Sender: ...", and
+        // /jp /zh /en print "[EN→JP][Personal] line"; errors start with "[dudu的書]".
+        if (StartsWithLangTag(text) || text.StartsWith("[dudu的書]", StringComparison.Ordinal)) return true;
 
         // Our source-channel output puts "[XX] Sender" into the Name slot,
         // so the sanitised sender we extracted will start with "[XX]".
@@ -709,13 +938,22 @@ public sealed class Plugin : IDalamudPlugin
         return false;
     }
 
+    /// <summary>Whether <paramref name="s"/> opens with one of our tags: a language code ([EN]) or a direction ([EN→JP]), always uppercase Latin, so a player's [笑] or [raid] still gets translated.</summary>
     private static bool StartsWithLangTag(string s)
     {
         if (string.IsNullOrEmpty(s) || s[0] != '[') return false;
         var close = s.IndexOf(']');
-        if (close < 2 || close > 5) return false; // [XX] or [XYZ]
-        for (var i = 1; i < close; i++)
-            if (!char.IsLetter(s[i])) return false;
+        if (close < 2 || close > 10) return false;
+        var inner = s.AsSpan(1, close - 1);
+        var arrow = inner.IndexOf('→');
+        return arrow < 0 ? IsLangCode(inner) : IsLangCode(inner[..arrow]) && IsLangCode(inner[(arrow + 1)..]);
+    }
+
+    private static bool IsLangCode(ReadOnlySpan<char> code)
+    {
+        if (code.Length is < 1 or > 4) return false;
+        foreach (var c in code)
+            if (!char.IsAsciiLetterUpper(c)) return false;
         return true;
     }
 

@@ -1,7 +1,7 @@
-"""Merge a user's exported glossary into the shipped one.
+"""Merge a user's Personal glossary into the shipped one.
 
-In the review window, "Copy my glossary (JSON)" puts the user's entries on the
-clipboard. This script folds them into Data/ffxiv_jp_glossary.json:
+A player's Personal entries live in user_glossary.json in their plugin config
+folder. This script folds them into Data/ffxiv_jp_glossary.json:
 
   * An entry with the same Japanese as a built-in one is updated in place:
     the user's renderings win, any language they left blank keeps the
@@ -22,8 +22,8 @@ clipboard. This script folds them into Data/ffxiv_jp_glossary.json:
 trailing segment breaks (! 。 ~ …) ignored, but not '?'.
 
 Usage (from the repo root):
-  python tools/merge_glossary.py                 # read the export from the clipboard
-  python tools/merge_glossary.py export.json     # or from a file ('-' for stdin)
+  python tools/merge_glossary.py user_glossary.json  # from a file ('-' for stdin)
+  python tools/merge_glossary.py                     # or the same JSON from the clipboard
   python tools/merge_glossary.py --dry-run       # show what would change, write nothing
 
 Review the printed changes (and `git diff Data/`) before committing.
@@ -44,7 +44,7 @@ REPO = Path(__file__).resolve().parent.parent
 GLOSSARY = REPO / "Data" / "ffxiv_jp_glossary.json"
 
 LANGS = ("en", "zh-TW", "id")
-KEY_ORDER = ("ja", "en", "zh-TW", "id", "aliases", "mode", "next", "src")
+KEY_ORDER = ("ja", "romaji", "en", "zh-TW", "id", "aliases", "mode", "next", "job", "abbr", "src")
 # FfxivGlossary.SegmentBreaks, plus the whitespace KeyOf trims.
 SEGMENT_BREAKS = "、,。.!~〜…♪☆★♡♥ \t\r\n"
 
@@ -97,11 +97,11 @@ def read_export(source: str | None) -> list[dict]:
 
     raw = raw.lstrip("﻿").strip()
     if not raw:
-        sys.exit("Nothing to merge: the export is empty. Copy it with 'Copy my glossary (JSON)' first.")
+        sys.exit("Nothing to merge: the input is empty. Pass the player's user_glossary.json, or copy its contents first.")
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as e:
-        sys.exit(f"The export is not valid JSON ({e}). Copy it again with 'Copy my glossary (JSON)'.")
+        sys.exit(f"The input is not valid JSON ({e}). Pass the player's user_glossary.json instead.")
 
     entries = data.get("entries") if isinstance(data, dict) else data
     if not isinstance(entries, list):
@@ -237,7 +237,7 @@ def main() -> None:
     text = json.dumps(glossary, ensure_ascii=False, indent=1) + "\n"
     args.glossary.write_bytes(text.replace("\n", newline).encode("utf-8"))
     print(f"Wrote {args.glossary.relative_to(REPO) if args.glossary.is_relative_to(REPO) else args.glossary}. "
-          "Review with `git diff Data/`, then commit and release.")
+          "Run tools/add_romaji.py for the new entries, review with `git diff Data/`, then commit and release.")
 
 
 if __name__ == "__main__":

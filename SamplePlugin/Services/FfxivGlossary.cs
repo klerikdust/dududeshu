@@ -65,8 +65,24 @@ public sealed class FfxivGlossary
 
     private readonly Dictionary<string, Line> lines = new(StringComparer.Ordinal);
     private readonly Dictionary<char, Term[]> termsByFirstChar;
-    private readonly Dictionary<string, (string Japanese, string Lang)> phrasesByRendering = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (string Japanese, string Lang, bool IsTerm)> byRendering = new(StringComparer.Ordinal);
+    // Terms alone, for words inside a /jp line, where a whole-line phrase would break the grammar.
+    private readonly Dictionary<string, (string Japanese, string Lang, bool IsTerm)> termsByRendering = new(StringComparer.Ordinal);
+    // Jobs and classes ("job": true), which /jp calls people by with さん.
+    private readonly HashSet<string> jobs = new(StringComparer.Ordinal);
+    // Official abbreviations ("abbr": "PLD") to the job's English name, matched as typed.
+    private readonly Dictionary<string, string> abbreviations = new(StringComparer.Ordinal);
+    private readonly Regex? abbreviation;
     private readonly Rendering laugh;
+
+    // Abbreviations that are also everyday English words. In a line typed all in
+    // capitals ("WAIT 1 MIN") they are words, not jobs, so they stay as typed there.
+    private static readonly HashSet<string> WordLikeAbbreviations = new(StringComparer.Ordinal)
+    {
+        "WAR", "MIN", "ARM", "ARC", "SAM",
+    };
+
+    private static readonly Regex LowerCase = new(@"\p{Ll}", RegexOptions.CultureInvariant);
 
     public static FfxivGlossary Empty { get; } = new(Array.Empty<Entry>());
 
@@ -74,12 +90,17 @@ public sealed class FfxivGlossary
 
     private FfxivGlossary(IReadOnlyCollection<Entry> entries)
     {
-        var terms = new Dictionary<char, List<Term>>();
+        var termsByKey = new Dictionary<char, List<Term>>();
         foreach (var entry in entries)
         {
             var key = KeyOf(entry.Japanese);
             if (key.Length == 0)
                 continue;
+
+            if (entry.IsJob)
+                jobs.Add(key);
+            if (!string.IsNullOrEmpty(entry.Abbreviation))
+                abbreviations.TryAdd(entry.Abbreviation, entry.Text.For(English));
 
             // A phrase wins a tie with a term so the line keeps its sentence form.
             if (entry.IsPhrase || !lines.ContainsKey(key))
@@ -92,30 +113,62 @@ public sealed class FfxivGlossary
                 // よろしくです…); the first listed is the standard form, so it
                 // is the one /jp gives back.
                 foreach (var (lang, text) in entry.Text.All)
-                    phrasesByRendering.TryAdd(ReverseKey(text), (entry.Japanese.Trim(), lang));
+                    byRendering.TryAdd(ReverseKey(text), (entry.Japanese.Trim(), lang, false));
                 continue;
             }
 
-            if (!terms.TryGetValue(key[0], out var bucket))
-                terms[key[0]] = bucket = new List<Term>();
+            if (!termsByKey.TryGetValue(key[0], out var bucket))
+                termsByKey[key[0]] = bucket = new List<Term>();
             bucket.Add(new Term(key, entry.Text, entry.Next, key.Length <= 2 && key.All(IsKanji)));
         }
 
         // Aliases only fill keys no rendering claimed, so another phrase's own
         // wording always beats an alternative spelling of this one.
         foreach (var entry in entries.Where(e => e.IsPhrase && KeyOf(e.Japanese).Length > 0))
+            AddAliases(entry);
+
+        // Then the terms, so /jp finds a name or a callout typed on its own
+        // (Seal Rock → シルロ, stack → 頭割り), as the user's own glossary does.
+        // They only fill wordings no phrase claimed, so every line a phrase
+        // answered before still gets the same answer (lol → w, not 草); of two
+        // terms with one wording, the first listed wins.
+        var terms = entries.Where(e => !e.IsPhrase && KeyOf(e.Japanese).Length > 0).ToList();
+        foreach (var entry in terms)
         {
-            foreach (var (lang, aliases) in entry.Aliases)
-                foreach (var alias in aliases)
-                    phrasesByRendering.TryAdd(ReverseKey(alias), (entry.Japanese.Trim(), lang));
+            foreach (var (lang, text) in entry.Text.All)
+            {
+                byRendering.TryAdd(ReverseKey(text), (entry.Japanese.Trim(), lang, true));
+                termsByRendering.TryAdd(ReverseKey(text), (entry.Japanese.Trim(), lang, true));
+            }
         }
 
-        termsByFirstChar = terms.ToDictionary(
+        foreach (var entry in terms)
+        {
+            AddAliases(entry);
+            foreach (var (lang, aliases) in entry.Aliases)
+                foreach (var alias in aliases)
+                    termsByRendering.TryAdd(ReverseKey(alias), (entry.Japanese.Trim(), lang, true));
+        }
+
+        termsByFirstChar = termsByKey.ToDictionary(
             pair => pair.Key,
             pair => pair.Value.OrderByDescending(term => term.Key.Length).ToArray());
 
         // The w entry says how a laugh reads in each language (lol, 哈哈, wkwk).
         laugh = lines.TryGetValue("w", out var w) ? w.Text : Lol;
+
+        // Whole words only, so "PLDs", "WARNING" and "SAMPLE" stay as typed; "PLD's" still counts.
+        abbreviation = abbreviations.Count == 0
+            ? null
+            : new Regex(@"(?<![\p{L}\p{N}])(?:" + string.Join("|", abbreviations.Keys.Select(Regex.Escape)) + @")(?![\p{L}\p{N}])",
+                        RegexOptions.CultureInvariant);
+    }
+
+    private void AddAliases(Entry entry)
+    {
+        foreach (var (lang, aliases) in entry.Aliases)
+            foreach (var alias in aliases)
+                byRendering.TryAdd(ReverseKey(alias), (entry.Japanese.Trim(), lang, !entry.IsPhrase));
     }
 
     /// <summary>
@@ -125,10 +178,14 @@ public sealed class FfxivGlossary
     /// </summary>
     public static FfxivGlossary LoadEmbedded(Stream? overrides = null)
     {
-        using var stream = typeof(FfxivGlossary).Assembly.GetManifestResourceStream(ResourceName)
-                           ?? throw new FileNotFoundException($"Embedded resource '{ResourceName}' is missing.");
+        using var stream = OpenEmbedded();
         return Parse(stream, overrides);
     }
+
+    /// <summary>The shipped glossary's JSON, for <see cref="Parse"/>.</summary>
+    public static Stream OpenEmbedded() =>
+        typeof(FfxivGlossary).Assembly.GetManifestResourceStream(ResourceName)
+        ?? throw new FileNotFoundException($"Embedded resource '{ResourceName}' is missing.");
 
     public static FfxivGlossary Parse(Stream json, Stream? overrides = null)
     {
@@ -136,15 +193,25 @@ public sealed class FfxivGlossary
         if (overrides != null)
         {
             // A language the user left blank keeps the built-in wording, so
-            // correcting the English doesn't lose the Chinese and Indonesian.
+            // correcting the English doesn't lose the Chinese and Indonesian,
+            // and an entry that only changes the Chinese needs no English of its
+            // own. What only the built-in entry says (a job, its abbreviation,
+            // what may follow it) stays too.
             var builtIn = new Dictionary<string, Entry>(StringComparer.Ordinal);
             foreach (var entry in entries)
                 builtIn.TryAdd(KeyOf(entry.Japanese), entry);
 
-            var mine = ReadEntries(overrides)
+            var mine = ReadEntries(overrides, requireEnglish: false)
                 .Select(e => builtIn.TryGetValue(KeyOf(e.Japanese), out var old)
-                    ? e with { Text = e.Text.Over(old.Text), Aliases = MergeAliases(e.Aliases, old.Aliases) }
+                    ? e with
+                    {
+                        Text = e.Text.Over(old.Text), Aliases = MergeAliases(e.Aliases, old.Aliases),
+                        Next = e.Next == Follow.Any ? old.Next : e.Next, IsJob = e.IsJob || old.IsJob,
+                        Abbreviation = e.Abbreviation ?? old.Abbreviation,
+                    }
                     : e)
+                // Every language falls back to the English, so an entry needs one.
+                .Where(e => e.Text.Has(English))
                 .ToList();
             var keys = mine.Select(e => KeyOf(e.Japanese)).ToHashSet(StringComparer.Ordinal);
             entries.RemoveAll(e => keys.Contains(KeyOf(e.Japanese)));
@@ -154,18 +221,63 @@ public sealed class FfxivGlossary
         return new FfxivGlossary(entries);
     }
 
+    /// <summary>
+    /// A glossary file's entries as plain rows, in file order, for the Dictionary page:
+    /// the Japanese, each rendering it has (null where it has none) and its aliases.
+    /// </summary>
+    public static IReadOnlyList<GlossaryRow> ReadRows(Stream json) =>
+        ReadEntries(json)
+            .Select(e => new GlossaryRow(e.Japanese.Trim(), e.Text.For(English), RenderingOrNull(e.Text, "id"),
+                                         RenderingOrNull(e.Text, "zh-TW"), e.Aliases.Values.SelectMany(a => a).ToArray(),
+                                         e.Romaji, e.IsPhrase))
+            .ToList();
+
+    private static string? RenderingOrNull(Rendering text, string lang) => text.Has(lang) ? text.For(lang) : null;
+
     /// <summary>The form two spellings of the same entry share (ＰＴ and pt, おつ。 and おつ).</summary>
     public static string KeyOf(string japanese) => Fold(japanese).TrimEnd(SegmentBreaks.ToCharArray());
 
     /// <summary>
-    /// The Japanese phrase whose English, Chinese or Indonesian rendering, or
-    /// one of its aliases, is exactly <paramref name="text"/> as
-    /// <see cref="ReverseKey"/> compares it, for /jp. Terms are never matched:
-    /// a bare word like "stack" or "spread" means too many things in English.
+    /// The Japanese entry whose English, Chinese or Indonesian rendering, or one
+    /// of its aliases, is exactly <paramref name="text"/> as <see cref="ReverseKey"/>
+    /// compares it, for /jp: phrases first, then terms. Whole lines only; a term
+    /// inside a longer sentence is left to Google.
     /// </summary>
     public (string Japanese, string Lang)? ToJapanese(string text) =>
-        ReverseKey(text) is { Length: > 0 } key && phrasesByRendering.TryGetValue(key, out var hit)
-            ? hit
+        ReverseKey(text) is { Length: > 0 } key && byRendering.TryGetValue(key, out var hit)
+            ? (hit.Japanese, hit.Lang)
+            : null;
+
+    /// <summary>Whether <paramref name="japanese"/> is a job or class name (ナイト, 白魔, 鍛冶師).</summary>
+    public bool IsJob(string japanese) => jobs.Contains(KeyOf(japanese));
+
+    /// <summary>
+    /// <paramref name="text"/> with every official job abbreviation written out in
+    /// English, for /jp: "PLD, can you stop?" → "Paladin, can you stop?", "WHM's" →
+    /// "White Mage's". Only as typed in capitals: "war", "Pld" and "sam" stay. In a
+    /// line typed all in capitals, the ones that are also English words (WAR, MIN…)
+    /// stay too: "WAIT 1 MIN" is not about a Miner.
+    /// </summary>
+    public string ExpandAbbreviations(string text)
+    {
+        if (abbreviation == null || string.IsNullOrEmpty(text))
+            return text;
+
+        var shouting = !LowerCase.IsMatch(text);
+        return abbreviation.Replace(text, m =>
+            shouting && WordLikeAbbreviations.Contains(m.Value) ? m.Value : abbreviations[m.Value]);
+    }
+
+    /// <summary>The entry whose wording is exactly <paramref name="text"/>, for a whole part of a /jp line.</summary>
+    public ReferenceHit? Lookup(string text) =>
+        ReverseKey(text) is { Length: > 0 } key && byRendering.TryGetValue(key, out var hit)
+            ? new ReferenceHit(hit.Japanese, hit.Lang, hit.IsTerm)
+            : null;
+
+    /// <summary>The term whose wording is exactly <paramref name="text"/>, for words inside a /jp line.</summary>
+    public ReferenceHit? LookupTerm(string text) =>
+        ReverseKey(text) is { Length: > 0 } key && termsByRendering.TryGetValue(key, out var hit)
+            ? new ReferenceHit(hit.Japanese, hit.Lang, true)
             : null;
 
     /// <summary>
@@ -197,7 +309,7 @@ public sealed class FfxivGlossary
     /// <summary>True when every segment of <paramref name="text"/> is already a known line.</summary>
     public bool Knows(string text) => Prepare(text, English).Composed != null;
 
-    private static List<Entry> ReadEntries(Stream json)
+    private static List<Entry> ReadEntries(Stream json, bool requireEnglish = true)
     {
         using var doc = JsonDocument.Parse(json);
         var entries = new List<Entry>();
@@ -211,14 +323,14 @@ public sealed class FfxivGlossary
             var text = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var property in row.EnumerateObject())
             {
-                if (property.Name is "ja" or "aliases" or "mode" or "next" or "src" ||
+                if (property.Name is "ja" or "aliases" or "mode" or "next" or "job" or "abbr" or "romaji" or "src" ||
                     property.Value.ValueKind != JsonValueKind.String)
                     continue;
                 var value = property.Value.GetString();
                 if (!string.IsNullOrWhiteSpace(value))
                     text[property.Name] = value.Trim();
             }
-            if (!text.ContainsKey(English))
+            if (requireEnglish ? !text.ContainsKey(English) : text.Count == 0)
                 continue;
 
             var isPhrase = row.TryGetProperty("mode", out var mode) && mode.GetString() == "phrase";
@@ -230,7 +342,11 @@ public sealed class FfxivGlossary
                     "end" => Follow.End,
                     _ => Follow.Any,
                 };
-            entries.Add(new Entry(japanese, new Rendering(text), isPhrase, next, ReadAliases(row)));
+            var isJob = row.TryGetProperty("job", out var job) && job.ValueKind == JsonValueKind.True;
+            var abbr = row.TryGetProperty("abbr", out var a) && a.ValueKind == JsonValueKind.String ? a.GetString() : null;
+            var romaji = row.TryGetProperty("romaji", out var r) && r.ValueKind == JsonValueKind.String ? r.GetString() : null;
+            entries.Add(new Entry(japanese, new Rendering(text), isPhrase, next, ReadAliases(row), isJob, abbr,
+                                  string.IsNullOrWhiteSpace(romaji) ? null : romaji.Trim()));
         }
 
         return entries;
@@ -624,11 +740,31 @@ public sealed class FfxivGlossary
 
     /// <summary><see cref="Aliases"/>: other wordings per language that /jp also recognises; never output.</summary>
     private sealed record Entry(
-        string Japanese, Rendering Text, bool IsPhrase, Follow Next, IReadOnlyDictionary<string, string[]> Aliases);
+        string Japanese, Rendering Text, bool IsPhrase, Follow Next, IReadOnlyDictionary<string, string[]> Aliases,
+        bool IsJob = false, string? Abbreviation = null, string? Romaji = null);
 
     private sealed record Term(string Key, Rendering Text, Follow Next, bool ShortKanji);
 
     private readonly record struct Line(Rendering Text, bool IsPhrase);
+}
+
+/// <summary>
+/// One entry of a glossary file, as <see cref="FfxivGlossary.ReadRows"/> lists it, with the
+/// romaji of its Japanese when the file has one.
+/// </summary>
+public sealed record GlossaryRow(
+    string Japanese, string English, string? Indonesian, string? Chinese, string[] Aliases,
+    string? Romaji = null, bool IsPhrase = false)
+{
+    /// <summary>The wording in <paramref name="lang"/> ("ja", "en", "zh-TW" or "id").</summary>
+    public string? TextOf(string lang) => lang switch
+    {
+        "ja" => Japanese,
+        "en" => English,
+        "zh-TW" => Chinese,
+        "id" => Indonesian,
+        _ => null,
+    };
 }
 
 /// <summary>

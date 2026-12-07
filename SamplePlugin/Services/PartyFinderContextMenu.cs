@@ -90,7 +90,7 @@ public sealed class PartyFinderContextMenu : IDisposable
         var capturedDetected = detected;
         // PF descriptions are dense with JP shorthand (消化, クリ目, 〆), which
         // is exactly what the glossary exists for.
-        var capturedUseGlossary = configuration.UseFfxivGlossary && detected == "ja" && target != "ja";
+        var capturedUseGlossary = configuration.UsesGlossary() && detected == "ja" && target != "ja";
         var ct = pluginToken;
 
         _ = Task.Run(async () =>

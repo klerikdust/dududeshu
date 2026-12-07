@@ -1,0 +1,407 @@
+{
+ "about": "Short Japanese lines several different players said in FFXIV chat, each with Google's English reading and how many players said it. /jp offers one instead of Google's wording when it means what the user typed (NativeLineMatcher). No names, sender data or dates. Update with tools/export_native_lines.py, which keeps hand-fixed English and never re-adds a line in 'skip'.",
+ "skip": [
+  "ソルトアース:秒",
+  "あい",
+  "ごば",
+  "ちゃき",
+  "なまライブ",
+  "クマー",
+  "塔ノ",
+  "アアアアアア",
+  "ぎゃあああ",
+  "魔弾"
+ ],
+ "lines": [
+  {
+   "ja": "こんばんはー",
+   "en": "Good evening",
+   "players": 9
+  },
+  {
+   "ja": "よろしくおねがいしますー",
+   "en": "Thank you for your support!",
+   "players": 8
+  },
+  {
+   "ja": "よろしくお願いしますー",
+   "en": "Thank you very much",
+   "players": 8
+  },
+  {
+   "ja": "宜しくお願いします",
+   "en": "Thank you!",
+   "players": 8
+  },
+  {
+   "ja": "ありがとうございましたー",
+   "en": "Thank you very much!",
+   "players": 7
+  },
+  {
+   "ja": "おつかれさまでしたー",
+   "en": "Thank you for your hard work",
+   "players": 6
+  },
+  {
+   "ja": "いてらです",
+   "en": "Take care!",
+   "players": 5
+  },
+  {
+   "ja": "お疲れ様でしたー",
+   "en": "Thank you for your hard work!",
+   "players": 5
+  },
+  {
+   "ja": "お集まりいただきありがとうございます",
+   "en": "Thank you for joining us!",
+   "players": 5
+  },
+  {
+   "ja": "あら",
+   "en": "Oh my",
+   "players": 4
+  },
+  {
+   "ja": "うんうん",
+   "en": "Yeah yeah",
+   "players": 4
+  },
+  {
+   "ja": "おかえりです",
+   "en": "Welcome back~",
+   "players": 4
+  },
+  {
+   "ja": "ではいきます",
+   "en": "Here we go!",
+   "players": 4
+  },
+  {
+   "ja": "よろしくですー",
+   "en": "Nice to meet you!",
+   "players": 4
+  },
+  {
+   "ja": "16でいきます",
+   "en": "I'll go with 16!",
+   "players": 3
+  },
+  {
+   "ja": "ありがとでした",
+   "en": "Thank you very much",
+   "players": 3
+  },
+  {
+   "ja": "いきます",
+   "en": "Let's go!",
+   "players": 3
+  },
+  {
+   "ja": "いってらっしゃい",
+   "en": "Take care",
+   "players": 3
+  },
+  {
+   "ja": "かなしみ",
+   "en": "Sorrow...",
+   "players": 3
+  },
+  {
+   "ja": "こんにちは",
+   "en": "Hello",
+   "players": 3
+  },
+  {
+   "ja": "ごめんなさい",
+   "en": "sorry;;",
+   "players": 3
+  },
+  {
+   "ja": "どちらでも",
+   "en": "Either is fine",
+   "players": 3
+  },
+  {
+   "ja": "ミス",
+   "en": "mistake",
+   "players": 3
+  },
+  {
+   "ja": "指揮ありがとうございました",
+   "en": "Thank you for leading!",
+   "players": 3
+  },
+  {
+   "ja": "2周目行きます",
+   "en": "Going for a second run!",
+   "players": 2
+  },
+  {
+   "ja": "あらら",
+   "en": "Oh my goodness",
+   "players": 2
+  },
+  {
+   "ja": "ありがとう",
+   "en": "thank you;;",
+   "players": 2
+  },
+  {
+   "ja": "ありがとうございましたっ",
+   "en": "Thank you very much!!",
+   "players": 2
+  },
+  {
+   "ja": "ありがとうございますー",
+   "en": "Thank you very much",
+   "players": 2
+  },
+  {
+   "ja": "ありがとうです",
+   "en": "Thank you very much",
+   "players": 2
+  },
+  {
+   "ja": "あー",
+   "en": "ah",
+   "players": 2
+  },
+  {
+   "ja": "いきまーす",
+   "en": "Let's go",
+   "players": 2
+  },
+  {
+   "ja": "いくか",
+   "en": "Shall we go?",
+   "players": 2
+  },
+  {
+   "ja": "いたすぎる",
+   "en": "That hurts so much",
+   "players": 2
+  },
+  {
+   "ja": "いてら",
+   "en": "Take care~",
+   "players": 2
+  },
+  {
+   "ja": "いない?",
+   "en": "not present?",
+   "players": 2
+  },
+  {
+   "ja": "いや",
+   "en": "No lol",
+   "players": 2
+  },
+  {
+   "ja": "いる",
+   "en": "I'm here",
+   "players": 2
+  },
+  {
+   "ja": "うん",
+   "en": "Yeah",
+   "players": 2
+  },
+  {
+   "ja": "おkです",
+   "en": "Ok!",
+   "players": 2
+  },
+  {
+   "ja": "おお",
+   "en": "oh!",
+   "players": 2
+  },
+  {
+   "ja": "おめです",
+   "en": "Congratulations!",
+   "players": 2
+  },
+  {
+   "ja": "おー",
+   "en": "oh",
+   "players": 2
+  },
+  {
+   "ja": "お待たせしました",
+   "en": "Sorry to have kept you waiting",
+   "players": 2
+  },
+  {
+   "ja": "お手洗い行ってきます",
+   "en": "I'm going to the bathroom",
+   "players": 2
+  },
+  {
+   "ja": "お集まりいただきありがとです",
+   "en": "Thank you for joining us!",
+   "players": 2
+  },
+  {
+   "ja": "がんばれー",
+   "en": "Good luck",
+   "players": 2
+  },
+  {
+   "ja": "こんばんわ",
+   "en": "Good evening~",
+   "players": 2
+  },
+  {
+   "ja": "こんばんわあ",
+   "en": "Good evening",
+   "players": 2
+  },
+  {
+   "ja": "すごい",
+   "en": "amazing!",
+   "players": 2
+  },
+  {
+   "ja": "そそ",
+   "en": "Yep, exactly",
+   "players": 2
+  },
+  {
+   "ja": "ですです",
+   "en": "Yes, that's right",
+   "players": 2
+  },
+  {
+   "ja": "ですね",
+   "en": "Right!",
+   "players": 2
+  },
+  {
+   "ja": "では解散します",
+   "en": "Now let's disband!",
+   "players": 2
+  },
+  {
+   "ja": "どまいです",
+   "en": "You're welcome!",
+   "players": 2
+  },
+  {
+   "ja": "どまどま",
+   "en": "No worries!",
+   "players": 2
+  },
+  {
+   "ja": "どまー",
+   "en": "You're welcome~",
+   "players": 2
+  },
+  {
+   "ja": "どんどんいきます",
+   "en": "I'll keep going!",
+   "players": 2
+  },
+  {
+   "ja": "ひぇ",
+   "en": "Yikes",
+   "players": 2
+  },
+  {
+   "ja": "まじすか",
+   "en": "Are you serious?",
+   "players": 2
+  },
+  {
+   "ja": "むねん・・・",
+   "en": "Too bad...",
+   "players": 2
+  },
+  {
+   "ja": "むりや",
+   "en": "No way...",
+   "players": 2
+  },
+  {
+   "ja": "もどりましたー",
+   "en": "I'm back",
+   "players": 2
+  },
+  {
+   "ja": "やばい",
+   "en": "terrible",
+   "players": 2
+  },
+  {
+   "ja": "やばめ",
+   "en": "Looks bad",
+   "players": 2
+  },
+  {
+   "ja": "よろしくおねがいしま~す",
+   "en": "Thank you for your support.",
+   "players": 2
+  },
+  {
+   "ja": "よろしくお願いしまっす",
+   "en": "Thank you for your support.",
+   "players": 2
+  },
+  {
+   "ja": "よろしくお願いしまーす",
+   "en": "Thank you for your support♪",
+   "players": 2
+  },
+  {
+   "ja": "りょうかいです",
+   "en": "Got it!",
+   "players": 2
+  },
+  {
+   "ja": "わたしはおすしです",
+   "en": "I'm sushi",
+   "players": 2
+  },
+  {
+   "ja": "カッコイイ",
+   "en": "Cool",
+   "players": 2
+  },
+  {
+   "ja": "グヌヌ",
+   "en": "Grr...",
+   "players": 2
+  },
+  {
+   "ja": "ヒェ",
+   "en": "Yikes",
+   "players": 2
+  },
+  {
+   "ja": "ヒエ",
+   "en": "Yikes",
+   "players": 2
+  },
+  {
+   "ja": "マジカーーー",
+   "en": "Seriously",
+   "players": 2
+  },
+  {
+   "ja": "勝ったな",
+   "en": "We've got this",
+   "players": 2
+  },
+  {
+   "ja": "羽おめです",
+   "en": "Congrats on the wings!",
+   "players": 2
+  },
+  {
+   "ja": "長い間お待ちいただきありがとう",
+   "en": "Thank you for waiting so long!",
+   "players": 2
+  }
+ ]
+}

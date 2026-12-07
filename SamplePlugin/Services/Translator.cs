@@ -440,7 +440,7 @@ public sealed class Translator : IDisposable
             // gtx routinely returns HTML entities inside otherwise valid output
             // ("don&#39;t"), so decode before anyone inspects or displays it.
             var translatedStr = TranslationSanity.Normalize(translated.ToString());
-            var translitStr = TranslationSanity.Normalize(translit.ToString());
+            var translitStr = TranslationSanity.NormalizeRomanization(translit.ToString());
             if (translatedStr.Length == 0 && translitStr.Length == 0)
                 return null;
 

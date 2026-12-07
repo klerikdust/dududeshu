@@ -3,6 +3,7 @@
  "entries": [
   {
    "ja": "頭割り",
+   "romaji": "atamawari",
    "en": "stack",
    "zh-TW": "分攤",
    "id": "berkumpul",
@@ -10,6 +11,7 @@
   },
   {
    "ja": "ペア頭割り",
+   "romaji": "pea atamawari",
    "en": "partner stack",
    "zh-TW": "兩兩分攤",
    "id": "berkumpul berpasangan",
@@ -17,6 +19,7 @@
   },
   {
    "ja": "散開",
+   "romaji": "sankai",
    "en": "spread",
    "zh-TW": "分散",
    "id": "menyebar",
@@ -24,6 +27,7 @@
   },
   {
    "ja": "基本散開",
+   "romaji": "kihon sankai",
    "en": "default spread",
    "zh-TW": "基本分散站位",
    "id": "posisi menyebar standar",
@@ -31,6 +35,7 @@
   },
   {
    "ja": "8方向散開",
+   "romaji": "8 hōkō sankai",
    "en": "8-way spread",
    "zh-TW": "八方分散",
    "id": "menyebar ke 8 arah",
@@ -38,6 +43,7 @@
   },
   {
    "ja": "散開位置",
+   "romaji": "sankai ichi",
    "en": "spread positions",
    "zh-TW": "分散站位",
    "id": "posisi menyebar",
@@ -45,6 +51,7 @@
   },
   {
    "ja": "ペア",
+   "romaji": "pea",
    "en": "pairs",
    "zh-TW": "兩兩一組",
    "id": "berpasangan",
@@ -52,6 +59,7 @@
   },
   {
    "ja": "誘導",
+   "romaji": "yūdō",
    "en": "bait",
    "zh-TW": "誘導",
    "id": "pancing",
@@ -59,6 +67,7 @@
   },
   {
    "ja": "AoE捨て",
+   "romaji": "AoE sute",
    "en": "drop the AoE",
    "zh-TW": "放置AOE",
    "id": "buang AoE",
@@ -66,6 +75,7 @@
   },
   {
    "ja": "範囲捨て",
+   "romaji": "han'i sute",
    "en": "drop the AoE",
    "zh-TW": "放置AOE",
    "id": "buang AoE",
@@ -73,6 +83,7 @@
   },
   {
    "ja": "床捨て",
+   "romaji": "yuka sute",
    "en": "drop the puddle",
    "zh-TW": "放置地面AOE",
    "id": "buang AoE lantai",
@@ -80,6 +91,7 @@
   },
   {
    "ja": "捨て場",
+   "romaji": "suteba",
    "en": "drop spot",
    "zh-TW": "放置點",
    "id": "tempat buang AoE",
@@ -87,6 +99,7 @@
   },
   {
    "ja": "捨て場所",
+   "romaji": "sute basho",
    "en": "drop spot",
    "zh-TW": "放置點",
    "id": "tempat buang AoE",
@@ -94,6 +107,7 @@
   },
   {
    "ja": "床",
+   "romaji": "yuka",
    "en": "puddle",
    "zh-TW": "地面AOE",
    "id": "AoE lantai",
@@ -101,6 +115,7 @@
   },
   {
    "ja": "床踏み",
+   "romaji": "yuka fumi",
    "en": "standing in a puddle",
    "zh-TW": "踩到地面AOE",
    "id": "menginjak AoE lantai",
@@ -108,6 +123,7 @@
   },
   {
    "ja": "床ペロ",
+   "romaji": "yuka pero",
    "en": "dead on the floor",
    "zh-TW": "躺地板",
    "id": "mati terkapar",
@@ -115,6 +131,7 @@
   },
   {
    "ja": "詠唱",
+   "romaji": "eishō",
    "en": "cast",
    "zh-TW": "詠唱",
    "id": "rapalan",
@@ -122,6 +139,7 @@
   },
   {
    "ja": "詠唱バー",
+   "romaji": "eishō bā",
    "en": "cast bar",
    "zh-TW": "詠唱條",
    "id": "bar rapalan",
@@ -129,6 +147,7 @@
   },
   {
    "ja": "ヘイト",
+   "romaji": "heito",
    "en": "aggro",
    "zh-TW": "仇恨",
    "id": "aggro",
@@ -136,6 +155,7 @@
   },
   {
    "ja": "敵視",
+   "romaji": "tekishi",
    "en": "enmity",
    "zh-TW": "仇恨",
    "id": "aggro",
@@ -143,6 +163,7 @@
   },
   {
    "ja": "タゲ",
+   "romaji": "tage",
    "en": "target",
    "zh-TW": "目標",
    "id": "target",
@@ -150,6 +171,7 @@
   },
   {
    "ja": "タゲ取り",
+   "romaji": "tage-tori",
    "en": "pulling aggro",
    "zh-TW": "拉仇恨",
    "id": "penarikan aggro",
@@ -157,6 +179,7 @@
   },
   {
    "ja": "タゲ飛び",
+   "romaji": "tage tobi",
    "en": "aggro loss",
    "zh-TW": "掉仇恨",
    "id": "aggro lepas",
@@ -164,6 +187,7 @@
   },
   {
    "ja": "軽減",
+   "romaji": "keigen",
    "en": "mitigation",
    "zh-TW": "減傷",
    "id": "mitigasi",
@@ -171,6 +195,7 @@
   },
   {
    "ja": "無敵",
+   "romaji": "muteki",
    "en": "invuln",
    "zh-TW": "無敵技",
    "id": "skill kebal",
@@ -178,6 +203,7 @@
   },
   {
    "ja": "デバフ",
+   "romaji": "debafu",
    "en": "debuff",
    "zh-TW": "減益效果",
    "id": "efek negatif",
@@ -185,6 +211,7 @@
   },
   {
    "ja": "バフ",
+   "romaji": "bafu",
    "en": "buff",
    "zh-TW": "增益效果",
    "id": "efek penguat",
@@ -192,6 +219,7 @@
   },
   {
    "ja": "シナジー",
+   "romaji": "shinajī",
    "en": "raid buffs",
    "zh-TW": "團輔",
    "id": "efek penguat raid",
@@ -199,6 +227,7 @@
   },
   {
    "ja": "ノクバ",
+   "romaji": "nokuba",
    "en": "knockback",
    "zh-TW": "擊退",
    "id": "dorong mundur",
@@ -206,6 +235,7 @@
   },
   {
    "ja": "ノックバック",
+   "romaji": "nokku bakku",
    "en": "knockback",
    "zh-TW": "擊退",
    "id": "dorong mundur",
@@ -213,6 +243,7 @@
   },
   {
    "ja": "ノックバック無効",
+   "romaji": "nokku bakku mukō",
    "en": "knockback immunity",
    "zh-TW": "防擊退",
    "id": "kebal dorong mundur",
@@ -220,6 +251,7 @@
   },
   {
    "ja": "アームズレングス",
+   "romaji": "āmuzurengusu",
    "en": "Arm's Length",
    "zh-TW": "親疏自行",
    "id": "Arm's Length",
@@ -227,6 +259,7 @@
   },
   {
    "ja": "アームズ",
+   "romaji": "āmuzu",
    "en": "Arm's Length",
    "zh-TW": "親疏自行",
    "id": "Arm's Length",
@@ -234,6 +267,7 @@
   },
   {
    "ja": "堅実魔",
+   "romaji": "kenjitsuma",
    "en": "Surecast",
    "zh-TW": "沉穩詠唱",
    "id": "Surecast",
@@ -241,6 +275,7 @@
   },
   {
    "ja": "強攻撃",
+   "romaji": "kyōkōgeki",
    "en": "tankbuster",
    "zh-TW": "死刑",
    "id": "serangan berat ke tank",
@@ -248,6 +283,7 @@
   },
   {
    "ja": "タンク強攻撃",
+   "romaji": "tanku kyōkōgeki",
    "en": "tankbuster",
    "zh-TW": "死刑",
    "id": "serangan berat ke tank",
@@ -255,6 +291,7 @@
   },
   {
    "ja": "タン強",
+   "romaji": "tankyō",
    "en": "tankbuster",
    "zh-TW": "死刑",
    "id": "serangan berat ke tank",
@@ -262,6 +299,7 @@
   },
   {
    "ja": "全体攻撃",
+   "romaji": "zentai kōgeki",
    "en": "raidwide",
    "zh-TW": "全團AOE",
    "id": "serangan ke seluruh party",
@@ -269,6 +307,7 @@
   },
   {
    "ja": "扇",
+   "romaji": "ōgi",
    "en": "cone",
    "zh-TW": "扇形AOE",
    "id": "AoE kerucut",
@@ -276,6 +315,7 @@
   },
   {
    "ja": "扇範囲",
+   "romaji": "ōgi han'i",
    "en": "cone AoE",
    "zh-TW": "扇形AOE",
    "id": "AoE kerucut",
@@ -283,6 +323,7 @@
   },
   {
    "ja": "円範囲",
+   "romaji": "en han'i",
    "en": "circle AoE",
    "zh-TW": "圓形AOE",
    "id": "AoE lingkaran",
@@ -290,6 +331,7 @@
   },
   {
    "ja": "直線範囲",
+   "romaji": "chokusen han'i",
    "en": "line AoE",
    "zh-TW": "直線AOE",
    "id": "AoE garis lurus",
@@ -297,6 +339,7 @@
   },
   {
    "ja": "直線AoE",
+   "romaji": "chokusen AoE",
    "en": "line AoE",
    "zh-TW": "直線AOE",
    "id": "AoE garis lurus",
@@ -304,6 +347,7 @@
   },
   {
    "ja": "ドーナツ範囲",
+   "romaji": "dōnatsu han'i",
    "en": "donut AoE",
    "zh-TW": "月環",
    "id": "AoE donat",
@@ -311,6 +355,7 @@
   },
   {
    "ja": "範囲",
+   "romaji": "han'i",
    "en": "AoE",
    "zh-TW": "AOE",
    "id": "AoE",
@@ -318,6 +363,7 @@
   },
   {
    "ja": "範囲攻撃",
+   "romaji": "han'i kōgeki",
    "en": "AoE attack",
    "zh-TW": "範圍攻擊",
    "id": "serangan AoE",
@@ -325,6 +371,7 @@
   },
   {
    "ja": "頭上マーカー",
+   "romaji": "zujō mākā",
    "en": "head marker",
    "zh-TW": "頭頂點名",
    "id": "penanda di atas kepala",
@@ -332,6 +379,7 @@
   },
   {
    "ja": "マカ",
+   "romaji": "maka",
    "en": "markers",
    "zh-TW": "場地標點",
    "id": "penanda lapangan",
@@ -339,6 +387,7 @@
   },
   {
    "ja": "マク",
+   "romaji": "maku",
    "en": "macro",
    "zh-TW": "宏",
    "id": "makro",
@@ -346,6 +395,7 @@
   },
   {
    "ja": "線",
+   "romaji": "sen",
    "en": "tether",
    "zh-TW": "連線",
    "id": "tali",
@@ -353,6 +403,7 @@
   },
   {
    "ja": "線取り",
+   "romaji": "sen-tori",
    "en": "taking tethers",
    "zh-TW": "接線",
    "id": "ambil tali",
@@ -360,6 +411,7 @@
   },
   {
    "ja": "線切り",
+   "romaji": "sengiri",
    "en": "breaking tethers",
    "zh-TW": "拉斷連線",
    "id": "putus tali",
@@ -367,6 +419,7 @@
   },
   {
    "ja": "塔踏み",
+   "romaji": "tō fumi",
    "en": "tower soak",
    "zh-TW": "踩塔",
    "id": "injak menara",
@@ -374,6 +427,7 @@
   },
   {
    "ja": "外周",
+   "romaji": "gaishū",
    "en": "outer edge",
    "zh-TW": "場邊",
    "id": "tepi luar",
@@ -381,6 +435,7 @@
   },
   {
    "ja": "内周",
+   "romaji": "naishū",
    "en": "inner edge",
    "zh-TW": "內圈",
    "id": "tepi dalam",
@@ -388,6 +443,7 @@
   },
   {
    "ja": "安地",
+   "romaji": "anchi",
    "en": "safe spot",
    "zh-TW": "安全點",
    "id": "titik aman",
@@ -395,6 +451,7 @@
   },
   {
    "ja": "安置",
+   "romaji": "anchi",
    "en": "safe spot",
    "zh-TW": "安全點",
    "id": "titik aman",
@@ -402,6 +459,7 @@
   },
   {
    "ja": "北基準",
+   "romaji": "kita kijun",
    "en": "north-based positions",
    "zh-TW": "以北方為基準的站位",
    "id": "posisi berdasarkan utara",
@@ -409,6 +467,7 @@
   },
   {
    "ja": "マーカー基準",
+   "romaji": "mākā kijun",
    "en": "waymark-based positions",
    "zh-TW": "以場地標點為基準的站位",
    "id": "posisi berdasarkan penanda",
@@ -416,6 +475,7 @@
   },
   {
    "ja": "視線",
+   "romaji": "shisen",
    "en": "gaze",
    "zh-TW": "視線攻擊",
    "id": "serangan tatapan",
@@ -423,6 +483,7 @@
   },
   {
    "ja": "雑魚",
+   "romaji": "zako",
    "en": "adds",
    "zh-TW": "小怪",
    "id": "monster tambahan",
@@ -430,6 +491,7 @@
   },
   {
    "ja": "雑魚処理",
+   "romaji": "zako shori",
    "en": "add control",
    "zh-TW": "處理小怪",
    "id": "urus monster tambahan",
@@ -437,6 +499,7 @@
   },
   {
    "ja": "雑魚プレイヤー",
+   "romaji": "zako pureiyā",
    "en": "bad player",
    "zh-TW": "菜雞玩家",
    "id": "pemain payah",
@@ -444,6 +507,7 @@
   },
   {
    "ja": "時間切れ",
+   "romaji": "jikangire",
    "en": "enrage",
    "zh-TW": "狂暴",
    "id": "waktu habis",
@@ -451,6 +515,7 @@
   },
   {
    "ja": "ワイプ",
+   "romaji": "waipu",
    "en": "wipe",
    "zh-TW": "團滅",
    "id": "semua mati",
@@ -458,6 +523,7 @@
   },
   {
    "ja": "全滅",
+   "romaji": "zenmetsu",
    "en": "wipe",
    "zh-TW": "團滅",
    "id": "semua mati",
@@ -465,6 +531,7 @@
   },
   {
    "ja": "蘇生",
+   "romaji": "sosei",
    "en": "raise",
    "zh-TW": "復活",
    "id": "bangkitkan",
@@ -472,6 +539,7 @@
   },
   {
    "ja": "スイッチ",
+   "romaji": "suitchi",
    "en": "tank swap",
    "zh-TW": "換坦",
    "id": "ganti tank",
@@ -479,6 +547,7 @@
   },
   {
    "ja": "タンクスイッチ",
+   "romaji": "tanku suitchi",
    "en": "tank swap",
    "zh-TW": "換坦",
    "id": "ganti tank",
@@ -486,6 +555,7 @@
   },
   {
    "ja": "交代",
+   "romaji": "kōtai",
    "en": "swap",
    "zh-TW": "交換",
    "id": "gantian",
@@ -493,6 +563,7 @@
   },
   {
    "ja": "挑発",
+   "romaji": "chōhatsu",
    "en": "Provoke",
    "zh-TW": "挑釁",
    "id": "Provoke",
@@ -500,6 +571,7 @@
   },
   {
    "ja": "シャーク",
+   "romaji": "shāku",
    "en": "Shirk",
    "zh-TW": "退避",
    "id": "Shirk",
@@ -507,6 +579,7 @@
   },
   {
    "ja": "リキャス",
+   "romaji": "rikyasu",
    "en": "recast",
    "zh-TW": "冷卻",
    "id": "jeda skill",
@@ -514,6 +587,7 @@
   },
   {
    "ja": "リキャ",
+   "romaji": "rikya",
    "en": "recast",
    "zh-TW": "冷卻",
    "id": "jeda skill",
@@ -521,6 +595,7 @@
   },
   {
    "ja": "開幕",
+   "romaji": "kaimaku",
    "en": "opener",
    "zh-TW": "起手",
    "id": "rotasi pembuka",
@@ -528,6 +603,7 @@
   },
   {
    "ja": "スキル回し",
+   "romaji": "sukiru-mawashi",
    "en": "rotation",
    "zh-TW": "技能循環",
    "id": "rotasi skill",
@@ -535,6 +611,7 @@
   },
   {
    "ja": "食い込み",
+   "romaji": "kuikomi",
    "en": "clipping",
    "zh-TW": "卡GCD",
    "id": "GCD terpotong",
@@ -542,6 +619,7 @@
   },
   {
    "ja": "GCD食い込み",
+   "romaji": "GCD kuikomi",
    "en": "GCD clipping",
    "zh-TW": "卡GCD",
    "id": "GCD terpotong",
@@ -549,6 +627,7 @@
   },
   {
    "ja": "挟みこむ",
+   "romaji": "hasamikomu",
    "en": "weave",
    "zh-TW": "插入能力技",
    "id": "selipkan skill",
@@ -556,6 +635,7 @@
   },
   {
    "ja": "挟み込む",
+   "romaji": "hasamikomu",
    "en": "weave",
    "zh-TW": "插入能力技",
    "id": "selipkan skill",
@@ -563,6 +643,7 @@
   },
   {
    "ja": "火力",
+   "romaji": "karyoku",
    "en": "DPS",
    "zh-TW": "輸出",
    "id": "DPS",
@@ -570,6 +651,7 @@
   },
   {
    "ja": "火力不足",
+   "romaji": "karyoku busoku",
    "en": "not enough DPS",
    "zh-TW": "輸出不足",
    "id": "DPS kurang",
@@ -577,6 +659,7 @@
   },
   {
    "ja": "火力チェック",
+   "romaji": "karyoku chekku",
    "en": "DPS check",
    "zh-TW": "輸出檢定",
    "id": "cek DPS",
@@ -584,6 +667,7 @@
   },
   {
    "ja": "火力詰め",
+   "romaji": "karyoku-zume",
    "en": "parse run",
    "zh-TW": "衝輸出排名",
    "id": "run kejar DPS",
@@ -591,6 +675,7 @@
   },
   {
    "ja": "(火力)詰め",
+   "romaji": "(karyoku) tsume",
    "en": "parse run",
    "zh-TW": "衝輸出排名",
    "id": "run kejar DPS",
@@ -598,6 +683,7 @@
   },
   {
    "ja": "履行技",
+   "romaji": "rikō-waza",
    "en": "intermission attack",
    "zh-TW": "轉場技",
    "id": "serangan transisi",
@@ -605,6 +691,7 @@
   },
   {
    "ja": "距離減衰",
+   "romaji": "kyori gensui",
    "en": "distance falloff",
    "zh-TW": "距離衰減",
    "id": "damage berkurang sesuai jarak",
@@ -612,6 +699,7 @@
   },
   {
    "ja": "距離依存",
+   "romaji": "kyori izon",
    "en": "distance-based damage",
    "zh-TW": "距離衰減傷害",
    "id": "damage tergantung jarak",
@@ -619,6 +707,7 @@
   },
   {
    "ja": "処理落ち",
+   "romaji": "shori-ochi",
    "en": "frame drops",
    "zh-TW": "掉幀",
    "id": "lag grafis",
@@ -626,6 +715,7 @@
   },
   {
    "ja": "ギミック",
+   "romaji": "gimikku",
    "en": "mechanic",
    "zh-TW": "機制",
    "id": "mekanik",
@@ -633,6 +723,7 @@
   },
   {
    "ja": "ギミック処理",
+   "romaji": "gimikku shori",
    "en": "handling mechanics",
    "zh-TW": "處理機制",
    "id": "menangani mekanik",
@@ -640,6 +731,7 @@
   },
   {
    "ja": "カータライズ",
+   "romaji": "kātaraizu",
    "en": "divebomb",
    "zh-TW": "俯衝",
    "id": "serangan menukik",
@@ -647,6 +739,7 @@
   },
   {
    "ja": "ランタゲ",
+   "romaji": "rantage",
    "en": "random target",
    "zh-TW": "隨機目標",
    "id": "target acak",
@@ -654,6 +747,7 @@
   },
   {
    "ja": "スキスピ",
+   "romaji": "sukisupi",
    "en": "skill speed",
    "zh-TW": "技能速度",
    "id": "Skill Speed",
@@ -661,6 +755,7 @@
   },
   {
    "ja": "スペスピ",
+   "romaji": "supesupi",
    "en": "spell speed",
    "zh-TW": "詠唱速度",
    "id": "Spell Speed",
@@ -668,6 +763,7 @@
   },
   {
    "ja": "アビ",
+   "romaji": "abi",
    "en": "ability",
    "zh-TW": "能力技",
    "id": "kemampuan",
@@ -675,6 +771,7 @@
   },
   {
    "ja": "食事",
+   "romaji": "shokuji",
    "en": "food",
    "zh-TW": "食物",
    "id": "makanan",
@@ -682,6 +779,7 @@
   },
   {
    "ja": "食事効果",
+   "romaji": "shokuji kōka",
    "en": "food buff",
    "zh-TW": "食物效果",
    "id": "efek makanan",
@@ -689,6 +787,7 @@
   },
   {
    "ja": "薬",
+   "romaji": "kusuri",
    "en": "pot",
    "zh-TW": "爆發藥",
    "id": "ramuan",
@@ -696,6 +795,7 @@
   },
   {
    "ja": "飯",
+   "romaji": "meshi",
    "en": "food",
    "zh-TW": "食物",
    "id": "makanan",
@@ -703,6 +803,7 @@
   },
   {
    "ja": "ご飯",
+   "romaji": "gohan",
    "en": "a meal",
    "zh-TW": "吃飯",
    "id": "makan",
@@ -710,6 +811,7 @@
   },
   {
    "ja": "飯落ち",
+   "romaji": "meshi-ochi",
    "en": "AFK for a meal",
    "zh-TW": "去吃飯",
    "id": "pergi makan",
@@ -717,6 +819,7 @@
   },
   {
    "ja": "ヒラ",
+   "romaji": "hira",
    "en": "healer",
    "zh-TW": "治療",
    "id": "penyembuh",
@@ -724,6 +827,7 @@
   },
   {
    "ja": "ピュアヒーラー",
+   "romaji": "pyua hīrā",
    "en": "pure healer",
    "zh-TW": "純治療",
    "id": "penyembuh murni",
@@ -731,6 +835,7 @@
   },
   {
    "ja": "ピュアヒラ",
+   "romaji": "pyua hira",
    "en": "pure healer",
    "zh-TW": "純治療",
    "id": "penyembuh murni",
@@ -738,6 +843,7 @@
   },
   {
    "ja": "純ヒラ",
+   "romaji": "jun hira",
    "en": "pure healer",
    "zh-TW": "純治療",
    "id": "penyembuh murni",
@@ -745,6 +851,7 @@
   },
   {
    "ja": "バリアヒーラー",
+   "romaji": "baria hīrā",
    "en": "shield healer",
    "zh-TW": "盾治療",
    "id": "penyembuh perisai",
@@ -752,6 +859,7 @@
   },
   {
    "ja": "バリアヒラ",
+   "romaji": "baria hira",
    "en": "shield healer",
    "zh-TW": "盾治療",
    "id": "penyembuh perisai",
@@ -759,6 +867,7 @@
   },
   {
    "ja": "近接",
+   "romaji": "kinsetsu",
    "en": "melee",
    "zh-TW": "近戰",
    "id": "jarak dekat",
@@ -766,6 +875,7 @@
   },
   {
    "ja": "遠隔",
+   "romaji": "enkaku",
    "en": "ranged",
    "zh-TW": "遠程",
    "id": "jarak jauh",
@@ -773,6 +883,7 @@
   },
   {
    "ja": "物理遠隔",
+   "romaji": "butsuri enkaku",
    "en": "physical ranged",
    "zh-TW": "遠程物理",
    "id": "jarak jauh fisik",
@@ -780,6 +891,7 @@
   },
   {
    "ja": "魔法遠隔",
+   "romaji": "mahō enkaku",
    "en": "caster",
    "zh-TW": "法系",
    "id": "penyihir",
@@ -787,6 +899,7 @@
   },
   {
    "ja": "キャス",
+   "romaji": "kyasu",
    "en": "caster",
    "zh-TW": "法系",
    "id": "penyihir",
@@ -794,6 +907,7 @@
   },
   {
    "ja": "レンジ",
+   "romaji": "renji",
    "en": "ranged",
    "zh-TW": "遠程",
    "id": "jarak jauh",
@@ -801,6 +915,7 @@
   },
   {
    "ja": "メイン盾",
+   "romaji": "mein tate",
    "en": "main tank",
    "zh-TW": "主坦",
    "id": "tank utama",
@@ -808,6 +923,7 @@
   },
   {
    "ja": "初見",
+   "romaji": "shoken",
    "en": "first-timer",
    "zh-TW": "第一次打的人",
    "id": "pemain pertama kali",
@@ -815,6 +931,7 @@
   },
   {
    "ja": "初見さん",
+   "romaji": "shoken-san",
    "en": "first-timers",
    "zh-TW": "第一次打的人",
    "id": "pemain pertama kali",
@@ -822,6 +939,7 @@
   },
   {
    "ja": "初見殺し",
+   "romaji": "shokengoroshi",
    "en": "first-timer trap",
    "zh-TW": "初見殺",
    "id": "jebakan pemain baru",
@@ -829,6 +947,7 @@
   },
   {
    "ja": "初見未予習",
+   "romaji": "shoken mi-yoshū",
    "en": "blind (no prep)",
    "zh-TW": "完全沒看攻略",
    "id": "tanpa persiapan sama sekali",
@@ -836,6 +955,7 @@
   },
   {
    "ja": "未予習",
+   "romaji": "mi yoshū",
    "en": "no prep",
    "zh-TW": "沒看攻略",
    "id": "belum belajar strategi",
@@ -843,6 +963,7 @@
   },
   {
    "ja": "予習済",
+   "romaji": "yoshū-zumi",
    "en": "studied the fight",
    "zh-TW": "已看過攻略",
    "id": "sudah belajar strategi",
@@ -850,6 +971,7 @@
   },
   {
    "ja": "予習済み",
+   "romaji": "yoshū-zumi",
    "en": "studied the fight",
    "zh-TW": "已看過攻略",
    "id": "sudah belajar strategi",
@@ -857,6 +979,7 @@
   },
   {
    "ja": "練習PT",
+   "romaji": "renshū PT",
    "en": "practice party",
    "zh-TW": "練習隊",
    "id": "party latihan",
@@ -864,6 +987,7 @@
   },
   {
    "ja": "クリ目",
+   "romaji": "kuri-me",
    "en": "clear party",
    "zh-TW": "通關隊",
    "id": "party target tamat",
@@ -871,6 +995,7 @@
   },
   {
    "ja": "クリア目的",
+   "romaji": "kuria mokuteki",
    "en": "aiming to clear",
    "zh-TW": "以通關為目標",
    "id": "bertujuan menamatkan",
@@ -878,6 +1003,7 @@
   },
   {
    "ja": "クリパ",
+   "romaji": "kuripa",
    "en": "clear party",
    "zh-TW": "通關隊",
    "id": "party target tamat",
@@ -885,6 +1011,7 @@
   },
   {
    "ja": "クリパー",
+   "romaji": "kuripā",
    "en": "clear party",
    "zh-TW": "通關隊",
    "id": "party target tamat",
@@ -892,6 +1019,7 @@
   },
   {
    "ja": "消化",
+   "romaji": "shōka",
    "en": "weekly reclear",
    "zh-TW": "每週通關",
    "id": "tamat ulang mingguan",
@@ -899,6 +1027,7 @@
   },
   {
    "ja": "消化PT",
+   "romaji": "shōka PT",
    "en": "weekly reclear party",
    "zh-TW": "每週通關隊",
    "id": "party tamat ulang mingguan",
@@ -906,6 +1035,7 @@
   },
   {
    "ja": "未消化",
+   "romaji": "mi shōka",
    "en": "not cleared this week yet",
    "zh-TW": "本週還沒通關",
    "id": "belum tamat minggu ini",
@@ -913,6 +1043,7 @@
   },
   {
    "ja": "消化済",
+   "romaji": "shōka-zumi",
    "en": "already cleared this week",
    "zh-TW": "本週已通關",
    "id": "sudah tamat minggu ini",
@@ -920,6 +1051,7 @@
   },
   {
    "ja": "消化済み",
+   "romaji": "shōka-zumi",
    "en": "already cleared this week",
    "zh-TW": "本週已通關",
    "id": "sudah tamat minggu ini",
@@ -927,6 +1059,7 @@
   },
   {
    "ja": "コン済",
+   "romaji": "kon-zumi",
    "en": "already cleared",
    "zh-TW": "已通關",
    "id": "sudah tamat",
@@ -934,6 +1067,7 @@
   },
   {
    "ja": "周回",
+   "romaji": "shūkai",
    "en": "farming",
    "zh-TW": "刷本",
    "id": "main ulang",
@@ -941,6 +1075,7 @@
   },
   {
    "ja": "断章",
+   "romaji": "danshō",
    "en": "book run",
    "zh-TW": "刷書",
    "id": "main ulang demi buku",
@@ -948,6 +1083,7 @@
   },
   {
    "ja": "ログ回収",
+   "romaji": "rogu kaishū",
    "en": "book run",
    "zh-TW": "刷書",
    "id": "main ulang demi buku",
@@ -955,6 +1091,7 @@
   },
   {
    "ja": "傭兵",
+   "romaji": "yōhei",
    "en": "merc",
    "zh-TW": "傭兵",
    "id": "tentara bayaran",
@@ -962,6 +1099,7 @@
   },
   {
    "ja": "出荷",
+   "romaji": "shukka",
    "en": "carry",
    "zh-TW": "帶人",
    "id": "gendong",
@@ -969,6 +1107,7 @@
   },
   {
    "ja": "介護",
+   "romaji": "kaigo",
    "en": "carry",
    "zh-TW": "帶人",
    "id": "gendong",
@@ -976,6 +1115,7 @@
   },
   {
    "ja": "寄生",
+   "romaji": "kisei",
    "en": "leeching",
    "zh-TW": "蹭車",
    "id": "numpang",
@@ -983,6 +1123,7 @@
   },
   {
    "ja": "練度上げ",
+   "romaji": "rendo age",
    "en": "skill-up runs",
    "zh-TW": "練熟練度",
    "id": "latihan biar lancar",
@@ -990,6 +1131,7 @@
   },
   {
    "ja": "早期攻略",
+   "romaji": "sōki kōryaku",
    "en": "early prog",
    "zh-TW": "早期開荒",
    "id": "progres awal",
@@ -997,6 +1139,7 @@
   },
   {
    "ja": "早期攻略組",
+   "romaji": "sōki kōryaku-gumi",
    "en": "early prog group",
    "zh-TW": "早期開荒團",
    "id": "grup progres awal",
@@ -1004,6 +1147,7 @@
   },
   {
    "ja": "固定",
+   "romaji": "kotei",
    "en": "static",
    "zh-TW": "固定隊",
    "id": "grup tetap",
@@ -1011,6 +1155,7 @@
   },
   {
    "ja": "固定PT",
+   "romaji": "kotei PT",
    "en": "static",
    "zh-TW": "固定隊",
    "id": "grup tetap",
@@ -1018,6 +1163,7 @@
   },
   {
    "ja": "固定募集",
+   "romaji": "kotei boshū",
    "en": "static recruitment",
    "zh-TW": "固定隊招募",
    "id": "rekrutmen grup tetap",
@@ -1025,6 +1171,7 @@
   },
   {
    "ja": "固定メンバー",
+   "romaji": "kotei menbā",
    "en": "static members",
    "zh-TW": "固定隊成員",
    "id": "anggota grup tetap",
@@ -1032,6 +1179,7 @@
   },
   {
    "ja": "固定メン",
+   "romaji": "kotei men",
    "en": "static members",
    "zh-TW": "固定隊成員",
    "id": "anggota grup tetap",
@@ -1039,6 +1187,7 @@
   },
   {
    "ja": "固定解散",
+   "romaji": "kotei kaisan",
    "en": "static disbanded",
    "zh-TW": "固定隊解散",
    "id": "grup tetap bubar",
@@ -1046,6 +1195,7 @@
   },
   {
    "ja": "野良",
+   "romaji": "nora",
    "en": "PUG",
    "zh-TW": "野團",
    "id": "party acak",
@@ -1053,6 +1203,7 @@
   },
   {
    "ja": "野良PT",
+   "romaji": "nora PT",
    "en": "PUG party",
    "zh-TW": "野團",
    "id": "party acak",
@@ -1060,6 +1211,7 @@
   },
   {
    "ja": "身内",
+   "romaji": "miuchi",
    "en": "friends",
    "zh-TW": "熟人",
    "id": "teman sendiri",
@@ -1067,6 +1219,7 @@
   },
   {
    "ja": "身内PT",
+   "romaji": "miuchi PT",
    "en": "friends' party",
    "zh-TW": "熟人團",
    "id": "party teman sendiri",
@@ -1074,6 +1227,7 @@
   },
   {
    "ja": "フレ",
+   "romaji": "fure",
    "en": "friend",
    "zh-TW": "好友",
    "id": "teman",
@@ -1081,6 +1235,7 @@
   },
   {
    "ja": "フレ申請",
+   "romaji": "fure shinsei",
    "en": "friend request",
    "zh-TW": "好友申請",
    "id": "permintaan pertemanan",
@@ -1088,6 +1243,7 @@
   },
   {
    "ja": "募集主",
+   "romaji": "boshū-nushi",
    "en": "party leader",
    "zh-TW": "團長",
    "id": "ketua party",
@@ -1095,6 +1251,7 @@
   },
   {
    "ja": "募集文",
+   "romaji": "boshū bun",
    "en": "PF description",
    "zh-TW": "招募說明",
    "id": "deskripsi rekrutmen",
@@ -1102,6 +1259,7 @@
   },
   {
    "ja": "〆",
+   "romaji": "shime",
    "en": "taken",
    "zh-TW": "已滿",
    "id": "sudah terisi",
@@ -1109,6 +1267,7 @@
   },
   {
    "ja": "〆切",
+   "romaji": "shimekiri",
    "en": "deadline",
    "zh-TW": "截止",
    "id": "batas waktu",
@@ -1116,6 +1275,7 @@
   },
   {
    "ja": "〆切り",
+   "romaji": "shimekiri",
    "en": "deadline",
    "zh-TW": "截止",
    "id": "batas waktu",
@@ -1123,6 +1283,7 @@
   },
   {
    "ja": "済×",
+   "romaji": "sumi batsu",
    "en": "no cleared players",
    "zh-TW": "不收已通關者",
    "id": "tanpa pemain yang sudah tamat",
@@ -1130,6 +1291,7 @@
   },
   {
    "ja": "クリア済",
+   "romaji": "kuria-zumi",
    "en": "already cleared",
    "zh-TW": "已通關",
    "id": "sudah tamat",
@@ -1137,6 +1299,7 @@
   },
   {
    "ja": "クリア済み",
+   "romaji": "kuria-zumi",
    "en": "already cleared",
    "zh-TW": "已通關",
    "id": "sudah tamat",
@@ -1144,6 +1307,7 @@
   },
   {
    "ja": "未クリア",
+   "romaji": "mi kuria",
    "en": "not cleared yet",
    "zh-TW": "未通關",
    "id": "belum tamat",
@@ -1151,6 +1315,7 @@
   },
   {
    "ja": "今週未クリアのみ",
+   "romaji": "konshū mi kuria nomi",
    "en": "only players who haven't cleared this week",
    "zh-TW": "僅限本週未通關者",
    "id": "hanya yang belum tamat minggu ini",
@@ -1158,6 +1323,7 @@
   },
   {
    "ja": "滅解散",
+   "romaji": "metsu kaisan",
    "en": "wipes, then disband",
    "zh-TW": "次團滅後解散",
    "id": "kali gagal lalu bubar",
@@ -1165,6 +1331,7 @@
   },
   {
    "ja": "3滅解散",
+   "romaji": "3 metsu kaisan",
    "en": "disband after 3 wipes",
    "zh-TW": "團滅3次後解散",
    "id": "bubar setelah 3 kali gagal",
@@ -1172,6 +1339,7 @@
   },
   {
    "ja": "1飯ごとRC",
+   "romaji": "1 meshi-goto RC",
    "en": "ready check every food (30 min)",
    "zh-TW": "每30分鐘（一次食物）確認是否繼續",
    "id": "cek kesiapan tiap 30 menit (1 makanan)",
@@ -1179,6 +1347,7 @@
   },
   {
    "ja": "飯ごとRC",
+   "romaji": "meshi-goto RC",
    "en": "ready check every food (30 min)",
    "zh-TW": "每30分鐘（一次食物）確認是否繼續",
    "id": "cek kesiapan tiap 30 menit (1 makanan)",
@@ -1186,6 +1355,7 @@
   },
   {
    "ja": "飯RC",
+   "romaji": "meshi RC",
    "en": "food ready check",
    "zh-TW": "食物時間確認",
    "id": "cek kesiapan makanan",
@@ -1193,6 +1363,7 @@
   },
   {
    "ja": "継続RC",
+   "romaji": "keizoku RC",
    "en": "ready check to continue",
    "zh-TW": "確認是否繼續",
    "id": "cek kesiapan untuk lanjut",
@@ -1214,6 +1385,7 @@
   },
   {
    "ja": "コンテンツファインダー",
+   "romaji": "kontentsufaindā",
    "en": "Duty Finder",
    "zh-TW": "任務搜尋器",
    "id": "Duty Finder",
@@ -1228,6 +1400,7 @@
   },
   {
    "ja": "ルレ",
+   "romaji": "rure",
    "en": "roulette",
    "zh-TW": "隨機任務",
    "id": "roulette",
@@ -1235,6 +1408,7 @@
   },
   {
    "ja": "エキルレ",
+   "romaji": "ekirure",
    "en": "expert roulette",
    "zh-TW": "專家隨機任務",
    "id": "roulette expert",
@@ -1242,6 +1416,7 @@
   },
   {
    "ja": "レベルレ",
+   "romaji": "reberure",
    "en": "leveling roulette",
    "zh-TW": "練級隨機任務",
    "id": "roulette leveling",
@@ -1249,6 +1424,7 @@
   },
   {
    "ja": "レベリングルレ",
+   "romaji": "reberingurure",
    "en": "leveling roulette",
    "zh-TW": "練級隨機任務",
    "id": "roulette leveling",
@@ -1256,6 +1432,7 @@
   },
   {
    "ja": "メインルレ",
+   "romaji": "meinrure",
    "en": "MSQ roulette",
    "zh-TW": "主線隨機任務",
    "id": "roulette MSQ",
@@ -1263,6 +1440,7 @@
   },
   {
    "ja": "アラルレ",
+   "romaji": "ararure",
    "en": "alliance raid roulette",
    "zh-TW": "同盟團隊隨機任務",
    "id": "roulette alliance raid",
@@ -1270,6 +1448,7 @@
   },
   {
    "ja": "討滅ルレ",
+   "romaji": "tōmetsu rure",
    "en": "trial roulette",
    "zh-TW": "討伐戰隨機任務",
    "id": "roulette trial",
@@ -1277,6 +1456,7 @@
   },
   {
    "ja": "ノマルレ",
+   "romaji": "nomarure",
    "en": "normal raid roulette",
    "zh-TW": "普通大型任務隨機任務",
    "id": "roulette normal raid",
@@ -1284,6 +1464,7 @@
   },
   {
    "ja": "メンタールレ",
+   "romaji": "mentārure",
    "en": "mentor roulette",
    "zh-TW": "指導者隨機任務",
    "id": "roulette mentor",
@@ -1291,6 +1472,7 @@
   },
   {
    "ja": "零式",
+   "romaji": "reishiki",
    "en": "Savage",
    "zh-TW": "零式",
    "id": "Savage",
@@ -1298,6 +1480,7 @@
   },
   {
    "ja": "1層",
+   "romaji": "1-sō",
    "en": "floor 1",
    "zh-TW": "1層",
    "id": "lantai 1",
@@ -1305,6 +1488,7 @@
   },
   {
    "ja": "2層",
+   "romaji": "2-sō",
    "en": "floor 2",
    "zh-TW": "2層",
    "id": "lantai 2",
@@ -1312,6 +1496,7 @@
   },
   {
    "ja": "3層",
+   "romaji": "3-sō",
    "en": "floor 3",
    "zh-TW": "3層",
    "id": "lantai 3",
@@ -1319,6 +1504,7 @@
   },
   {
    "ja": "4層",
+   "romaji": "4-sō",
    "en": "floor 4",
    "zh-TW": "4層",
    "id": "lantai 4",
@@ -1326,6 +1512,7 @@
   },
   {
    "ja": "絶",
+   "romaji": "zetsu",
    "en": "Ultimate",
    "zh-TW": "絕",
    "id": "Ultimate",
@@ -1334,6 +1521,7 @@
   },
   {
    "ja": "極",
+   "romaji": "goku",
    "en": "Extreme",
    "zh-TW": "極",
    "id": "Extreme",
@@ -1342,6 +1530,7 @@
   },
   {
    "ja": "幻",
+   "romaji": "gen",
    "en": "Unreal",
    "zh-TW": "幻",
    "id": "Unreal",
@@ -1350,6 +1539,7 @@
   },
   {
    "ja": "討滅戦",
+   "romaji": "tōmetsusen",
    "en": "trial",
    "zh-TW": "討伐戰",
    "id": "trial",
@@ -1357,6 +1547,7 @@
   },
   {
    "ja": "極討滅戦",
+   "romaji": "goku tōmetsusen",
    "en": "Extreme trial",
    "zh-TW": "極神討伐戰",
    "id": "trial Extreme",
@@ -1364,6 +1555,7 @@
   },
   {
    "ja": "幻討滅戦",
+   "romaji": "gen tōmetsusen",
    "en": "Unreal trial",
    "zh-TW": "幻巧戰",
    "id": "trial Unreal",
@@ -1371,6 +1563,7 @@
   },
   {
    "ja": "蛮神",
+   "romaji": "banshin",
    "en": "primal",
    "zh-TW": "蠻神",
    "id": "primal",
@@ -1378,6 +1571,7 @@
   },
   {
    "ja": "極蛮神",
+   "romaji": "goku banshin",
    "en": "Extreme primal",
    "zh-TW": "極神",
    "id": "primal Extreme",
@@ -1385,6 +1579,7 @@
   },
   {
    "ja": "絶バハ",
+   "romaji": "zetsu baha",
    "en": "UCoB",
    "zh-TW": "絕巴哈",
    "id": "UCoB",
@@ -1392,6 +1587,7 @@
   },
   {
    "ja": "絶アルテマ",
+   "romaji": "zetsu arutema",
    "en": "UWU",
    "zh-TW": "絕神兵",
    "id": "UWU",
@@ -1399,6 +1595,7 @@
   },
   {
    "ja": "絶アレキ",
+   "romaji": "zetsu areki",
    "en": "TEA",
    "zh-TW": "絕亞歷山大",
    "id": "TEA",
@@ -1406,6 +1603,7 @@
   },
   {
    "ja": "絶竜詩",
+   "romaji": "zetsu ryūshi",
    "en": "DSR",
    "zh-TW": "絕龍詩",
    "id": "DSR",
@@ -1413,6 +1611,7 @@
   },
   {
    "ja": "絶オメガ",
+   "romaji": "zetsu omega",
    "en": "TOP",
    "zh-TW": "絕歐米茄",
    "id": "TOP",
@@ -1420,6 +1619,7 @@
   },
   {
    "ja": "絶エデン",
+   "romaji": "zetsu eden",
    "en": "FRU",
    "zh-TW": "絕伊甸",
    "id": "FRU",
@@ -1427,6 +1627,7 @@
   },
   {
    "ja": "絶もうひとつの未来",
+   "romaji": "zetsu mō hitotsu no mirai",
    "en": "FRU",
    "zh-TW": "絕伊甸",
    "id": "FRU",
@@ -1434,6 +1635,7 @@
   },
   {
    "ja": "死者の宮殿",
+   "romaji": "shisha no kyūden",
    "en": "Palace of the Dead",
    "zh-TW": "死者宮殿",
    "id": "Palace of the Dead",
@@ -1441,6 +1643,7 @@
   },
   {
    "ja": "アメノミハシラ",
+   "romaji": "amenomihashira",
    "en": "Heaven-on-High",
    "zh-TW": "天之御柱",
    "id": "Heaven-on-High",
@@ -1448,6 +1651,7 @@
   },
   {
    "ja": "オルト・エウレカ",
+   "romaji": "oruto eureka",
    "en": "Eureka Orthos",
    "zh-TW": "正統優雷卡",
    "id": "Eureka Orthos",
@@ -1455,6 +1659,7 @@
   },
   {
    "ja": "ボズヤ",
+   "romaji": "bozuya",
    "en": "Bozja",
    "zh-TW": "博茲雅",
    "id": "Bozja",
@@ -1462,6 +1667,7 @@
   },
   {
    "ja": "南方ボズヤ戦線",
+   "romaji": "nanpō bozuya sensen",
    "en": "Bozjan Southern Front",
    "zh-TW": "南方博茲雅戰線",
    "id": "Bozjan Southern Front",
@@ -1469,6 +1675,7 @@
   },
   {
    "ja": "クリタワ",
+   "romaji": "kuritawa",
    "en": "Crystal Tower",
    "zh-TW": "水晶塔",
    "id": "Crystal Tower",
@@ -1476,6 +1683,7 @@
   },
   {
    "ja": "ギャザクラ",
+   "romaji": "gyazakura",
    "en": "gatherers and crafters",
    "zh-TW": "採集與製作職業",
    "id": "pengumpul dan pengrajin",
@@ -1483,6 +1691,7 @@
   },
   {
    "ja": "ギャザ",
+   "romaji": "gyaza",
    "en": "gatherer",
    "zh-TW": "採集職業",
    "id": "pengumpul",
@@ -1490,6 +1699,7 @@
   },
   {
    "ja": "ギャザラー",
+   "romaji": "gyazarā",
    "en": "gatherer",
    "zh-TW": "採集職業",
    "id": "pengumpul",
@@ -1497,6 +1707,7 @@
   },
   {
    "ja": "モブハン",
+   "romaji": "mobuhan",
    "en": "hunts",
    "zh-TW": "怪物狩獵",
    "id": "perburuan monster",
@@ -1504,6 +1715,7 @@
   },
   {
    "ja": "モブハント",
+   "romaji": "mobuhanto",
    "en": "hunts",
    "zh-TW": "怪物狩獵",
    "id": "perburuan monster",
@@ -1511,6 +1723,7 @@
   },
   {
    "ja": "トレハン",
+   "romaji": "torehan",
    "en": "treasure hunt",
    "zh-TW": "挖寶",
    "id": "berburu harta karun",
@@ -1518,6 +1731,7 @@
   },
   {
    "ja": "ミラプリ",
+   "romaji": "mirapuri",
    "en": "glamour",
    "zh-TW": "幻化",
    "id": "ubah tampilan",
@@ -1525,6 +1739,7 @@
   },
   {
    "ja": "マケボ",
+   "romaji": "makebo",
    "en": "market board",
    "zh-TW": "市場布告板",
    "id": "papan pasar",
@@ -1532,6 +1747,7 @@
   },
   {
    "ja": "リテ",
+   "romaji": "rite",
    "en": "retainer",
    "zh-TW": "雇員",
    "id": "asisten",
@@ -1539,6 +1755,7 @@
   },
   {
    "ja": "テル",
+   "romaji": "teru",
    "en": "tell",
    "zh-TW": "悄悄話",
    "id": "pesan pribadi",
@@ -1546,6 +1763,7 @@
   },
   {
    "ja": "テレポ",
+   "romaji": "terepo",
    "en": "teleport",
    "zh-TW": "傳送",
    "id": "teleportasi",
@@ -1553,6 +1771,7 @@
   },
   {
    "ja": "デジョン",
+   "romaji": "dejon",
    "en": "Return",
    "zh-TW": "返回",
    "id": "Return",
@@ -1560,6 +1779,7 @@
   },
   {
    "ja": "シャキる",
+   "romaji": "shakiru",
    "en": "the queue pops",
    "zh-TW": "排到了",
    "id": "antrean muncul",
@@ -1567,6 +1787,7 @@
   },
   {
    "ja": "シャキった",
+   "romaji": "shakitta",
    "en": "the queue popped",
    "zh-TW": "排到了",
    "id": "antreannya sudah muncul",
@@ -1574,6 +1795,7 @@
   },
   {
    "ja": "シャキッた",
+   "romaji": "shakitta",
    "en": "the queue popped",
    "zh-TW": "排到了",
    "id": "antreannya sudah muncul",
@@ -1581,6 +1803,7 @@
   },
   {
    "ja": "即抜け",
+   "romaji": "soku nuke",
    "en": "leaving right away",
    "zh-TW": "秒退",
    "id": "langsung keluar",
@@ -1588,6 +1811,7 @@
   },
   {
    "ja": "途中抜け",
+   "romaji": "tochū nuke",
    "en": "leaving partway",
    "zh-TW": "中途退出",
    "id": "keluar di tengah jalan",
@@ -1595,6 +1819,7 @@
   },
   {
    "ja": "途中参加",
+   "romaji": "tochū sanka",
    "en": "joining partway",
    "zh-TW": "中途加入",
    "id": "ikut di tengah jalan",
@@ -1602,6 +1827,7 @@
   },
   {
    "ja": "回線",
+   "romaji": "kaisen",
    "en": "connection",
    "zh-TW": "網路",
    "id": "koneksi",
@@ -1609,6 +1835,7 @@
   },
   {
    "ja": "回線落ち",
+   "romaji": "kaisen-ochi",
    "en": "disconnect",
    "zh-TW": "斷線",
    "id": "koneksi putus",
@@ -1616,6 +1843,7 @@
   },
   {
    "ja": "回線悪い",
+   "romaji": "kaisen warui",
    "en": "bad connection",
    "zh-TW": "網路很差",
    "id": "koneksi jelek",
@@ -1623,6 +1851,7 @@
   },
   {
    "ja": "回線不安定",
+   "romaji": "kaisen fuantei",
    "en": "unstable connection",
    "zh-TW": "網路不穩",
    "id": "koneksi tidak stabil",
@@ -1630,6 +1859,7 @@
   },
   {
    "ja": "鯖",
+   "romaji": "saba",
    "en": "server",
    "zh-TW": "伺服器",
    "id": "server",
@@ -1637,6 +1867,7 @@
   },
   {
    "ja": "鯖落ち",
+   "romaji": "saba-ochi",
    "en": "server crash",
    "zh-TW": "伺服器當機",
    "id": "server mati",
@@ -1644,6 +1875,7 @@
   },
   {
    "ja": "鯖移動",
+   "romaji": "saba idō",
    "en": "server transfer",
    "zh-TW": "轉伺服器",
    "id": "pindah server",
@@ -1651,6 +1883,7 @@
   },
   {
    "ja": "同鯖",
+   "romaji": "dō saba",
    "en": "same server",
    "zh-TW": "同伺服器",
    "id": "server yang sama",
@@ -1658,6 +1891,7 @@
   },
   {
    "ja": "過疎鯖",
+   "romaji": "kaso saba",
    "en": "low-pop server",
    "zh-TW": "人少的伺服器",
    "id": "server sepi",
@@ -1665,6 +1899,7 @@
   },
   {
    "ja": "過密鯖",
+   "romaji": "kamitsu saba",
    "en": "high-pop server",
    "zh-TW": "人多的伺服器",
    "id": "server ramai",
@@ -1672,6 +1907,7 @@
   },
   {
    "ja": "外人鯖",
+   "romaji": "gaijin saba",
    "en": "non-Japanese server",
    "zh-TW": "非日本伺服器",
    "id": "server non-Jepang",
@@ -1679,6 +1915,7 @@
   },
   {
    "ja": "イフ鯖",
+   "romaji": "ifu saba",
    "en": "Ifrit server",
    "zh-TW": "伊弗利特伺服器",
    "id": "server Ifrit",
@@ -1686,6 +1923,7 @@
   },
   {
    "ja": "ウニ鯖",
+   "romaji": "uni saba",
    "en": "Unicorn server",
    "zh-TW": "獨角獸伺服器",
    "id": "server Unicorn",
@@ -1693,6 +1931,7 @@
   },
   {
    "ja": "鞄鯖",
+   "romaji": "kaban saba",
    "en": "Carbuncle server",
    "zh-TW": "卡邦庫爾伺服器",
    "id": "server Carbuncle",
@@ -1700,6 +1939,7 @@
   },
   {
    "ja": "聖鯖",
+   "romaji": "sei saba",
    "en": "Alexander server",
    "zh-TW": "亞歷山大伺服器",
    "id": "server Alexander",
@@ -1707,6 +1947,7 @@
   },
   {
    "ja": "バハ鯖",
+   "romaji": "baha saba",
    "en": "Bahamut server",
    "zh-TW": "巴哈姆特伺服器",
    "id": "server Bahamut",
@@ -1714,6 +1955,7 @@
   },
   {
    "ja": "垢",
+   "romaji": "aka",
    "en": "account",
    "zh-TW": "帳號",
    "id": "akun",
@@ -1721,6 +1963,7 @@
   },
   {
    "ja": "サブ垢",
+   "romaji": "sabu aka",
    "en": "alt account",
    "zh-TW": "小號",
    "id": "akun kedua",
@@ -1728,6 +1971,7 @@
   },
   {
    "ja": "メイン垢",
+   "romaji": "mein aka",
    "en": "main account",
    "zh-TW": "大號",
    "id": "akun utama",
@@ -1735,6 +1979,7 @@
   },
   {
    "ja": "複垢",
+   "romaji": "fuku aka",
    "en": "multiple accounts",
    "zh-TW": "多個帳號",
    "id": "banyak akun",
@@ -1742,6 +1987,7 @@
   },
   {
    "ja": "垢BAN",
+   "romaji": "aka ban",
    "en": "account ban",
    "zh-TW": "封號",
    "id": "akun diblokir",
@@ -1749,6 +1995,7 @@
   },
   {
    "ja": "離席",
+   "romaji": "riseki",
    "en": "AFK",
    "zh-TW": "暫離",
    "id": "AFK",
@@ -1756,6 +2003,7 @@
   },
   {
    "ja": "トイレ",
+   "romaji": "toire",
    "en": "bathroom",
    "zh-TW": "廁所",
    "id": "kamar mandi",
@@ -1763,6 +2011,7 @@
   },
   {
    "ja": "地雷",
+   "romaji": "jirai",
    "en": "problem player",
    "zh-TW": "雷包",
    "id": "pemain bermasalah",
@@ -1770,6 +2019,7 @@
   },
   {
    "ja": "晒し",
+   "romaji": "sarashi",
    "en": "public callout",
    "zh-TW": "公開掛人",
    "id": "mempermalukan di publik",
@@ -1777,6 +2027,7 @@
   },
   {
    "ja": "テロ",
+   "romaji": "tero",
    "en": "wipe-causing mistake",
    "zh-TW": "害團滅的失誤",
    "id": "kesalahan yang bikin semua mati",
@@ -1784,6 +2035,7 @@
   },
   {
    "ja": "戦犯",
+   "romaji": "senpan",
    "en": "the one who caused the wipe",
    "zh-TW": "戰犯",
    "id": "biang kerok",
@@ -1791,6 +2043,7 @@
   },
   {
    "ja": "害悪",
+   "romaji": "gaiaku",
    "en": "toxic",
    "zh-TW": "毒瘤",
    "id": "meresahkan",
@@ -1798,6 +2051,7 @@
   },
   {
    "ja": "エアプ",
+   "romaji": "eapu",
    "en": "armchair expert who never played it",
    "zh-TW": "雲玩家",
    "id": "sok tahu padahal nggak pernah main",
@@ -1805,6 +2059,7 @@
   },
   {
    "ja": "姫ちゃん",
+   "romaji": "hime-chan",
    "en": "e-princess",
    "zh-TW": "公主病玩家",
    "id": "putri manja",
@@ -1812,6 +2067,7 @@
   },
   {
    "ja": "ネカマ",
+   "romaji": "nekama",
    "en": "guy playing a girl character",
    "zh-TW": "人妖",
    "id": "cowok yang main karakter cewek",
@@ -1819,6 +2075,7 @@
   },
   {
    "ja": "直結",
+   "romaji": "chokketsu",
    "en": "creep looking for a date",
    "zh-TW": "求偶狂",
    "id": "buaya darat",
@@ -1826,6 +2083,7 @@
   },
   {
    "ja": "直結厨",
+   "romaji": "chokketsu-chū",
    "en": "creep looking for a date",
    "zh-TW": "求偶狂",
    "id": "buaya darat",
@@ -1833,6 +2091,7 @@
   },
   {
    "ja": "ちゃH",
+   "romaji": "cha-etchi",
    "en": "ERP",
    "zh-TW": "文愛",
    "id": "chat mesum",
@@ -1840,6 +2099,7 @@
   },
   {
    "ja": "中の人",
+   "romaji": "naka no hito",
    "en": "the player behind the character",
    "zh-TW": "中之人",
    "id": "orang di balik karakter",
@@ -1847,6 +2107,7 @@
   },
   {
    "ja": "ヒカセン",
+   "romaji": "hikasen",
    "en": "Warrior of Light",
    "zh-TW": "光之戰士",
    "id": "Warrior of Light",
@@ -1854,6 +2115,7 @@
   },
   {
    "ja": "ヤミセン",
+   "romaji": "yamisen",
    "en": "Warrior of Darkness",
    "zh-TW": "暗之戰士",
    "id": "Warrior of Darkness",
@@ -1861,6 +2123,7 @@
   },
   {
    "ja": "吉P",
+   "romaji": "yoshi P",
    "en": "Yoshi-P",
    "zh-TW": "吉P",
    "id": "Yoshi-P",
@@ -1868,6 +2131,7 @@
   },
   {
    "ja": "廃人",
+   "romaji": "haijin",
    "en": "no-lifer",
    "zh-TW": "肝帝",
    "id": "maniak game",
@@ -1875,6 +2139,7 @@
   },
   {
    "ja": "ガチ勢",
+   "romaji": "gachi-zei",
    "en": "hardcore players",
    "zh-TW": "硬核玩家",
    "id": "pemain serius",
@@ -1882,6 +2147,7 @@
   },
   {
    "ja": "エンジョイ勢",
+   "romaji": "enjoi-zei",
    "en": "casual players",
    "zh-TW": "休閒玩家",
    "id": "pemain santai",
@@ -1889,6 +2155,7 @@
   },
   {
    "ja": "ライト勢",
+   "romaji": "raito-zei",
    "en": "casual players",
    "zh-TW": "休閒玩家",
    "id": "pemain santai",
@@ -1896,6 +2163,7 @@
   },
   {
    "ja": "復帰勢",
+   "romaji": "fukki-zei",
    "en": "returning players",
    "zh-TW": "回鍋玩家",
    "id": "pemain yang kembali",
@@ -1903,6 +2171,7 @@
   },
   {
    "ja": "復帰者",
+   "romaji": "fukki-sha",
    "en": "returning player",
    "zh-TW": "回鍋玩家",
    "id": "pemain yang kembali",
@@ -1910,6 +2179,7 @@
   },
   {
    "ja": "若葉",
+   "romaji": "wakaba",
    "en": "sprout (new player)",
    "zh-TW": "新手",
    "id": "pemula",
@@ -1917,6 +2187,7 @@
   },
   {
    "ja": "カンスト",
+   "romaji": "kansuto",
    "en": "max level",
    "zh-TW": "滿級",
    "id": "level maksimal",
@@ -1924,6 +2195,7 @@
   },
   {
    "ja": "緩和",
+   "romaji": "kanwa",
    "en": "nerf",
    "zh-TW": "削弱",
    "id": "dilemahkan",
@@ -1931,6 +2203,7 @@
   },
   {
    "ja": "上方修正",
+   "romaji": "jōhō shūsei",
    "en": "buff",
    "zh-TW": "加強",
    "id": "diperkuat",
@@ -1938,6 +2211,7 @@
   },
   {
    "ja": "下方修正",
+   "romaji": "kahō shūsei",
    "en": "nerf",
    "zh-TW": "削弱",
    "id": "dilemahkan",
@@ -1945,6 +2219,7 @@
   },
   {
    "ja": "エオ婚",
+   "romaji": "eo kon",
    "en": "in-game marriage",
    "zh-TW": "遊戲內結婚",
    "id": "nikah di game",
@@ -1952,6 +2227,7 @@
   },
   {
    "ja": "エタバン",
+   "romaji": "etaban",
    "en": "Eternal Bond",
    "zh-TW": "永結同心",
    "id": "Eternal Bond",
@@ -1959,6 +2235,7 @@
   },
   {
    "ja": "エオ彼",
+   "romaji": "eo kare",
    "en": "in-game partner",
    "zh-TW": "遊戲內的另一半",
    "id": "pacar di game",
@@ -1966,6 +2243,7 @@
   },
   {
    "ja": "初クリア",
+   "romaji": "hatsu kuria",
    "en": "first clear",
    "zh-TW": "首次通關",
    "id": "tamat pertama kali",
@@ -1973,6 +2251,7 @@
   },
   {
    "ja": "まったり",
+   "romaji": "mattari",
    "en": "casual",
    "zh-TW": "悠閒",
    "id": "santai",
@@ -1980,6 +2259,7 @@
   },
   {
    "ja": "誤爆",
+   "romaji": "gobaku",
    "en": "wrong-channel message",
    "zh-TW": "發錯頻道",
    "id": "salah kirim ke kanal lain",
@@ -1987,6 +2267,7 @@
   },
   {
    "ja": "取り抜け",
+   "romaji": "tori nuke",
    "en": "loot-and-leave",
    "zh-TW": "拿一件就退",
    "id": "ambil satu lalu keluar",
@@ -1994,6 +2275,7 @@
   },
   {
    "ja": "取りぬけ",
+   "romaji": "tori nuke",
    "en": "loot-and-leave",
    "zh-TW": "拿一件就退",
    "id": "ambil satu lalu keluar",
@@ -2001,6 +2283,7 @@
   },
   {
    "ja": "左から取り抜け",
+   "romaji": "hidari kara tori nuke",
    "en": "loot-and-leave from left to right",
    "zh-TW": "從左到右輪流拿一件就退",
    "id": "urut dari kiri, ambil satu lalu keluar",
@@ -2008,6 +2291,7 @@
   },
   {
    "ja": "左取り抜け",
+   "romaji": "hidari tori nuke",
    "en": "left-to-right loot-and-leave",
    "zh-TW": "從左到右輪流拿一件就退",
    "id": "urut dari kiri, ambil satu lalu keluar",
@@ -2015,6 +2299,7 @@
   },
   {
    "ja": "上から取り抜け",
+   "romaji": "ue kara tori nuke",
    "en": "loot-and-leave from the top",
    "zh-TW": "從上到下輪流拿一件就退",
    "id": "urut dari atas, ambil satu lalu keluar",
@@ -2022,6 +2307,7 @@
   },
   {
    "ja": "希望制",
+   "romaji": "kibō-sei",
    "en": "loot reservation",
    "zh-TW": "預約裝備制",
    "id": "sistem pesan barang",
@@ -2029,6 +2315,7 @@
   },
   {
    "ja": "武器希望制",
+   "romaji": "buki kibō-sei",
    "en": "weapon reservation",
    "zh-TW": "預約武器制",
    "id": "sistem pesan senjata",
@@ -2036,6 +2323,7 @@
   },
   {
    "ja": "希望制あり",
+   "romaji": "kibō-sei ari",
    "en": "loot reservations allowed",
    "zh-TW": "可預約裝備",
    "id": "boleh pesan barang",
@@ -2043,6 +2331,7 @@
   },
   {
    "ja": "フリロ",
+   "romaji": "furiro",
    "en": "free loot",
    "zh-TW": "自由擲骰",
    "id": "bebas roll",
@@ -2050,6 +2339,7 @@
   },
   {
    "ja": "フリーロット",
+   "romaji": "furīrotto",
    "en": "free loot",
    "zh-TW": "自由擲骰",
    "id": "bebas roll",
@@ -2057,6 +2347,7 @@
   },
   {
    "ja": "ロットフリー",
+   "romaji": "rottofurī",
    "en": "free loot",
    "zh-TW": "自由擲骰",
    "id": "bebas roll",
@@ -2064,6 +2355,7 @@
   },
   {
    "ja": "ロット自由",
+   "romaji": "rotto jiyū",
    "en": "free loot",
    "zh-TW": "自由擲骰",
    "id": "bebas roll",
@@ -2071,6 +2363,7 @@
   },
   {
    "ja": "グリ制",
+   "romaji": "guri-sei",
    "en": "greed only",
    "zh-TW": "只能選貪婪",
    "id": "hanya Greed",
@@ -2078,6 +2371,7 @@
   },
   {
    "ja": "ぐリ制",
+   "romaji": "guri-sei",
    "en": "greed only",
    "zh-TW": "只能選貪婪",
    "id": "hanya Greed",
@@ -2085,6 +2379,7 @@
   },
   {
    "ja": "グリパ",
+   "romaji": "guripa",
    "en": "greed party",
    "zh-TW": "貪婪隊",
    "id": "party Greed",
@@ -2092,6 +2387,7 @@
   },
   {
    "ja": "グリパー",
+   "romaji": "guripā",
    "en": "greed party",
    "zh-TW": "貪婪隊",
    "id": "party Greed",
@@ -2099,6 +2395,7 @@
   },
   {
    "ja": "先ロット禁止",
+   "romaji": "saki rotto kinshi",
    "en": "no rolling ahead",
    "zh-TW": "禁止提前擲骰",
    "id": "dilarang roll duluan",
@@ -2106,6 +2403,7 @@
   },
   {
    "ja": "ロット",
+   "romaji": "rotto",
    "en": "roll",
    "zh-TW": "擲骰",
    "id": "roll",
@@ -2113,6 +2411,7 @@
   },
   {
    "ja": "ニード",
+   "romaji": "nīdo",
    "en": "Need",
    "zh-TW": "需求",
    "id": "Need",
@@ -2120,6 +2419,7 @@
   },
   {
    "ja": "グリード",
+   "romaji": "gurīdo",
    "en": "Greed",
    "zh-TW": "貪婪",
    "id": "Greed",
@@ -2127,6 +2427,7 @@
   },
   {
    "ja": "パス",
+   "romaji": "pasu",
    "en": "pass",
    "zh-TW": "放棄",
    "id": "Pass",
@@ -2134,6 +2435,7 @@
   },
   {
    "ja": "箱",
+   "romaji": "hako",
    "en": "coffer",
    "zh-TW": "裝備箱",
    "id": "peti",
@@ -2141,6 +2443,7 @@
   },
   {
    "ja": "武器箱",
+   "romaji": "buki-bako",
    "en": "weapon coffer",
    "zh-TW": "武器箱",
    "id": "peti senjata",
@@ -2148,6 +2451,7 @@
   },
   {
    "ja": "胴箱",
+   "romaji": "dō-bako",
    "en": "body coffer",
    "zh-TW": "身體裝備箱",
    "id": "peti baju",
@@ -2155,6 +2459,7 @@
   },
   {
    "ja": "頭箱",
+   "romaji": "atama-bako",
    "en": "head coffer",
    "zh-TW": "頭部裝備箱",
    "id": "peti kepala",
@@ -2162,6 +2467,7 @@
   },
   {
    "ja": "手箱",
+   "romaji": "te-bako",
    "en": "hands coffer",
    "zh-TW": "手部裝備箱",
    "id": "peti tangan",
@@ -2169,6 +2475,7 @@
   },
   {
    "ja": "脚箱",
+   "romaji": "ashi-bako",
    "en": "legs coffer",
    "zh-TW": "腿部裝備箱",
    "id": "peti celana",
@@ -2176,6 +2483,7 @@
   },
   {
    "ja": "足箱",
+   "romaji": "ashi-bako",
    "en": "feet coffer",
    "zh-TW": "腳部裝備箱",
    "id": "peti sepatu",
@@ -2183,6 +2491,7 @@
   },
   {
    "ja": "アクセ箱",
+   "romaji": "akuse-bako",
    "en": "accessory coffer",
    "zh-TW": "首飾箱",
    "id": "peti aksesori",
@@ -2190,6 +2499,7 @@
   },
   {
    "ja": "宝箱",
+   "romaji": "takarabako",
    "en": "treasure chest",
    "zh-TW": "寶箱",
    "id": "peti harta",
@@ -2197,6 +2507,7 @@
   },
   {
    "ja": "強化素材",
+   "romaji": "kyōka sozai",
    "en": "upgrade materials",
    "zh-TW": "強化素材",
    "id": "bahan penguat",
@@ -2204,6 +2515,7 @@
   },
   {
    "ja": "新式",
+   "romaji": "shinshiki",
    "en": "crafted gear",
    "zh-TW": "生產裝備",
    "id": "perlengkapan buatan pengrajin",
@@ -2211,6 +2523,7 @@
   },
   {
    "ja": "新式装備",
+   "romaji": "shinshiki sōbi",
    "en": "crafted gear",
    "zh-TW": "生產裝備",
    "id": "perlengkapan buatan pengrajin",
@@ -2218,6 +2531,7 @@
   },
   {
    "ja": "最終装備",
+   "romaji": "saishū sōbi",
    "en": "BiS",
    "zh-TW": "畢業裝",
    "id": "perlengkapan terbaik",
@@ -2225,6 +2539,7 @@
   },
   {
    "ja": "禁断",
+   "romaji": "kindan",
    "en": "overmeld",
    "zh-TW": "禁斷鑲嵌",
    "id": "pasang materia ekstra",
@@ -2232,6 +2547,7 @@
   },
   {
    "ja": "禁断必須",
+   "romaji": "kindan hissu",
    "en": "overmelds required",
    "zh-TW": "必須禁斷鑲嵌",
    "id": "wajib pasang materia ekstra",
@@ -2239,6 +2555,7 @@
   },
   {
    "ja": "穴あき",
+   "romaji": "anaaki",
    "en": "unmelded",
    "zh-TW": "沒鑲魔晶石",
    "id": "materia belum dipasang",
@@ -2246,6 +2563,7 @@
   },
   {
    "ja": "穴空き",
+   "romaji": "anaaki",
    "en": "unmelded",
    "zh-TW": "沒鑲魔晶石",
    "id": "materia belum dipasang",
@@ -2253,6 +2571,7 @@
   },
   {
    "ja": "穴あき不可",
+   "romaji": "anaaki-fuka",
    "en": "no unmelded gear",
    "zh-TW": "不接受沒鑲魔晶石",
    "id": "materia wajib terpasang",
@@ -2260,6 +2579,7 @@
   },
   {
    "ja": "下限",
+   "romaji": "kagen",
    "en": "min ilvl",
    "zh-TW": "最低裝等",
    "id": "ilvl minimum",
@@ -2267,6 +2587,7 @@
   },
   {
    "ja": "IL下限",
+   "romaji": "IL kagen",
    "en": "min ilvl",
    "zh-TW": "最低裝等",
    "id": "ilvl minimum",
@@ -2274,6 +2595,7 @@
   },
   {
    "ja": "制限解除",
+   "romaji": "seigen kaijo",
    "en": "unsynced",
    "zh-TW": "解除限制",
    "id": "tanpa sinkronisasi",
@@ -2281,6 +2603,7 @@
   },
   {
    "ja": "詩学",
+   "romaji": "shigaku",
    "en": "Poetics",
    "zh-TW": "詩學神典石",
    "id": "Poetics",
@@ -2288,6 +2611,7 @@
   },
   {
    "ja": "軍票",
+   "romaji": "gunpyō",
    "en": "company seals",
    "zh-TW": "軍票",
    "id": "Company Seal",
@@ -2295,6 +2619,7 @@
   },
   {
    "ja": "譜面",
+   "romaji": "fumen",
    "en": "orchestrion roll",
    "zh-TW": "樂譜",
    "id": "gulungan orchestrion",
@@ -2302,251 +2627,517 @@
   },
   {
    "ja": "ナイト",
+   "romaji": "naito",
    "en": "Paladin",
    "zh-TW": "騎士",
    "id": "Paladin",
+   "job": true,
+   "abbr": "PLD",
    "src": "dataset"
   },
   {
    "ja": "暗黒騎士",
+   "romaji": "ankokukishi",
    "en": "Dark Knight",
    "zh-TW": "暗黑騎士",
    "id": "Dark Knight",
+   "job": true,
+   "abbr": "DRK",
    "src": "dataset"
   },
   {
    "ja": "暗黒",
+   "romaji": "ankoku",
    "en": "Dark Knight",
    "zh-TW": "暗黑騎士",
    "id": "Dark Knight",
+   "job": true,
    "src": "dataset"
   },
   {
    "ja": "ガンブレイカー",
+   "romaji": "ganbureikā",
    "en": "Gunbreaker",
    "zh-TW": "絕槍戰士",
    "id": "Gunbreaker",
+   "job": true,
+   "abbr": "GNB",
    "src": "dataset"
   },
   {
    "ja": "ガンブレ",
+   "romaji": "ganbure",
    "en": "Gunbreaker",
    "zh-TW": "絕槍戰士",
    "id": "Gunbreaker",
+   "job": true,
    "src": "dataset"
   },
   {
    "ja": "白魔道士",
+   "romaji": "shiromadōshi",
    "en": "White Mage",
-   "zh-TW": "白魔法師",
+   "zh-TW": "白魔道士",
    "id": "White Mage",
+   "job": true,
+   "abbr": "WHM",
    "src": "dataset"
   },
   {
    "ja": "白魔",
+   "romaji": "shiroma",
    "en": "White Mage",
-   "zh-TW": "白魔法師",
+   "zh-TW": "白魔道士",
    "id": "White Mage",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "占星術師",
+   "romaji": "senseijutsushi",
    "en": "Astrologian",
-   "zh-TW": "占星術士",
+   "zh-TW": "占星術師",
    "id": "Astrologian",
+   "job": true,
+   "abbr": "AST",
    "src": "dataset"
   },
   {
    "ja": "占星",
+   "romaji": "sensei",
    "en": "Astrologian",
-   "zh-TW": "占星術士",
+   "zh-TW": "占星術師",
    "id": "Astrologian",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "竜騎士",
+   "romaji": "ryūkishi",
    "en": "Dragoon",
    "zh-TW": "龍騎士",
    "id": "Dragoon",
+   "job": true,
+   "abbr": "DRG",
    "src": "dataset"
   },
   {
    "ja": "竜騎",
+   "romaji": "ryūki",
    "en": "Dragoon",
    "zh-TW": "龍騎士",
    "id": "Dragoon",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "吟遊詩人",
+   "romaji": "gin'yūshijin",
    "en": "Bard",
    "zh-TW": "吟遊詩人",
    "id": "Bard",
+   "job": true,
+   "abbr": "BRD",
    "src": "dataset"
   },
   {
    "ja": "詩人",
+   "romaji": "shijin",
    "en": "Bard",
    "zh-TW": "吟遊詩人",
    "id": "Bard",
+   "job": true,
    "src": "dataset"
   },
   {
    "ja": "機工士",
+   "romaji": "kikōshi",
    "en": "Machinist",
    "zh-TW": "機工士",
    "id": "Machinist",
+   "job": true,
+   "abbr": "MCH",
    "src": "dataset"
   },
   {
    "ja": "機工",
+   "romaji": "kikō",
    "en": "Machinist",
    "zh-TW": "機工士",
    "id": "Machinist",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "黒魔道士",
+   "romaji": "kuromadōshi",
    "en": "Black Mage",
-   "zh-TW": "黑魔法師",
+   "zh-TW": "黑魔道士",
    "id": "Black Mage",
+   "job": true,
+   "abbr": "BLM",
    "src": "dataset"
   },
   {
    "ja": "黒魔",
+   "romaji": "kuroma",
    "en": "Black Mage",
-   "zh-TW": "黑魔法師",
+   "zh-TW": "黑魔道士",
    "id": "Black Mage",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "召喚士",
+   "romaji": "shōkanshi",
    "en": "Summoner",
-   "zh-TW": "召喚師",
+   "zh-TW": "召喚士",
    "id": "Summoner",
+   "job": true,
+   "abbr": "SMN",
    "src": "dataset"
   },
   {
    "ja": "赤魔道士",
+   "romaji": "akamadōshi",
    "en": "Red Mage",
-   "zh-TW": "赤魔法師",
+   "zh-TW": "赤魔道士",
    "id": "Red Mage",
+   "job": true,
+   "abbr": "RDM",
    "src": "dataset"
   },
   {
    "ja": "赤魔",
+   "romaji": "akama",
    "en": "Red Mage",
-   "zh-TW": "赤魔法師",
+   "zh-TW": "赤魔道士",
    "id": "Red Mage",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "ピクトマンサー",
+   "romaji": "pikutomansā",
    "en": "Pictomancer",
    "zh-TW": "繪靈法師",
    "id": "Pictomancer",
+   "job": true,
+   "abbr": "PCT",
    "src": "dataset"
   },
   {
    "ja": "ピクト",
+   "romaji": "pikuto",
    "en": "Pictomancer",
    "zh-TW": "繪靈法師",
    "id": "Pictomancer",
+   "job": true,
    "src": "curated"
   },
   {
    "ja": "青魔道士",
+   "romaji": "aomadōshi",
    "en": "Blue Mage",
-   "zh-TW": "青魔法師",
+   "zh-TW": "青魔道士",
    "id": "Blue Mage",
+   "job": true,
+   "abbr": "BLU",
    "src": "dataset"
   },
   {
    "ja": "青魔",
+   "romaji": "aoma",
    "en": "Blue Mage",
-   "zh-TW": "青魔法師",
+   "zh-TW": "青魔道士",
    "id": "Blue Mage",
+   "job": true,
    "src": "dataset"
   },
   {
+   "ja": "モンク",
+   "romaji": "monku",
+   "en": "Monk",
+   "zh-TW": "武僧",
+   "job": true,
+   "abbr": "MNK",
+   "src": "official"
+  },
+  {
+   "ja": "戦士",
+   "romaji": "senshi",
+   "en": "Warrior",
+   "zh-TW": "戰士",
+   "job": true,
+   "abbr": "WAR",
+   "src": "official"
+  },
+  {
+   "ja": "学者",
+   "romaji": "gakusha",
+   "en": "Scholar",
+   "zh-TW": "學者",
+   "job": true,
+   "abbr": "SCH",
+   "src": "official"
+  },
+  {
+   "ja": "忍者",
+   "romaji": "ninja",
+   "en": "Ninja",
+   "zh-TW": "忍者",
+   "job": true,
+   "abbr": "NIN",
+   "src": "official"
+  },
+  {
+   "ja": "侍",
+   "romaji": "samurai",
+   "en": "Samurai",
+   "zh-TW": "武士",
+   "job": true,
+   "abbr": "SAM",
+   "src": "official"
+  },
+  {
+   "ja": "踊り子",
+   "romaji": "odoriko",
+   "en": "Dancer",
+   "zh-TW": "舞者",
+   "job": true,
+   "abbr": "DNC",
+   "src": "official"
+  },
+  {
+   "ja": "リーパー",
+   "romaji": "rīpā",
+   "en": "Reaper",
+   "zh-TW": "奪魂者",
+   "job": true,
+   "abbr": "RPR",
+   "src": "official"
+  },
+  {
+   "ja": "賢者",
+   "romaji": "kenja",
+   "en": "Sage",
+   "zh-TW": "賢者",
+   "job": true,
+   "abbr": "SGE",
+   "src": "official"
+  },
+  {
+   "ja": "ヴァイパー",
+   "romaji": "vaipā",
+   "en": "Viper",
+   "zh-TW": "毒蛇劍士",
+   "job": true,
+   "abbr": "VPR",
+   "src": "official"
+  },
+  {
+   "ja": "魔獣使い",
+   "romaji": "majūtsukai",
+   "en": "Beastmaster",
+   "zh-TW": "馴獸師",
+   "job": true,
+   "abbr": "BST",
+   "src": "official"
+  },
+  {
+   "ja": "剣術士",
+   "romaji": "kenjutsushi",
+   "en": "Gladiator",
+   "zh-TW": "劍術士",
+   "job": true,
+   "abbr": "GLA",
+   "src": "official"
+  },
+  {
+   "ja": "格闘士",
+   "romaji": "kakutōshi",
+   "en": "Pugilist",
+   "zh-TW": "格鬥士",
+   "job": true,
+   "abbr": "PGL",
+   "src": "official"
+  },
+  {
+   "ja": "斧術士",
+   "romaji": "fujutsushi",
+   "en": "Marauder",
+   "zh-TW": "斧術士",
+   "job": true,
+   "abbr": "MRD",
+   "src": "official"
+  },
+  {
+   "ja": "槍術士",
+   "romaji": "sōjutsushi",
+   "en": "Lancer",
+   "zh-TW": "槍術士",
+   "job": true,
+   "abbr": "LNC",
+   "src": "official"
+  },
+  {
+   "ja": "弓術士",
+   "romaji": "kyūjutsushi",
+   "en": "Archer",
+   "zh-TW": "弓術士",
+   "job": true,
+   "abbr": "ARC",
+   "src": "official"
+  },
+  {
+   "ja": "幻術士",
+   "romaji": "genjutsushi",
+   "en": "Conjurer",
+   "zh-TW": "幻術士",
+   "job": true,
+   "abbr": "CNJ",
+   "src": "official"
+  },
+  {
+   "ja": "呪術士",
+   "romaji": "jujutsushi",
+   "en": "Thaumaturge",
+   "zh-TW": "咒術士",
+   "job": true,
+   "abbr": "THM",
+   "src": "official"
+  },
+  {
+   "ja": "巴術士",
+   "romaji": "hajutsushi",
+   "en": "Arcanist",
+   "zh-TW": "巴術士",
+   "job": true,
+   "abbr": "ACN",
+   "src": "official"
+  },
+  {
+   "ja": "双剣士",
+   "romaji": "sōkenshi",
+   "en": "Rogue",
+   "zh-TW": "雙劍士",
+   "job": true,
+   "abbr": "ROG",
+   "src": "official"
+  },
+  {
    "ja": "木工師",
+   "romaji": "mokkōshi",
    "en": "Carpenter",
-   "zh-TW": "刻木匠",
+   "zh-TW": "木工師",
    "id": "Carpenter",
+   "job": true,
+   "abbr": "CRP",
    "src": "dataset"
   },
   {
    "ja": "鍛冶師",
+   "romaji": "kajishi",
    "en": "Blacksmith",
-   "zh-TW": "鍛鐵匠",
+   "zh-TW": "鍛造師",
    "id": "Blacksmith",
+   "job": true,
+   "abbr": "BSM",
    "src": "dataset"
   },
   {
    "ja": "甲冑師",
+   "romaji": "katchūshi",
    "en": "Armorer",
-   "zh-TW": "鑄甲匠",
+   "zh-TW": "甲冑師",
    "id": "Armorer",
+   "job": true,
+   "abbr": "ARM",
    "src": "dataset"
   },
   {
    "ja": "彫金師",
+   "romaji": "chōkinshi",
    "en": "Goldsmith",
-   "zh-TW": "雕金匠",
+   "zh-TW": "金工師",
    "id": "Goldsmith",
+   "job": true,
+   "abbr": "GSM",
    "src": "dataset"
   },
   {
    "ja": "革細工師",
+   "romaji": "kawazaikushi",
    "en": "Leatherworker",
-   "zh-TW": "製革匠",
+   "zh-TW": "皮革師",
    "id": "Leatherworker",
+   "job": true,
+   "abbr": "LTW",
    "src": "dataset"
   },
   {
    "ja": "裁縫師",
+   "romaji": "saihōshi",
    "en": "Weaver",
-   "zh-TW": "裁衣匠",
+   "zh-TW": "裁縫師",
    "id": "Weaver",
+   "job": true,
+   "abbr": "WVR",
    "src": "dataset"
   },
   {
    "ja": "錬金術師",
+   "romaji": "renkinjutsushi",
    "en": "Alchemist",
-   "zh-TW": "煉金術士",
+   "zh-TW": "鍊金術師",
    "id": "Alchemist",
+   "job": true,
+   "abbr": "ALC",
    "src": "dataset"
   },
   {
    "ja": "調理師",
+   "romaji": "chōrishi",
    "en": "Culinarian",
    "zh-TW": "烹調師",
    "id": "Culinarian",
+   "job": true,
+   "abbr": "CUL",
    "src": "dataset"
   },
   {
    "ja": "園芸師",
+   "romaji": "engeishi",
    "en": "Botanist",
-   "zh-TW": "園藝工",
+   "zh-TW": "園藝師",
    "id": "Botanist",
+   "job": true,
+   "abbr": "BTN",
    "src": "dataset"
   },
   {
    "ja": "漁師",
+   "romaji": "ryōshi",
    "en": "Fisher",
-   "zh-TW": "捕魚人",
+   "zh-TW": "漁師",
    "id": "Fisher",
+   "job": true,
+   "abbr": "FSH",
    "src": "dataset"
   },
   {
    "ja": "採掘師",
+   "romaji": "saikutsushi",
    "en": "Miner",
-   "zh-TW": "採礦工",
+   "zh-TW": "採掘師",
    "id": "Miner",
+   "job": true,
+   "abbr": "MIN",
    "src": "dataset"
   },
   {
    "ja": "ナ〆",
+   "romaji": "na-shime",
    "en": "PLD taken",
    "zh-TW": "騎士已滿",
    "id": "PLD sudah terisi",
@@ -2554,6 +3145,7 @@
   },
   {
    "ja": "戦〆",
+   "romaji": "sen-shime",
    "en": "WAR taken",
    "zh-TW": "戰士已滿",
    "id": "WAR sudah terisi",
@@ -2561,6 +3153,7 @@
   },
   {
    "ja": "暗〆",
+   "romaji": "an-shime",
    "en": "DRK taken",
    "zh-TW": "暗黑騎士已滿",
    "id": "DRK sudah terisi",
@@ -2568,6 +3161,7 @@
   },
   {
    "ja": "ガ〆",
+   "romaji": "ga-shime",
    "en": "GNB taken",
    "zh-TW": "絕槍戰士已滿",
    "id": "GNB sudah terisi",
@@ -2575,13 +3169,15 @@
   },
   {
    "ja": "白〆",
+   "romaji": "shiro-shime",
    "en": "WHM taken",
-   "zh-TW": "白魔法師已滿",
+   "zh-TW": "白魔道士已滿",
    "id": "WHM sudah terisi",
    "src": "curated"
   },
   {
    "ja": "学〆",
+   "romaji": "gaku-shime",
    "en": "SCH taken",
    "zh-TW": "學者已滿",
    "id": "SCH sudah terisi",
@@ -2589,13 +3185,15 @@
   },
   {
    "ja": "占〆",
+   "romaji": "sen-shime",
    "en": "AST taken",
-   "zh-TW": "占星術士已滿",
+   "zh-TW": "占星術師已滿",
    "id": "AST sudah terisi",
    "src": "curated"
   },
   {
    "ja": "賢〆",
+   "romaji": "ken-shime",
    "en": "SGE taken",
    "zh-TW": "賢者已滿",
    "id": "SGE sudah terisi",
@@ -2603,6 +3201,7 @@
   },
   {
    "ja": "モ〆",
+   "romaji": "mo-shime",
    "en": "MNK taken",
    "zh-TW": "武僧已滿",
    "id": "MNK sudah terisi",
@@ -2610,6 +3209,7 @@
   },
   {
    "ja": "竜〆",
+   "romaji": "ryū-shime",
    "en": "DRG taken",
    "zh-TW": "龍騎士已滿",
    "id": "DRG sudah terisi",
@@ -2617,6 +3217,7 @@
   },
   {
    "ja": "忍〆",
+   "romaji": "nin-shime",
    "en": "NIN taken",
    "zh-TW": "忍者已滿",
    "id": "NIN sudah terisi",
@@ -2624,6 +3225,7 @@
   },
   {
    "ja": "侍〆",
+   "romaji": "samurai-shime",
    "en": "SAM taken",
    "zh-TW": "武士已滿",
    "id": "SAM sudah terisi",
@@ -2631,20 +3233,23 @@
   },
   {
    "ja": "リ〆",
+   "romaji": "ri-shime",
    "en": "RPR taken",
-   "zh-TW": "釤鐮客已滿",
+   "zh-TW": "奪魂者已滿",
    "id": "RPR sudah terisi",
    "src": "curated"
   },
   {
    "ja": "ヴ〆",
+   "romaji": "vu-shime",
    "en": "VPR taken",
-   "zh-TW": "蝰蛇劍士已滿",
+   "zh-TW": "毒蛇劍士已滿",
    "id": "VPR sudah terisi",
    "src": "curated"
   },
   {
    "ja": "詩〆",
+   "romaji": "shi-shime",
    "en": "BRD taken",
    "zh-TW": "吟遊詩人已滿",
    "id": "BRD sudah terisi",
@@ -2652,6 +3257,7 @@
   },
   {
    "ja": "機〆",
+   "romaji": "ki-shime",
    "en": "MCH taken",
    "zh-TW": "機工士已滿",
    "id": "MCH sudah terisi",
@@ -2659,6 +3265,7 @@
   },
   {
    "ja": "踊〆",
+   "romaji": "odori-shime",
    "en": "DNC taken",
    "zh-TW": "舞者已滿",
    "id": "DNC sudah terisi",
@@ -2666,27 +3273,31 @@
   },
   {
    "ja": "黒〆",
+   "romaji": "kuro-shime",
    "en": "BLM taken",
-   "zh-TW": "黑魔法師已滿",
+   "zh-TW": "黑魔道士已滿",
    "id": "BLM sudah terisi",
    "src": "curated"
   },
   {
    "ja": "召〆",
+   "romaji": "shō-shime",
    "en": "SMN taken",
-   "zh-TW": "召喚師已滿",
+   "zh-TW": "召喚士已滿",
    "id": "SMN sudah terisi",
    "src": "curated"
   },
   {
    "ja": "赤〆",
+   "romaji": "aka-shime",
    "en": "RDM taken",
-   "zh-TW": "赤魔法師已滿",
+   "zh-TW": "赤魔道士已滿",
    "id": "RDM sudah terisi",
    "src": "curated"
   },
   {
    "ja": "ピ〆",
+   "romaji": "pi-shime",
    "en": "PCT taken",
    "zh-TW": "繪靈法師已滿",
    "id": "PCT sudah terisi",
@@ -2694,13 +3305,15 @@
   },
   {
    "ja": "青〆",
+   "romaji": "ao-shime",
    "en": "BLU taken",
-   "zh-TW": "青魔法師已滿",
+   "zh-TW": "青魔道士已滿",
    "id": "BLU sudah terisi",
    "src": "curated"
   },
   {
    "ja": "ララフェル",
+   "romaji": "raraferu",
    "en": "Lalafell",
    "zh-TW": "拉拉菲爾族",
    "id": "Lalafell",
@@ -2708,6 +3321,7 @@
   },
   {
    "ja": "ララ",
+   "romaji": "rara",
    "en": "Lalafell",
    "zh-TW": "拉拉菲爾族",
    "id": "Lalafell",
@@ -2715,6 +3329,7 @@
   },
   {
    "ja": "ミコッテ",
+   "romaji": "mikotte",
    "en": "Miqo'te",
    "zh-TW": "貓魅族",
    "id": "Miqo'te",
@@ -2722,6 +3337,7 @@
   },
   {
    "ja": "ルガディン",
+   "romaji": "rugadin",
    "en": "Roegadyn",
    "zh-TW": "魯加族",
    "id": "Roegadyn",
@@ -2729,6 +3345,7 @@
   },
   {
    "ja": "ルガ",
+   "romaji": "ruga",
    "en": "Roegadyn",
    "zh-TW": "魯加族",
    "id": "Roegadyn",
@@ -2736,6 +3353,7 @@
   },
   {
    "ja": "アウラ",
+   "romaji": "aura",
    "en": "Au Ra",
    "zh-TW": "敖龍族",
    "id": "Au Ra",
@@ -2743,6 +3361,7 @@
   },
   {
    "ja": "ヴィエラ",
+   "romaji": "viera",
    "en": "Viera",
    "zh-TW": "維埃拉族",
    "id": "Viera",
@@ -2750,6 +3369,7 @@
   },
   {
    "ja": "ビエラ",
+   "romaji": "biera",
    "en": "Viera",
    "zh-TW": "維埃拉族",
    "id": "Viera",
@@ -2757,6 +3377,7 @@
   },
   {
    "ja": "ロスガル",
+   "romaji": "rosugaru",
    "en": "Hrothgar",
    "zh-TW": "硌獅族",
    "id": "Hrothgar",
@@ -2764,6 +3385,7 @@
   },
   {
    "ja": "エレゼン",
+   "romaji": "erezen",
    "en": "Elezen",
    "zh-TW": "精靈族",
    "id": "Elezen",
@@ -2771,6 +3393,7 @@
   },
   {
    "ja": "ヒューラン",
+   "romaji": "hyūran",
    "en": "Hyur",
    "zh-TW": "人族",
    "id": "Hyur",
@@ -2778,6 +3401,7 @@
   },
   {
    "ja": "ヒュラン",
+   "romaji": "hyuran",
    "en": "Hyur",
    "zh-TW": "人族",
    "id": "Hyur",
@@ -2785,6 +3409,7 @@
   },
   {
    "ja": "オスッテ",
+   "romaji": "osutte",
    "en": "male Miqo'te",
    "zh-TW": "男貓魅",
    "id": "Miqo'te cowok",
@@ -2792,6 +3417,7 @@
   },
   {
    "ja": "メスッテ",
+   "romaji": "mesutte",
    "en": "female Miqo'te",
    "zh-TW": "女貓魅",
    "id": "Miqo'te cewek",
@@ -2799,6 +3425,7 @@
   },
   {
    "ja": "オスラ",
+   "romaji": "osura",
    "en": "male Au Ra",
    "zh-TW": "男敖龍",
    "id": "Au Ra cowok",
@@ -2806,6 +3433,7 @@
   },
   {
    "ja": "メスラ",
+   "romaji": "mesura",
    "en": "female Au Ra",
    "zh-TW": "女敖龍",
    "id": "Au Ra cewek",
@@ -2813,6 +3441,7 @@
   },
   {
    "ja": "オスララ",
+   "romaji": "osurara",
    "en": "male Lalafell",
    "zh-TW": "男拉拉菲爾",
    "id": "Lalafell cowok",
@@ -2820,6 +3449,7 @@
   },
   {
    "ja": "メスララ",
+   "romaji": "mesurara",
    "en": "female Lalafell",
    "zh-TW": "女拉拉菲爾",
    "id": "Lalafell cewek",
@@ -2827,6 +3457,7 @@
   },
   {
    "ja": "エレオス",
+   "romaji": "ereosu",
    "en": "male Elezen",
    "zh-TW": "男精靈",
    "id": "Elezen cowok",
@@ -2834,6 +3465,7 @@
   },
   {
    "ja": "エレメス",
+   "romaji": "eremesu",
    "en": "female Elezen",
    "zh-TW": "女精靈",
    "id": "Elezen cewek",
@@ -2841,6 +3473,7 @@
   },
   {
    "ja": "ルガ姉",
+   "romaji": "ruga-nee",
    "en": "female Roegadyn",
    "zh-TW": "魯加族女性",
    "id": "Roegadyn cewek",
@@ -2848,6 +3481,7 @@
   },
   {
    "ja": "新生エオルゼア",
+   "romaji": "shinsei eoruzea",
    "en": "A Realm Reborn",
    "zh-TW": "重生之境",
    "id": "A Realm Reborn",
@@ -2855,6 +3489,7 @@
   },
   {
    "ja": "蒼天のイシュガルド",
+   "romaji": "sōten no ishugarudo",
    "en": "Heavensward",
    "zh-TW": "蒼穹之禁城",
    "id": "Heavensward",
@@ -2862,6 +3497,7 @@
   },
   {
    "ja": "蒼天",
+   "romaji": "sōten",
    "en": "Heavensward",
    "zh-TW": "蒼穹之禁城",
    "id": "Heavensward",
@@ -2869,6 +3505,7 @@
   },
   {
    "ja": "紅蓮のリベレーター",
+   "romaji": "guren no riberētā",
    "en": "Stormblood",
    "zh-TW": "紅蓮之狂潮",
    "id": "Stormblood",
@@ -2876,6 +3513,7 @@
   },
   {
    "ja": "紅蓮",
+   "romaji": "guren",
    "en": "Stormblood",
    "zh-TW": "紅蓮之狂潮",
    "id": "Stormblood",
@@ -2883,6 +3521,7 @@
   },
   {
    "ja": "漆黒のヴィランズ",
+   "romaji": "shikkoku no viranzu",
    "en": "Shadowbringers",
    "zh-TW": "暗影之逆焰",
    "id": "Shadowbringers",
@@ -2890,6 +3529,7 @@
   },
   {
    "ja": "漆黒",
+   "romaji": "shikkoku",
    "en": "Shadowbringers",
    "zh-TW": "暗影之逆焰",
    "id": "Shadowbringers",
@@ -2897,6 +3537,7 @@
   },
   {
    "ja": "暁月のフィナーレ",
+   "romaji": "gyōgetsu no fināre",
    "en": "Endwalker",
    "zh-TW": "曉月之終途",
    "id": "Endwalker",
@@ -2904,6 +3545,7 @@
   },
   {
    "ja": "暁月",
+   "romaji": "gyōgetsu",
    "en": "Endwalker",
    "zh-TW": "曉月之終途",
    "id": "Endwalker",
@@ -2911,6 +3553,7 @@
   },
   {
    "ja": "黄金のレガシー",
+   "romaji": "ōgon no regashī",
    "en": "Dawntrail",
    "zh-TW": "金曦之遺輝",
    "id": "Dawntrail",
@@ -2918,6 +3561,7 @@
   },
   {
    "ja": "メインクエ",
+   "romaji": "mein kue",
    "en": "MSQ",
    "zh-TW": "主線任務",
    "id": "misi cerita utama",
@@ -2925,6 +3569,7 @@
   },
   {
    "ja": "メインクエスト",
+   "romaji": "mein kuesuto",
    "en": "MSQ",
    "zh-TW": "主線任務",
    "id": "misi cerita utama",
@@ -2932,6 +3577,7 @@
   },
   {
    "ja": "サブクエ",
+   "romaji": "sabukue",
    "en": "side quest",
    "zh-TW": "支線任務",
    "id": "misi sampingan",
@@ -2939,6 +3585,7 @@
   },
   {
    "ja": "クエ",
+   "romaji": "kue",
    "en": "quest",
    "zh-TW": "任務",
    "id": "misi",
@@ -2946,6 +3593,7 @@
   },
   {
    "ja": "蛮族",
+   "romaji": "banzoku",
    "en": "beast tribe",
    "zh-TW": "友好部族",
    "id": "suku sekutu",
@@ -2953,6 +3601,7 @@
   },
   {
    "ja": "蛮族クエ",
+   "romaji": "banzoku kue",
    "en": "beast tribe quests",
    "zh-TW": "友好部族任務",
    "id": "misi suku sekutu",
@@ -2960,6 +3609,7 @@
   },
   {
    "ja": "蛮族クエスト",
+   "romaji": "banzoku kuesuto",
    "en": "beast tribe quests",
    "zh-TW": "友好部族任務",
    "id": "misi suku sekutu",
@@ -2967,6 +3617,7 @@
   },
   {
    "ja": "リーヴ",
+   "romaji": "rīvu",
    "en": "levequest",
    "zh-TW": "理符任務",
    "id": "levequest",
@@ -2974,6 +3625,7 @@
   },
   {
    "ja": "バハ",
+   "romaji": "baha",
    "en": "Bahamut",
    "zh-TW": "巴哈姆特",
    "id": "Bahamut",
@@ -2981,6 +3633,7 @@
   },
   {
    "ja": "バハムート",
+   "romaji": "bahamūto",
    "en": "Bahamut",
    "zh-TW": "巴哈姆特",
    "id": "Bahamut",
@@ -2988,6 +3641,7 @@
   },
   {
    "ja": "シヴァ",
+   "romaji": "shiva",
    "en": "Shiva",
    "zh-TW": "希瓦",
    "id": "Shiva",
@@ -2995,6 +3649,7 @@
   },
   {
    "ja": "イフリート",
+   "romaji": "ifurīto",
    "en": "Ifrit",
    "zh-TW": "伊弗利特",
    "id": "Ifrit",
@@ -3002,6 +3657,7 @@
   },
   {
    "ja": "タイタン",
+   "romaji": "taitan",
    "en": "Titan",
    "zh-TW": "泰坦",
    "id": "Titan",
@@ -3009,6 +3665,7 @@
   },
   {
    "ja": "ガルーダ",
+   "romaji": "garūda",
    "en": "Garuda",
    "zh-TW": "迦樓羅",
    "id": "Garuda",
@@ -3016,6 +3673,7 @@
   },
   {
    "ja": "ラムウ",
+   "romaji": "ramū",
    "en": "Ramuh",
    "zh-TW": "拉姆",
    "id": "Ramuh",
@@ -3023,6 +3681,7 @@
   },
   {
    "ja": "リヴァイアサン",
+   "romaji": "rivaiasan",
    "en": "Leviathan",
    "zh-TW": "利維坦",
    "id": "Leviathan",
@@ -3030,6 +3689,7 @@
   },
   {
    "ja": "オーディン",
+   "romaji": "ōdin",
    "en": "Odin",
    "zh-TW": "奧丁",
    "id": "Odin",
@@ -3037,6 +3697,7 @@
   },
   {
    "ja": "アレキ",
+   "romaji": "areki",
    "en": "Alexander",
    "zh-TW": "亞歷山大",
    "id": "Alexander",
@@ -3044,6 +3705,7 @@
   },
   {
    "ja": "よろしくお願いします",
+   "romaji": "yoroshiku onegaishimasu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3052,6 +3714,7 @@
   },
   {
    "ja": "よろしくおねがいします",
+   "romaji": "yoroshiku onegaishimasu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3060,6 +3723,7 @@
   },
   {
    "ja": "よろしくお願いいたします",
+   "romaji": "yoroshiku onegai itashimasu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3068,6 +3732,7 @@
   },
   {
    "ja": "よろしくお願い致します",
+   "romaji": "yoroshiku onegai itashimasu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3076,6 +3741,7 @@
   },
   {
    "ja": "よろしくです",
+   "romaji": "yoroshiku desu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3084,6 +3750,7 @@
   },
   {
    "ja": "よろしくっす",
+   "romaji": "yoroshikussu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3092,6 +3759,7 @@
   },
   {
    "ja": "よろしく",
+   "romaji": "yoroshiku",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3100,6 +3768,7 @@
   },
   {
    "ja": "よろしくー",
+   "romaji": "yoroshikū",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3108,6 +3777,7 @@
   },
   {
    "ja": "よろです",
+   "romaji": "yoro desu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3116,6 +3786,7 @@
   },
   {
    "ja": "よろしゃす",
+   "romaji": "yoroshasu",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3124,6 +3795,7 @@
   },
   {
    "ja": "よろ",
+   "romaji": "yoro",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3132,6 +3804,7 @@
   },
   {
    "ja": "よろー",
+   "romaji": "yorō",
    "en": "Hello, let's do our best!",
    "zh-TW": "你好，請多指教，一起加油！",
    "id": "Halo, mohon kerja samanya ya!",
@@ -3140,6 +3813,7 @@
   },
   {
    "ja": "初見です",
+   "romaji": "shoken desu",
    "en": "It's my first time here.",
    "zh-TW": "我是第一次打。",
    "id": "Ini pertama kalinya aku di sini.",
@@ -3148,6 +3822,7 @@
   },
   {
    "ja": "お疲れ様でした",
+   "romaji": "otsukaresama deshita",
    "en": "Good work, thank you!",
    "zh-TW": "辛苦了，謝謝！",
    "id": "Kerja bagus, terima kasih!",
@@ -3156,6 +3831,7 @@
   },
   {
    "ja": "お疲れさまでした",
+   "romaji": "otsukaresama deshita",
    "en": "Good work, thank you!",
    "zh-TW": "辛苦了，謝謝！",
    "id": "Kerja bagus, terima kasih!",
@@ -3164,6 +3840,7 @@
   },
   {
    "ja": "おつかれさまでした",
+   "romaji": "otsukaresama deshita",
    "en": "Good work, thank you!",
    "zh-TW": "辛苦了，謝謝！",
    "id": "Kerja bagus, terima kasih!",
@@ -3172,6 +3849,7 @@
   },
   {
    "ja": "おつかれでした",
+   "romaji": "otsukare deshita",
    "en": "Good work, thank you!",
    "zh-TW": "辛苦了，謝謝！",
    "id": "Kerja bagus, terima kasih!",
@@ -3180,6 +3858,7 @@
   },
   {
    "ja": "お疲れ様です",
+   "romaji": "otsukaresama desu",
    "en": "Hi, good work!",
    "zh-TW": "嗨，辛苦了！",
    "id": "Halo, kerja bagus!",
@@ -3188,6 +3867,7 @@
   },
   {
    "ja": "お疲れさまです",
+   "romaji": "otsukaresama desu",
    "en": "Hi, good work!",
    "zh-TW": "嗨，辛苦了！",
    "id": "Halo, kerja bagus!",
@@ -3196,6 +3876,7 @@
   },
   {
    "ja": "おつかれさまです",
+   "romaji": "otsukaresama desu",
    "en": "Hi, good work!",
    "zh-TW": "嗨，辛苦了！",
    "id": "Halo, kerja bagus!",
@@ -3204,6 +3885,7 @@
   },
   {
    "ja": "お疲れ様",
+   "romaji": "otsukaresama",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3212,6 +3894,7 @@
   },
   {
    "ja": "お疲れさま",
+   "romaji": "otsukaresama",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3220,6 +3903,7 @@
   },
   {
    "ja": "おつかれさま",
+   "romaji": "otsukaresama",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3228,6 +3912,7 @@
   },
   {
    "ja": "お疲れ",
+   "romaji": "otsukare",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3236,6 +3921,7 @@
   },
   {
    "ja": "おつかれ",
+   "romaji": "otsukare",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3244,6 +3930,7 @@
   },
   {
    "ja": "おつかれー",
+   "romaji": "otsukarē",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3252,6 +3939,7 @@
   },
   {
    "ja": "おつ",
+   "romaji": "otsu",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3260,6 +3948,7 @@
   },
   {
    "ja": "おつー",
+   "romaji": "otsū",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3268,6 +3957,7 @@
   },
   {
    "ja": "おつです",
+   "romaji": "otsu desu",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3276,6 +3966,7 @@
   },
   {
    "ja": "おつでした",
+   "romaji": "otsu deshita",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3284,6 +3975,7 @@
   },
   {
    "ja": "おつおつ",
+   "romaji": "otsu otsu",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3292,6 +3984,7 @@
   },
   {
    "ja": "乙",
+   "romaji": "otsu",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3300,6 +3993,7 @@
   },
   {
    "ja": "乙です",
+   "romaji": "otsu desu",
    "en": "Good work!",
    "zh-TW": "辛苦了！",
    "id": "Kerja bagus!",
@@ -3308,6 +4002,7 @@
   },
   {
    "ja": "ありがとうございました",
+   "romaji": "arigatō gozaimashita",
    "en": "Thank you very much!",
    "zh-TW": "非常感謝！",
    "id": "Terima kasih banyak!",
@@ -3316,6 +4011,7 @@
   },
   {
    "ja": "ありがとうございます",
+   "romaji": "arigatō gozaimasu",
    "en": "Thank you!",
    "zh-TW": "謝謝！",
    "id": "Terima kasih!",
@@ -3324,6 +4020,7 @@
   },
   {
    "ja": "ありがとう",
+   "romaji": "arigatō",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3332,6 +4029,7 @@
   },
   {
    "ja": "ありがと",
+   "romaji": "arigato",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3340,6 +4038,7 @@
   },
   {
    "ja": "あざす",
+   "romaji": "azasu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3348,6 +4047,7 @@
   },
   {
    "ja": "あざっす",
+   "romaji": "azassu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3356,6 +4056,7 @@
   },
   {
    "ja": "あざます",
+   "romaji": "azamasu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3364,6 +4065,7 @@
   },
   {
    "ja": "あざーす",
+   "romaji": "azāsu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3372,6 +4074,7 @@
   },
   {
    "ja": "あざまーす",
+   "romaji": "azamāsu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3380,6 +4083,7 @@
   },
   {
    "ja": "さんくす",
+   "romaji": "sankusu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3388,6 +4092,7 @@
   },
   {
    "ja": "サンクス",
+   "romaji": "sankusu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3396,6 +4101,7 @@
   },
   {
    "ja": "せんくす",
+   "romaji": "senkusu",
    "en": "Thanks!",
    "zh-TW": "謝啦！",
    "id": "Makasih!",
@@ -3404,6 +4110,7 @@
   },
   {
    "ja": "PTありがとうございました",
+   "romaji": "PT arigatō gozaimashita",
    "en": "Thanks for grouping with me!",
    "zh-TW": "謝謝大家一起組隊！",
    "id": "Makasih sudah main bareng!",
@@ -3412,6 +4119,7 @@
   },
   {
    "ja": "すみません",
+   "romaji": "sumimasen",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3420,6 +4128,7 @@
   },
   {
    "ja": "すいません",
+   "romaji": "suimasen",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3428,6 +4137,7 @@
   },
   {
    "ja": "すまん",
+   "romaji": "suman",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3436,6 +4146,7 @@
   },
   {
    "ja": "すまぬ",
+   "romaji": "sumanu",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3444,6 +4155,7 @@
   },
   {
    "ja": "ごめんなさい",
+   "romaji": "gomen'nasai",
    "en": "I'm sorry!",
    "zh-TW": "對不起！",
    "id": "Maaf ya!",
@@ -3452,6 +4164,7 @@
   },
   {
    "ja": "ごめん",
+   "romaji": "gomen",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3460,6 +4173,7 @@
   },
   {
    "ja": "ごめんね",
+   "romaji": "gomen ne",
    "en": "Sorry!",
    "zh-TW": "抱歉！",
    "id": "Maaf!",
@@ -3468,6 +4182,7 @@
   },
   {
    "ja": "申し訳ない",
+   "romaji": "mōshiwakenai",
    "en": "I'm sorry.",
    "zh-TW": "抱歉。",
    "id": "Maaf.",
@@ -3476,6 +4191,7 @@
   },
   {
    "ja": "申し訳ないです",
+   "romaji": "mōshiwakenai desu",
    "en": "I'm sorry.",
    "zh-TW": "抱歉。",
    "id": "Maaf.",
@@ -3484,6 +4200,7 @@
   },
   {
    "ja": "申し訳ありません",
+   "romaji": "mōshiwake arimasen",
    "en": "I'm very sorry.",
    "zh-TW": "非常抱歉。",
    "id": "Mohon maaf sekali.",
@@ -3492,6 +4209,7 @@
   },
   {
    "ja": "ミスりました",
+   "romaji": "misurimashita",
    "en": "My bad!",
    "zh-TW": "我的錯！",
    "id": "Salahku!",
@@ -3500,6 +4218,7 @@
   },
   {
    "ja": "ミスった",
+   "romaji": "misutta",
    "en": "My bad!",
    "zh-TW": "我的錯！",
    "id": "Salahku!",
@@ -3508,6 +4227,7 @@
   },
   {
    "ja": "ミスです",
+   "romaji": "misu desu",
    "en": "My bad!",
    "zh-TW": "我的錯！",
    "id": "Salahku!",
@@ -3516,6 +4236,7 @@
   },
   {
    "ja": "ミスしました",
+   "romaji": "misu shimashita",
    "en": "My bad!",
    "zh-TW": "我的錯！",
    "id": "Salahku!",
@@ -3524,6 +4245,7 @@
   },
   {
    "ja": "どんまい",
+   "romaji": "donmai",
    "en": "Don't worry about it!",
    "zh-TW": "別在意！",
    "id": "Nggak apa-apa!",
@@ -3532,6 +4254,7 @@
   },
   {
    "ja": "ドンマイ",
+   "romaji": "donmai",
    "en": "Don't worry about it!",
    "zh-TW": "別在意！",
    "id": "Nggak apa-apa!",
@@ -3540,6 +4263,7 @@
   },
   {
    "ja": "どんまいです",
+   "romaji": "donmai desu",
    "en": "Don't worry about it!",
    "zh-TW": "別在意！",
    "id": "Nggak apa-apa!",
@@ -3548,6 +4272,7 @@
   },
   {
    "ja": "ドンマイです",
+   "romaji": "donmai desu",
    "en": "Don't worry about it!",
    "zh-TW": "別在意！",
    "id": "Nggak apa-apa!",
@@ -3556,6 +4281,7 @@
   },
   {
    "ja": "ナイス",
+   "romaji": "naisu",
    "en": "Nice!",
    "zh-TW": "漂亮！",
    "id": "Mantap!",
@@ -3564,6 +4290,7 @@
   },
   {
    "ja": "ないす",
+   "romaji": "naisu",
    "en": "Nice!",
    "zh-TW": "漂亮！",
    "id": "Mantap!",
@@ -3572,6 +4299,7 @@
   },
   {
    "ja": "ナイスです",
+   "romaji": "naisu desu",
    "en": "Nice!",
    "zh-TW": "漂亮！",
    "id": "Mantap!",
@@ -3580,6 +4308,7 @@
   },
   {
    "ja": "ないすー",
+   "romaji": "naisū",
    "en": "Nice!",
    "zh-TW": "漂亮！",
    "id": "Mantap!",
@@ -3588,6 +4317,7 @@
   },
   {
    "ja": "了解",
+   "romaji": "ryōkai",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3596,6 +4326,7 @@
   },
   {
    "ja": "了解です",
+   "romaji": "ryōkai desu",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3604,6 +4335,7 @@
   },
   {
    "ja": "了解しました",
+   "romaji": "ryōkai shimashita",
    "en": "Understood.",
    "zh-TW": "明白了。",
    "id": "Dimengerti.",
@@ -3612,6 +4344,7 @@
   },
   {
    "ja": "承知しました",
+   "romaji": "shōchi shimashita",
    "en": "Understood.",
    "zh-TW": "明白了。",
    "id": "Dimengerti.",
@@ -3620,6 +4353,7 @@
   },
   {
    "ja": "りょ",
+   "romaji": "ryo",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3628,6 +4362,7 @@
   },
   {
    "ja": "りょー",
+   "romaji": "ryō",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3636,6 +4371,7 @@
   },
   {
    "ja": "りょです",
+   "romaji": "ryo desu",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3644,6 +4380,7 @@
   },
   {
    "ja": "りょうかい",
+   "romaji": "ryōkai",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3652,6 +4389,7 @@
   },
   {
    "ja": "りょーかい",
+   "romaji": "ryōkai",
    "en": "Got it.",
    "zh-TW": "了解。",
    "id": "Oke, siap.",
@@ -3660,6 +4398,7 @@
   },
   {
    "ja": "おけ",
+   "romaji": "oke",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -3668,6 +4407,7 @@
   },
   {
    "ja": "おけです",
+   "romaji": "oke desu",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -3676,6 +4416,7 @@
   },
   {
    "ja": "おk",
+   "romaji": "oke",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -3684,6 +4425,7 @@
   },
   {
    "ja": "おっけー",
+   "romaji": "okkē",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -3692,6 +4434,7 @@
   },
   {
    "ja": "おーけー",
+   "romaji": "ōkē",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -3700,6 +4443,7 @@
   },
   {
    "ja": "はい",
+   "romaji": "hai",
    "en": "Yes.",
    "zh-TW": "好。",
    "id": "Ya.",
@@ -3708,6 +4452,7 @@
   },
   {
    "ja": "いいえ",
+   "romaji": "iie",
    "en": "No.",
    "zh-TW": "不是。",
    "id": "Tidak.",
@@ -3716,6 +4461,7 @@
   },
   {
    "ja": "大丈夫です",
+   "romaji": "daijōbu desu",
    "en": "It's all right.",
    "zh-TW": "沒關係。",
    "id": "Nggak apa-apa.",
@@ -3724,6 +4470,7 @@
   },
   {
    "ja": "大丈夫ですか",
+   "romaji": "daijōbu desu ka",
    "en": "Are you okay?",
    "zh-TW": "你還好嗎？",
    "id": "Kamu nggak apa-apa?",
@@ -3732,6 +4479,7 @@
   },
   {
    "ja": "大丈夫ですか?",
+   "romaji": "daijōbu desu ka?",
    "en": "Are you okay?",
    "zh-TW": "你還好嗎？",
    "id": "Kamu nggak apa-apa?",
@@ -3740,6 +4488,7 @@
   },
   {
    "ja": "戻りました",
+   "romaji": "modorimashita",
    "en": "I'm back.",
    "zh-TW": "我回來了。",
    "id": "Aku sudah kembali.",
@@ -3748,6 +4497,7 @@
   },
   {
    "ja": "もどりました",
+   "romaji": "modorimashita",
    "en": "I'm back.",
    "zh-TW": "我回來了。",
    "id": "Aku sudah kembali.",
@@ -3756,6 +4506,7 @@
   },
   {
    "ja": "ただいま",
+   "romaji": "tadaima",
    "en": "I'm back.",
    "zh-TW": "我回來了。",
    "id": "Aku sudah kembali.",
@@ -3764,6 +4515,7 @@
   },
   {
    "ja": "ただいまです",
+   "romaji": "tadaima desu",
    "en": "I'm back.",
    "zh-TW": "我回來了。",
    "id": "Aku sudah kembali.",
@@ -3772,6 +4524,7 @@
   },
   {
    "ja": "おかえり",
+   "romaji": "okaeri",
    "en": "Welcome back!",
    "zh-TW": "歡迎回來！",
    "id": "Selamat datang kembali!",
@@ -3780,6 +4533,7 @@
   },
   {
    "ja": "おかえりなさい",
+   "romaji": "okaerinasai",
    "en": "Welcome back!",
    "zh-TW": "歡迎回來！",
    "id": "Selamat datang kembali!",
@@ -3788,6 +4542,7 @@
   },
   {
    "ja": "おかえりー",
+   "romaji": "okaerī",
    "en": "Welcome back!",
    "zh-TW": "歡迎回來！",
    "id": "Selamat datang kembali!",
@@ -3796,6 +4551,7 @@
   },
   {
    "ja": "落ちます",
+   "romaji": "ochimasu",
    "en": "I'm logging off now.",
    "zh-TW": "我先下線了。",
    "id": "Aku keluar game dulu ya.",
@@ -3804,6 +4560,7 @@
   },
   {
    "ja": "おちます",
+   "romaji": "ochimasu",
    "en": "I'm logging off now.",
    "zh-TW": "我先下線了。",
    "id": "Aku keluar game dulu ya.",
@@ -3812,6 +4569,7 @@
   },
   {
    "ja": "落ちますね",
+   "romaji": "ochimasu ne",
    "en": "I'm logging off now.",
    "zh-TW": "我先下線了。",
    "id": "Aku keluar game dulu ya.",
@@ -3820,6 +4578,7 @@
   },
   {
    "ja": "そろそろ落ちます",
+   "romaji": "sorosoro ochimasu",
    "en": "I'll be logging off soon.",
    "zh-TW": "我差不多要下線了。",
    "id": "Sebentar lagi aku keluar game.",
@@ -3828,6 +4587,7 @@
   },
   {
    "ja": "おやすみなさい",
+   "romaji": "oyasuminasai",
    "en": "Good night!",
    "zh-TW": "晚安！",
    "id": "Selamat malam!",
@@ -3836,6 +4596,7 @@
   },
   {
    "ja": "おやすみ",
+   "romaji": "oyasumi",
    "en": "Good night!",
    "zh-TW": "晚安！",
    "id": "Selamat malam!",
@@ -3844,6 +4605,7 @@
   },
   {
    "ja": "また明日",
+   "romaji": "mata ashita",
    "en": "See you tomorrow!",
    "zh-TW": "明天見！",
    "id": "Sampai besok!",
@@ -3852,6 +4614,7 @@
   },
   {
    "ja": "またね",
+   "romaji": "mata ne",
    "en": "See you!",
    "zh-TW": "再見！",
    "id": "Sampai jumpa!",
@@ -3860,6 +4623,7 @@
   },
   {
    "ja": "ノシ",
+   "romaji": "noshi",
    "en": "Bye! (waves)",
    "zh-TW": "掰掰！（揮手）",
    "id": "Dadah! (melambai)",
@@ -3868,6 +4632,7 @@
   },
   {
    "ja": "ノ",
+   "romaji": "no",
    "en": "o/ (me!)",
    "zh-TW": "o/（我！）",
    "id": "o/ (aku!)",
@@ -3876,6 +4641,7 @@
   },
   {
    "ja": "抜けます",
+   "romaji": "nukemasu",
    "en": "I'll leave the party now.",
    "zh-TW": "我先退出隊伍了。",
    "id": "Aku keluar dari party dulu.",
@@ -3884,6 +4650,7 @@
   },
   {
    "ja": "離席します",
+   "romaji": "riseki shimasu",
    "en": "Going AFK for a moment.",
    "zh-TW": "暫離一下。",
    "id": "AFK sebentar ya.",
@@ -3892,6 +4659,7 @@
   },
   {
    "ja": "ちょっとトイレ",
+   "romaji": "chotto toire",
    "en": "Quick bathroom break.",
    "zh-TW": "去一下廁所。",
    "id": "Ke kamar mandi sebentar.",
@@ -3900,6 +4668,7 @@
   },
   {
    "ja": "回線落ちました",
+   "romaji": "kaisen ochimashita",
    "en": "I got disconnected.",
    "zh-TW": "我斷線了。",
    "id": "Koneksiku putus.",
@@ -3908,6 +4677,7 @@
   },
   {
    "ja": "回線落ちしました",
+   "romaji": "kaisen-ochi shimashita",
    "en": "I got disconnected.",
    "zh-TW": "我斷線了。",
    "id": "Koneksiku putus.",
@@ -3916,6 +4686,7 @@
   },
   {
    "ja": "次ラスト",
+   "romaji": "tsugi rasuto",
    "en": "The next attempt is the last one.",
    "zh-TW": "下一把是最後一把。",
    "id": "Percobaan berikutnya yang terakhir.",
@@ -3924,6 +4695,7 @@
   },
   {
    "ja": "次でラスト",
+   "romaji": "tsugi de rasuto",
    "en": "The next attempt is the last one.",
    "zh-TW": "下一把是最後一把。",
    "id": "Percobaan berikutnya yang terakhir.",
@@ -3932,6 +4704,7 @@
   },
   {
    "ja": "次ラストで",
+   "romaji": "tsugi rasuto de",
    "en": "The next attempt is the last one.",
    "zh-TW": "下一把是最後一把。",
    "id": "Percobaan berikutnya yang terakhir.",
@@ -3940,6 +4713,7 @@
   },
   {
    "ja": "次のラストです",
+   "romaji": "tsugi no rasuto desu",
    "en": "The next attempt is the last one.",
    "zh-TW": "下一把是最後一把。",
    "id": "Percobaan berikutnya yang terakhir.",
@@ -3948,6 +4722,7 @@
   },
   {
    "ja": "次ラストです",
+   "romaji": "tsugi rasuto desu",
    "en": "The next attempt is the last one.",
    "zh-TW": "下一把是最後一把。",
    "id": "Percobaan berikutnya yang terakhir.",
@@ -3956,6 +4731,7 @@
   },
   {
    "ja": "ラストです",
+   "romaji": "rasuto desu",
    "en": "This is the last attempt.",
    "zh-TW": "這是最後一把。",
    "id": "Ini percobaan terakhir.",
@@ -3964,6 +4740,7 @@
   },
   {
    "ja": "ラスト",
+   "romaji": "rasuto",
    "en": "Last one!",
    "zh-TW": "最後一把！",
    "id": "Terakhir!",
@@ -3972,6 +4749,7 @@
   },
   {
    "ja": "もう一回",
+   "romaji": "mō ikkai",
    "en": "One more time!",
    "zh-TW": "再來一次！",
    "id": "Sekali lagi!",
@@ -3980,6 +4758,7 @@
   },
   {
    "ja": "もう一度",
+   "romaji": "mō ichido",
    "en": "One more time!",
    "zh-TW": "再來一次！",
    "id": "Sekali lagi!",
@@ -3988,6 +4767,7 @@
   },
   {
    "ja": "ギブで",
+   "romaji": "gibu de",
    "en": "Let's vote to abandon.",
    "zh-TW": "我們投票放棄吧。",
    "id": "Ayo voting menyerah.",
@@ -3996,6 +4776,7 @@
   },
   {
    "ja": "ギブしましょう",
+   "romaji": "gibu shimashō",
    "en": "Let's vote to abandon.",
    "zh-TW": "我們投票放棄吧。",
    "id": "Ayo voting menyerah.",
@@ -4004,6 +4785,7 @@
   },
   {
    "ja": "ギブします",
+   "romaji": "gibu shimasu",
    "en": "I'll vote to abandon.",
    "zh-TW": "我投放棄。",
    "id": "Aku voting menyerah.",
@@ -4012,6 +4794,7 @@
   },
   {
    "ja": "解散で",
+   "romaji": "kaisan de",
    "en": "Let's disband the party.",
    "zh-TW": "解散隊伍吧。",
    "id": "Ayo bubarkan party.",
@@ -4020,6 +4803,7 @@
   },
   {
    "ja": "解散しましょう",
+   "romaji": "kaisan shimashō",
    "en": "Let's disband the party.",
    "zh-TW": "解散隊伍吧。",
    "id": "Ayo bubarkan party.",
@@ -4028,6 +4812,7 @@
   },
   {
    "ja": "解散します",
+   "romaji": "kaisan shimasu",
    "en": "Disbanding the party.",
    "zh-TW": "隊伍解散了。",
    "id": "Party dibubarkan.",
@@ -4036,6 +4821,7 @@
   },
   {
    "ja": "〇",
+   "romaji": "maru",
    "en": "Yes / ready.",
    "zh-TW": "好／準備好了。",
    "id": "Ya / siap.",
@@ -4044,6 +4830,7 @@
   },
   {
    "ja": "○",
+   "romaji": "maru",
    "en": "Yes / ready.",
    "zh-TW": "好／準備好了。",
    "id": "Ya / siap.",
@@ -4052,6 +4839,7 @@
   },
   {
    "ja": "◯",
+   "romaji": "maru",
    "en": "Yes / ready.",
    "zh-TW": "好／準備好了。",
    "id": "Ya / siap.",
@@ -4060,6 +4848,7 @@
   },
   {
    "ja": "マル",
+   "romaji": "maru",
    "en": "Ready.",
    "zh-TW": "準備好了。",
    "id": "Siap.",
@@ -4068,6 +4857,7 @@
   },
   {
    "ja": "マルです",
+   "romaji": "maru desu",
    "en": "Ready.",
    "zh-TW": "準備好了。",
    "id": "Siap.",
@@ -4076,6 +4866,7 @@
   },
   {
    "ja": "×",
+   "romaji": "batsu",
    "en": "No / not ready.",
    "zh-TW": "不行／還沒準備好。",
    "id": "Tidak / belum siap.",
@@ -4084,6 +4875,7 @@
   },
   {
    "ja": "✕",
+   "romaji": "batsu",
    "en": "No / not ready.",
    "zh-TW": "不行／還沒準備好。",
    "id": "Tidak / belum siap.",
@@ -4092,6 +4884,7 @@
   },
   {
    "ja": "バツ",
+   "romaji": "batsu",
    "en": "No.",
    "zh-TW": "不行。",
    "id": "Tidak.",
@@ -4100,6 +4893,7 @@
   },
   {
    "ja": "w",
+   "romaji": "wara",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4108,6 +4902,7 @@
   },
   {
    "ja": "草",
+   "romaji": "kusa",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4116,6 +4911,7 @@
   },
   {
    "ja": "草生える",
+   "romaji": "kusa haeru",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4124,6 +4920,7 @@
   },
   {
    "ja": "草生えた",
+   "romaji": "kusa haeta",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4132,6 +4929,7 @@
   },
   {
    "ja": "草はえる",
+   "romaji": "kusa haeru",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4140,6 +4938,7 @@
   },
   {
    "ja": "大草原",
+   "romaji": "daisōgen",
    "en": "LOL",
    "zh-TW": "哈哈哈哈",
    "id": "WKWKWK",
@@ -4148,6 +4947,7 @@
   },
   {
    "ja": "ワロタ",
+   "romaji": "warota",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4156,6 +4956,7 @@
   },
   {
    "ja": "おめでとう",
+   "romaji": "omedetō",
    "en": "Congrats!",
    "zh-TW": "恭喜！",
    "id": "Selamat!",
@@ -4164,6 +4965,7 @@
   },
   {
    "ja": "おめでとうございます",
+   "romaji": "omedetō gozaimasu",
    "en": "Congratulations!",
    "zh-TW": "恭喜恭喜！",
    "id": "Selamat ya!",
@@ -4172,6 +4974,7 @@
   },
   {
    "ja": "おめでとー",
+   "romaji": "omedetō",
    "en": "Congrats!",
    "zh-TW": "恭喜！",
    "id": "Selamat!",
@@ -4180,6 +4983,7 @@
   },
   {
    "ja": "おめ",
+   "romaji": "ome",
    "en": "Congrats!",
    "zh-TW": "恭喜！",
    "id": "Selamat!",
@@ -4188,6 +4992,7 @@
   },
   {
    "ja": "おめー",
+   "romaji": "omē",
    "en": "Congrats!",
    "zh-TW": "恭喜！",
    "id": "Selamat!",
@@ -4196,6 +5001,7 @@
   },
   {
    "ja": "おめおめ",
+   "romaji": "omeome",
    "en": "Congrats!",
    "zh-TW": "恭喜！",
    "id": "Selamat!",
@@ -4204,6 +5010,7 @@
   },
   {
    "ja": "やったー",
+   "romaji": "yattā",
    "en": "Yay!",
    "zh-TW": "耶！",
    "id": "Yeay!",
@@ -4212,6 +5019,7 @@
   },
   {
    "ja": "クリアおめでとう",
+   "romaji": "kuria omedetō",
    "en": "Congrats on the clear!",
    "zh-TW": "恭喜通關！",
    "id": "Selamat sudah tamat!",
@@ -4220,6 +5028,7 @@
   },
   {
    "ja": "クリアおめでとうございます",
+   "romaji": "kuria omedetō gozaimasu",
    "en": "Congratulations on the clear!",
    "zh-TW": "恭喜通關！",
    "id": "Selamat sudah tamat!",
@@ -4228,6 +5037,7 @@
   },
   {
    "ja": "がんばりましょう",
+   "romaji": "ganbarimashō",
    "en": "Let's do our best!",
    "zh-TW": "一起加油吧！",
    "id": "Ayo semangat!",
@@ -4236,6 +5046,7 @@
   },
   {
    "ja": "頑張りましょう",
+   "romaji": "ganbarimashō",
    "en": "Let's do our best!",
    "zh-TW": "一起加油吧！",
    "id": "Ayo semangat!",
@@ -4244,6 +5055,7 @@
   },
   {
    "ja": "がんばろう",
+   "romaji": "ganbarō",
    "en": "Let's do our best!",
    "zh-TW": "一起加油吧！",
    "id": "Ayo semangat!",
@@ -4252,6 +5064,7 @@
   },
   {
    "ja": "頑張ろう",
+   "romaji": "ganbarō",
    "en": "Let's do our best!",
    "zh-TW": "一起加油吧！",
    "id": "Ayo semangat!",
@@ -4260,6 +5073,7 @@
   },
   {
    "ja": "気楽にやりましょう",
+   "romaji": "kiraku ni yarimashō",
    "en": "Let's take it easy!",
    "zh-TW": "輕鬆打就好！",
    "id": "Santai saja!",
@@ -4268,6 +5082,7 @@
   },
   {
    "ja": "少々お待ちください",
+   "romaji": "shōshō omachi kudasai",
    "en": "One moment, please.",
    "zh-TW": "請稍等一下。",
    "id": "Tunggu sebentar ya.",
@@ -4276,6 +5091,7 @@
   },
   {
    "ja": "お待ちください",
+   "romaji": "omachi kudasai",
    "en": "Please wait.",
    "zh-TW": "請稍等。",
    "id": "Mohon tunggu.",
@@ -4284,6 +5100,7 @@
   },
   {
    "ja": "おまちを",
+   "romaji": "omachi o",
    "en": "One moment, please.",
    "zh-TW": "請稍等一下。",
    "id": "Tunggu sebentar ya.",
@@ -4292,6 +5109,7 @@
   },
   {
    "ja": "お先に失礼します",
+   "romaji": "osaki ni shitsurei shimasu",
    "en": "I'll head out first. Bye!",
    "zh-TW": "我先走了，掰掰！",
    "id": "Aku duluan ya, dadah!",
@@ -4300,6 +5118,7 @@
   },
   {
    "ja": "失礼します",
+   "romaji": "shitsurei shimasu",
    "en": "Excuse me.",
    "zh-TW": "打擾了。",
    "id": "Permisi.",
@@ -4308,6 +5127,7 @@
   },
   {
    "ja": "お邪魔します",
+   "romaji": "ojama shimasu",
    "en": "Hi, joining you!",
    "zh-TW": "打擾了，我加入囉！",
    "id": "Permisi, ikut gabung ya!",
@@ -4316,6 +5136,7 @@
   },
   {
    "ja": "お邪魔しました",
+   "romaji": "ojama shimashita",
    "en": "Thanks for having me!",
    "zh-TW": "打擾了，謝謝！",
    "id": "Makasih sudah diajak!",
@@ -4324,6 +5145,7 @@
   },
   {
    "ja": "草",
+   "romaji": "kusa",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
@@ -4332,11 +5154,170 @@
   },
   {
    "ja": "笑",
+   "romaji": "wara",
    "en": "lol",
    "zh-TW": "哈哈",
    "id": "wkwk",
    "next": "end",
    "src": "dataset"
+  },
+  {
+   "ja": "どまです",
+   "romaji": "doma desu",
+   "en": "Don't worry about it!",
+   "zh-TW": "別介意",
+   "id": "Santuy!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "こんばんは",
+   "romaji": "konbanwa",
+   "en": "Good evening!",
+   "zh-TW": "晚上好",
+   "id": "Malem",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おまたせしました",
+   "romaji": "omatase shimashita",
+   "en": "Sorry for the delay!",
+   "zh-TW": "抱歉耽擱了",
+   "id": "Maap udah nungguin!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "シルロ",
+   "romaji": "shiruro",
+   "en": "Seal Rock",
+   "zh-TW": "塵封秘岩",
+   "id": "Seal Rock",
+   "src": "curated"
+  },
+  {
+   "ja": "だめそう",
+   "romaji": "damesō",
+   "en": "Looks like it won't work",
+   "zh-TW": "看來行不通",
+   "id": "gabakal bisa ini",
+   "aliases": {
+    "en": [
+     "this doesn't work"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "軽減どこほしいとかありますか?",
+   "romaji": "keigen doko hoshii toka arimasu ka?",
+   "en": "Anywhere you'd like mitigation?",
+   "zh-TW": "有哪裡需要減傷嗎？",
+   "id": "mau ganti mitigasi?",
+   "aliases": {
+    "en": [
+     "want to change mitigation?"
+    ],
+    "id": [
+     "mau revisi mitigasi?"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ワイプしませんか?",
+   "romaji": "waipu shimasen ka?",
+   "en": "Shall we wipe?",
+   "zh-TW": "要不要團滅重來？",
+   "id": "gas bundir",
+   "aliases": {
+    "en": [
+     "should we wipe?"
+    ],
+    "id": [
+     "gas wipe",
+     "skuy wipe",
+     "yuk wipe"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "すみません まちがえました",
+   "romaji": "sumimasen machigaemashita",
+   "en": "Sorry, I made a mistake.",
+   "zh-TW": "抱歉，我搞錯了",
+   "id": "maap salah",
+   "aliases": {
+    "en": [
+     "sorry i made a mistake"
+    ],
+    "id": [
+     "maaf salah"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ごめんなさいー",
+   "romaji": "gomen'nasaī",
+   "en": "I'm sorry",
+   "zh-TW": "對不起！",
+   "id": "maaf",
+   "aliases": {
+    "en": [
+     "sorry about that",
+     "sorry"
+    ],
+    "id": [
+     "maap"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "蘇生ありがとうございます",
+   "romaji": "sosei arigatō gozaimasu",
+   "en": "Thank you for raising!",
+   "zh-TW": "謝謝復活！",
+   "id": "makasih resnya",
+   "aliases": {
+    "en": [
+     "thankyou for the res",
+     "thanks res!"
+    ],
+    "id": [
+     "resnya makasih!",
+     "ty res",
+     "makasi resnya"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "はーい",
+   "romaji": "hāi",
+   "en": "Yes!",
+   "zh-TW": "好",
+   "id": "Ya",
+   "aliases": {
+    "en": [
+     "yeah"
+    ],
+    "id": [
+     "hooh",
+     "yoi"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
   }
  ]
 }

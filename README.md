@@ -18,7 +18,7 @@ dudu的書 listens to the chat channels you choose and echoes a translation back
 - FFXIV Japanese glossary: when the text being translated is Japanese, raid callouts, Party Finder shorthand and JP chat slang (頭割り, 消化, 野良, クリ目, おつ, 草…) come out as the terms players use in your target language (English, Chinese or Indonesian) instead of Google's literal reading ("head split", "digestion", "stray"). Built from [`Data/ffxiv_jp_en_dataset.json`](Data/ffxiv_jp_en_dataset.json), toggleable in the settings.
 - Glossary collector (opt-in): Japanese chat lines players keep using are collected on your PC so you can review them and add your own glossary entries.
 - Source-language filter (English / Japanese / Traditional Chinese).
-- Tiny config window (`/ducfg`, `/duconfig`, or `/duduconfig`)
+- One app window (`/ducfg`, `/duconfig`, or `/duduconfig`) with its own title bar and a side rail of three pages (Settings, Review, Dictionary). It folds down to just the title bar, and it wears one flat, greyscale look. Built with [Glasswork](https://github.com/XeldarAlz/FFXIV-Glasswork).
 
 ---
 
@@ -26,7 +26,7 @@ dudu的書 listens to the chat channels you choose and echoes a translation back
 
 | Command | What it does |
 |---|---|
-| `/ducfg`, `/duconfig`, `/duduconfig` | Open the dudu的書 settings window. |
+| `/ducfg`, `/duconfig`, `/duduconfig` | Open or close the dudu的書 window. |
 | `/jp <message>` | Translate `<message>` into Japanese and send it on the currently active chat channel. |
 | `/zh <message>` | Translate `<message>` into Traditional Chinese and send it on the currently active chat channel. |
 
@@ -74,17 +74,35 @@ Dalamud will check the custom repo automatically on launch. To force a refresh, 
 
 ## Configuration
 
-- **UI language** : the language used for this configuration window (English, Bahasa Indonesia, 繁體中文).
-- **Enable translator** : toggle on/off for incoming-chat translation.
+Everything is on one **Settings** page (`/ducfg`), in three groups, with an icon on every row. The buttons under the title jump to a group. The on/off switch for incoming-chat translation is in the title bar.
+
+**Languages**
+- **UI language** : the language of this window (English, Bahasa Indonesia, 繁體中文), shown with its flag.
+- **Translate into** : your target language (English, Japanese, Traditional Chinese, Indonesian), shown with its flag.
+- **Translate messages written in** : one switch per language, with its flag. Lines already in your target language are skipped.
+- **Pronunciation** : **Show romaji** and **Show pinyin** append the reading to Japanese and Chinese translations.
+
+**Chat**
 - **Ignore my own messages** : skip messages you sent yourself.
-- **Show romaji in parentheses** : append romaji to Japanese translations.
-- **Show pinyin in parentheses** : append pinyin to Chinese translations.
-- **Use FFXIV glossary for Japanese** : on by default. Japanese messages, Party Finder descriptions and `/en` `/zh` input are run through the built-in FFXIV glossary before translation. Has no effect on any other source language.
-- **Collect Japanese lines to improve the glossary** : off by default. When on, short Japanese chat lines that get translated are saved locally (`glossary_candidates.json` in the plugin config folder; player names are not stored, nothing is uploaded). **Review collected lines** lists the ones several players have used: write how each should read in English / Chinese / Indonesian and add it to your own glossary (`user_glossary.json`), which takes priority over the built-in one. `/jp` also checks your glossary first: if your text is exactly the English / Chinese / Indonesian of one of your entries, its Japanese is used instead of Google. After that it tries the built-in FF14 phrases the same way (exact whole lines only), then Google. **Copy my glossary (JSON)** exports your entries in the built-in glossary's format so they can be shared and shipped to everyone.
-- **/jp and /zh auto-send the translation** : when on, the translated text is sent immediately on your active channel. When off, it's copied to your clipboard and previewed in an Echo line so you can paste with `Ctrl+V` and confirm before pressing Enter.
-- **Translate into** : your target language (English, Japanese, Traditional Chinese).
-- **Translate messages written in** : the source languages you want to be translated. Lines in your target language are skipped automatically.
-- **Channels** : which chat channels that plugin should translate.
+- **Translate emote messages**, **Print translations on the Echo channel**, **Add 'Translate' to the Party Finder right-click menu**.
+- **Channels** : which chat channels are translated, as checkboxes grouped into main channels, cross-world linkshells and linkshells, with **All** / **None**.
+
+**Glossary**
+- **Sources** : where translations come from besides Google, each with its own switch (all on by default):
+  - **Verified** : the FFXIV glossary that ships with the plugin, checked by hand. Japanese messages, Party Finder descriptions and `/en` `/zh` input go through it before translation, so jargon comes out as the words players use (頭割り → stack / 分攤 / berkumpul). `/jp` copies the Japanese of its common lines and terms when you type one exactly (`/jp Good night!` → おやすみなさい, `/jp Seal Rock` → シルロ, `/jp stack` → 頭割り).
+  - **Collected** : lines Japanese players really said, for `/jp` only. When what you type means the same as one of them ("good evening" → こんばんはー), `/jp` copies that line instead of Google's wording. About 80 common lines ship with the plugin; the ones you collect are added to them.
+  - **Personal** : your own entries, written or approved on the Review or Dictionary page and saved in `user_glossary.json`. Used like Verified.
+- **Reference priority** : the order the sources are tried in, by default Personal, then Verified, then Collected. Google Translate is always last. When Personal and Verified both have a line, the higher one's wording is used.
+- **Collect Japanese lines to improve the glossary** : off by default. When on, short Japanese chat lines that get translated are saved locally (`glossary_candidates.json` in the plugin config folder; player names are not stored, nothing is uploaded). The **Review** page lists them under **Collected**: write how one should read in English / Chinese / Indonesian and add it to **Personal**. Your Personal entries are saved in `user_glossary.json` in the same folder, in the Verified glossary's format, so they can be shared and shipped to everyone.
+
+Two pages sit next to Settings in the rail:
+
+- **Dictionary** : every line from Verified, Personal and Collected as small cards, for looking up how to say something without typing a command. Each card shows the Japanese and its English, Indonesian and Traditional Chinese wording, with the sources as tags and, for Verified lines, the romaji of the Japanese. Copy a wording with its button or select it by hand. A filter next to the search box shows one source at a time, and the search forgives typos and finds a line by any of its wordings. Click a wording to change it, or a blank one ("Add Indonesian") to fill it in: it's saved to Personal when you click away. **New entry** at the top adds your own line from any two of Japanese, English, Indonesian and Traditional Chinese (with Japanese, `/jp` and chat translation can use it too).
+- **Review** : the lines you collected and your Personal entries, with an editor for each.
+
+How the glossary is used:
+
+- **Parts of a line** : when no source knows your whole `/jp` line, the parts they do know are used and Google translates the rest: `/jp Paladin, can you stop?` → ナイトさん、やめてもらえますか？, `/jp Thanks for the party, see you!` → PTをありがとう、またね！.
 
 ---
 
