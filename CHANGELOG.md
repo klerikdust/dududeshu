@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.27.0
 
 - **A new window.** Settings and the glossary review are now one window with its own look instead of Dalamud's standard one. It has a plain title bar with the name and the on/off switch, plus a rail down the left side with three pages: Settings, Review and Dictionary. Drag the title bar to move the window. Double-click it, or press the arrow, to fold the window down to just the title bar, where the on/off switch still works.
 - **One quiet look.** The window is flat greys on a single layer: no colour, no frames, and plenty of room between things. There's nothing to set up. Text follows the font size you set in Dalamud.
