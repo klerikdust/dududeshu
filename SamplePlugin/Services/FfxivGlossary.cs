@@ -74,6 +74,12 @@ public sealed class FfxivGlossary
     private readonly Dictionary<string, string> abbreviations = new(StringComparer.Ordinal);
     private readonly Regex? abbreviation;
     private readonly Rendering laugh;
+    // Lines with slots, matched against JapaneseKey of a whole line or segment.
+    private readonly List<(GlossarySlots.Pattern Pattern, Rendering Text)> slotLines = new();
+    // Their other wordings and aliases, for /jp: matched against ReverseKey of a whole line or part.
+    private readonly List<(GlossarySlots.Pattern Pattern, string Japanese, string Lang)> slotWordings = new();
+
+    private static readonly Regex Spaces = new(@"\s+", RegexOptions.CultureInvariant);
 
     // Abbreviations that are also everyday English words. In a line typed all in
     // capitals ("WAIT 1 MIN") they are words, not jobs, so they stay as typed there.
@@ -88,8 +94,35 @@ public sealed class FfxivGlossary
 
     public int Count { get; }
 
-    private FfxivGlossary(IReadOnlyCollection<Entry> entries)
+    private FfxivGlossary(IReadOnlyCollection<Entry> all)
     {
+        // An entry with slots ("{role}空いてますか？") only ever matches a whole line, by
+        // its Japanese (see GlossarySlots); it is never a term or a wording looked up here.
+        var slotted = all.Where(HasSlots).ToList();
+        foreach (var entry in slotted)
+        {
+            Count++;
+            if (GlossarySlots.Agree(entry.Japanese, entry.Text.All.Select(p => p.Value)) &&
+                GlossarySlots.Compile(entry.Japanese, JapaneseKey) is { } pattern)
+                slotLines.Add((pattern, entry.Text));
+        }
+
+        // As for the other entries: renderings first, then aliases; the first listed wins.
+        void AddWording(Entry entry, string lang, string text)
+        {
+            if (GlossarySlots.Same(entry.Japanese, text) && GlossarySlots.Compile(text, ReverseKey) is { } pattern)
+                slotWordings.Add((pattern, entry.Japanese.Trim(), lang));
+        }
+        var usable = slotted.Where(e => GlossarySlots.Agree(e.Japanese, e.Text.All.Select(p => p.Value))).ToList();
+        foreach (var entry in usable)
+            foreach (var (lang, text) in entry.Text.All)
+                AddWording(entry, lang, text);
+        foreach (var entry in usable)
+            foreach (var (lang, aliases) in entry.Aliases)
+                foreach (var alias in aliases)
+                    AddWording(entry, lang, alias);
+
+        var entries = all.Where(e => !HasSlots(e)).ToList();
         var termsByKey = new Dictionary<char, List<Term>>();
         foreach (var entry in entries)
         {
@@ -162,6 +195,25 @@ public sealed class FfxivGlossary
             ? null
             : new Regex(@"(?<![\p{L}\p{N}])(?:" + string.Join("|", abbreviations.Keys.Select(Regex.Escape)) + @")(?![\p{L}\p{N}])",
                         RegexOptions.CultureInvariant);
+    }
+
+    private static bool HasSlots(Entry entry) =>
+        GlossarySlots.Has(entry.Japanese) || entry.Text.All.Any(p => GlossarySlots.Has(p.Value));
+
+    // Japanese the way a line with slots is matched: folded, and without spaces, so
+    // "D3 空いてますか" and 「Ｄ３空いてますか？」 both fit 「{role}空いてますか？」.
+    private static string JapaneseKey(string text) => Spaces.Replace(KeyOf(text), string.Empty);
+
+    // The line with slots that fits <paramref name="reduced"/> (already through
+    // JapaneseKey), with the values written into every language.
+    private Line? FillSlots(string reduced)
+    {
+        foreach (var (pattern, text) in slotLines)
+        {
+            if (pattern.Match(reduced) is { } values)
+                return new Line(text.Filled(values), true);
+        }
+        return null;
     }
 
     private void AddAliases(Entry entry)
@@ -243,10 +295,26 @@ public sealed class FfxivGlossary
     /// compares it, for /jp: phrases first, then terms. Whole lines only; a term
     /// inside a longer sentence is left to Google.
     /// </summary>
-    public (string Japanese, string Lang)? ToJapanese(string text) =>
-        ReverseKey(text) is { Length: > 0 } key && byRendering.TryGetValue(key, out var hit)
-            ? (hit.Japanese, hit.Lang)
-            : null;
+    public (string Japanese, string Lang)? ToJapanese(string text)
+    {
+        if (ReverseKey(text) is not { Length: > 0 } key)
+            return null;
+        if (byRendering.TryGetValue(key, out var hit))
+            return (hit.Japanese, hit.Lang);
+        return FillSlotWording(key);
+    }
+
+    // The Japanese of the first wording with slots that fits <paramref name="key"/>
+    // (already through ReverseKey), with the values written in.
+    private (string Japanese, string Lang)? FillSlotWording(string key)
+    {
+        foreach (var (pattern, japanese, lang) in slotWordings)
+        {
+            if (pattern.Match(key) is { } values)
+                return (GlossarySlots.Fill(japanese, values), lang);
+        }
+        return null;
+    }
 
     /// <summary>Whether <paramref name="japanese"/> is a job or class name (ナイト, 白魔, 鍛冶師).</summary>
     public bool IsJob(string japanese) => jobs.Contains(KeyOf(japanese));
@@ -268,11 +336,18 @@ public sealed class FfxivGlossary
             shouting && WordLikeAbbreviations.Contains(m.Value) ? m.Value : abbreviations[m.Value]);
     }
 
-    /// <summary>The entry whose wording is exactly <paramref name="text"/>, for a whole part of a /jp line.</summary>
-    public ReferenceHit? Lookup(string text) =>
-        ReverseKey(text) is { Length: > 0 } key && byRendering.TryGetValue(key, out var hit)
-            ? new ReferenceHit(hit.Japanese, hit.Lang, hit.IsTerm)
-            : null;
+    /// <summary>
+    /// The entry whose wording is exactly <paramref name="text"/>, or whose wording with slots
+    /// fits it, for a whole part of a /jp line.
+    /// </summary>
+    public ReferenceHit? Lookup(string text)
+    {
+        if (ReverseKey(text) is not { Length: > 0 } key)
+            return null;
+        if (byRendering.TryGetValue(key, out var hit))
+            return new ReferenceHit(hit.Japanese, hit.Lang, hit.IsTerm);
+        return FillSlotWording(key) is { } line ? new ReferenceHit(line.Japanese, line.Lang, false) : null;
+    }
 
     /// <summary>The term whose wording is exactly <paramref name="text"/>, for words inside a /jp line.</summary>
     public ReferenceHit? LookupTerm(string text) =>
@@ -452,20 +527,28 @@ public sealed class FfxivGlossary
         count = 0;
         needsTranslation = false;
 
-        var start = 0;
-        for (var i = 0; i <= folded.Length; i++)
+        // A line with slots is tried whole first, so a space ("D3 空いてますか") doesn't split it.
+        if (slotLines.Count > 0 && FillSlots(JapaneseKey(folded)) is { } whole)
         {
-            if (i < folded.Length && !IsSegmentBreak(folded[i]))
-                continue;
+            parts.Add((whole, false));
+        }
+        else
+        {
+            var start = 0;
+            for (var i = 0; i <= folded.Length; i++)
+            {
+                if (i < folded.Length && !IsSegmentBreak(folded[i]))
+                    continue;
 
-            var segment = folded[start..i].Trim();
-            start = i + 1;
-            if (segment.Length == 0)
-                continue;
+                var segment = folded[start..i].Trim();
+                start = i + 1;
+                if (segment.Length == 0)
+                    continue;
 
-            if (GlossLine(segment) is not { } part)
-                return null;
-            parts.Add(part);
+                if (GlossLine(segment) is not { } part)
+                    return null;
+                parts.Add(part);
+            }
         }
 
         count = parts.Count;
@@ -486,7 +569,7 @@ public sealed class FfxivGlossary
 
     private (Line Line, bool Laugh)? GlossLine(string segment)
     {
-        if (lines.TryGetValue(segment, out var line))
+        if (Known(segment) is { } line)
             return (line, false);
 
         // A laugh tacked onto a known line (おつw, 了解笑) stays a laugh.
@@ -495,8 +578,14 @@ public sealed class FfxivGlossary
             return null;
         if (core.Length == 0)
             return (new Line(laugh, true), false);
-        return lines.TryGetValue(core, out line) ? (line, true) : null;
+        return Known(core) is { } known ? (known, true) : null;
     }
+
+    // An entry for the segment as written, else a line with slots that fits it.
+    private Line? Known(string segment) =>
+        lines.TryGetValue(segment, out var line) ? line
+        : slotLines.Count > 0 ? FillSlots(JapaneseKey(segment))
+        : null;
 
     private string Join(IReadOnlyList<(Line Line, bool Laugh)> parts, string lang)
     {
@@ -727,6 +816,10 @@ public sealed class FfxivGlossary
         public IEnumerable<KeyValuePair<string, string>> All => byLanguage;
 
         public string For(string lang) => byLanguage.TryGetValue(lang, out var text) ? text : byLanguage[English];
+
+        /// <summary>This rendering with its slots filled in (see <see cref="GlossarySlots"/>).</summary>
+        public Rendering Filled(IReadOnlyDictionary<string, string> values) =>
+            new(byLanguage.ToDictionary(p => p.Key, p => GlossarySlots.Fill(p.Value, values), StringComparer.OrdinalIgnoreCase));
 
         /// <summary>This rendering, with any language it lacks taken from <paramref name="fallback"/>.</summary>
         public Rendering Over(Rendering fallback)

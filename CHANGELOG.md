@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Personal entries with a blank to fill in.** Write a role or a number as `{role}` or `{lap}` in an entry, and one entry covers every value: with `is {role} available?` = `{role}空いてますか？`, `/jp is D3 available?` gives D3空いてますか？ and `/jp is ST available?` gives ST空いてますか？, and a Japanese player's `H1空いてますか` reads "is H1 available?". `{role}` takes MT, ST, H1, H2 and D1 to D4, in any case and in full-width; any other name takes a number (`{lap}周` = `{lap} times`). Nothing else fills a blank, so "is the boss available?" still goes to Google. Every language of the entry needs the same blanks, or the entry isn't used.
+- **More everyday lines, for everyone.** About 85 lines Japanese players say in duties are now in the Verified glossary, in English, Chinese and Indonesian: こんにちは, いってらっしゃい (and いてら), おかです, いきます, どちらでも, 指揮ありがとうございました, お集まりいただきありがとうございます, 羽おめです, plus the long-vowel and casual spellings of lines it already knew (こんばんわー, お疲れ様でしたー, よろしくお願いしまーす, ありがとうございましたー…). They're read straight into your language, and `/jp` finds them from wordings like `take care`, `either is fine` or `thank you for leading`. The role and lap blanks work for everyone too: `/jp is D3 available?`, `/jp I'd like the H2 spot`, `/jp 3 runs`. `FFA` now finds フリロ.
+- `/jp` no longer doubles a question or exclamation mark after a known line: `/jp Anyone else? thanks!` gives 他いませんか？ありがとう！, not 他いませんか？？.
+
 ## 0.1.27.0
 
 - **A new window.** Settings and the glossary review are now one window with its own look instead of Dalamud's standard one. It has a plain title bar with the name and the on/off switch, plus a rail down the left side with three pages: Settings, Review and Dictionary. Drag the title bar to move the window. Double-click it, or press the arrow, to fold the window down to just the title bar, where the on/off switch still works.

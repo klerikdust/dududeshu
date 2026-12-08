@@ -2335,6 +2335,14 @@
    "en": "free loot",
    "zh-TW": "自由擲骰",
    "id": "bebas roll",
+   "aliases": {
+    "en": [
+     "FFA"
+    ],
+    "id": [
+     "FFA"
+    ]
+   },
    "src": "dataset"
   },
   {
@@ -3812,6 +3820,60 @@
    "src": "curated"
   },
   {
+   "ja": "よろしくおねがいしますー",
+   "romaji": "yoroshiku onegaishimasū",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "よろしくお願いしますー",
+   "romaji": "yoroshiku onegaishimasū",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "宜しくお願いします",
+   "romaji": "yoroshiku onegaishimasu",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "よろしくお願いしまーす",
+   "romaji": "yoroshiku onegaishimāsu",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "よろしくお願いしまっす",
+   "romaji": "yoroshiku onegaishimassu",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "よろしくですー",
+   "romaji": "yoroshiku desū",
+   "en": "Hello, let's do our best!",
+   "zh-TW": "你好，請多指教，一起加油！",
+   "id": "Halo, mohon kerja samanya ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "初見です",
    "romaji": "shoken desu",
    "en": "It's my first time here.",
@@ -3850,6 +3912,24 @@
   {
    "ja": "おつかれでした",
    "romaji": "otsukare deshita",
+   "en": "Good work, thank you!",
+   "zh-TW": "辛苦了，謝謝！",
+   "id": "Kerja bagus, terima kasih!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おつかれさまでしたー",
+   "romaji": "otsukaresama deshitā",
+   "en": "Good work, thank you!",
+   "zh-TW": "辛苦了，謝謝！",
+   "id": "Kerja bagus, terima kasih!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "お疲れ様でしたー",
+   "romaji": "otsukaresama deshitā",
    "en": "Good work, thank you!",
    "zh-TW": "辛苦了，謝謝！",
    "id": "Kerja bagus, terima kasih!",
@@ -4010,6 +4090,24 @@
    "src": "dataset"
   },
   {
+   "ja": "ありがとうございましたー",
+   "romaji": "arigatō gozaimashitā",
+   "en": "Thank you very much!",
+   "zh-TW": "非常感謝！",
+   "id": "Terima kasih banyak!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ありがとうございましたっ",
+   "romaji": "arigatō gozaimashita",
+   "en": "Thank you very much!",
+   "zh-TW": "非常感謝！",
+   "id": "Terima kasih banyak!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "ありがとうございます",
    "romaji": "arigatō gozaimasu",
    "en": "Thank you!",
@@ -4017,6 +4115,24 @@
    "id": "Terima kasih!",
    "mode": "phrase",
    "src": "dataset"
+  },
+  {
+   "ja": "ありがとうございますー",
+   "romaji": "arigatō gozaimasū",
+   "en": "Thank you!",
+   "zh-TW": "謝謝！",
+   "id": "Terima kasih!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ありがとうです",
+   "romaji": "arigatō desu",
+   "en": "Thank you!",
+   "zh-TW": "謝謝！",
+   "id": "Terima kasih!",
+   "mode": "phrase",
+   "src": "curated"
   },
   {
    "ja": "ありがとう",
@@ -4109,6 +4225,24 @@
    "src": "dataset"
   },
   {
+   "ja": "ありがとでした",
+   "romaji": "arigato deshita",
+   "en": "Thanks!",
+   "zh-TW": "謝啦！",
+   "id": "Makasih!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ありがとう;;",
+   "romaji": "arigatō",
+   "en": "Thanks!",
+   "zh-TW": "謝啦！",
+   "id": "Makasih!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "PTありがとうございました",
    "romaji": "PT arigatō gozaimashita",
    "en": "Thanks for grouping with me!",
@@ -4161,6 +4295,15 @@
    "id": "Maaf ya!",
    "mode": "phrase",
    "src": "dataset"
+  },
+  {
+   "ja": "ごめんなさい;;",
+   "romaji": "gomen nasai",
+   "en": "I'm sorry!",
+   "zh-TW": "對不起！",
+   "id": "Maaf ya!",
+   "mode": "phrase",
+   "src": "curated"
   },
   {
    "ja": "ごめん",
@@ -4237,6 +4380,15 @@
   {
    "ja": "ミスしました",
    "romaji": "misu shimashita",
+   "en": "My bad!",
+   "zh-TW": "我的錯！",
+   "id": "Salahku!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ミス",
+   "romaji": "misu",
    "en": "My bad!",
    "zh-TW": "我的錯！",
    "id": "Salahku!",
@@ -4397,6 +4549,15 @@
    "src": "curated"
   },
   {
+   "ja": "りょうかいです",
+   "romaji": "ryōkai desu",
+   "en": "Got it.",
+   "zh-TW": "了解。",
+   "id": "Oke, siap.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "おけ",
    "romaji": "oke",
    "en": "OK!",
@@ -4435,6 +4596,15 @@
   {
    "ja": "おーけー",
    "romaji": "ōkē",
+   "en": "OK!",
+   "zh-TW": "好喔！",
+   "id": "Oke!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おkです",
+   "romaji": "oke desu",
    "en": "OK!",
    "zh-TW": "好喔！",
    "id": "Oke!",
@@ -4523,6 +4693,15 @@
    "src": "curated"
   },
   {
+   "ja": "もどりましたー",
+   "romaji": "modorimashitā",
+   "en": "I'm back.",
+   "zh-TW": "我回來了。",
+   "id": "Aku sudah kembali.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "おかえり",
    "romaji": "okaeri",
    "en": "Welcome back!",
@@ -4543,6 +4722,24 @@
   {
    "ja": "おかえりー",
    "romaji": "okaerī",
+   "en": "Welcome back!",
+   "zh-TW": "歡迎回來！",
+   "id": "Selamat datang kembali!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おかえりです",
+   "romaji": "okaeri desu",
+   "en": "Welcome back!",
+   "zh-TW": "歡迎回來！",
+   "id": "Selamat datang kembali!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おかです",
+   "romaji": "oka desu",
    "en": "Welcome back!",
    "zh-TW": "歡迎回來！",
    "id": "Selamat datang kembali!",
@@ -4665,6 +4862,15 @@
    "id": "Ke kamar mandi sebentar.",
    "mode": "phrase",
    "src": "dataset"
+  },
+  {
+   "ja": "お手洗い行ってきます",
+   "romaji": "otearai ittekimasu",
+   "en": "Quick bathroom break.",
+   "zh-TW": "去一下廁所。",
+   "id": "Ke kamar mandi sebentar.",
+   "mode": "phrase",
+   "src": "curated"
   },
   {
    "ja": "回線落ちました",
@@ -4813,6 +5019,15 @@
   {
    "ja": "解散します",
    "romaji": "kaisan shimasu",
+   "en": "Disbanding the party.",
+   "zh-TW": "隊伍解散了。",
+   "id": "Party dibubarkan.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "では解散します",
+   "romaji": "dewa kaisan shimasu",
    "en": "Disbanding the party.",
    "zh-TW": "隊伍解散了。",
    "id": "Party dibubarkan.",
@@ -5009,6 +5224,15 @@
    "src": "curated"
   },
   {
+   "ja": "おめです",
+   "romaji": "ome desu",
+   "en": "Congrats!",
+   "zh-TW": "恭喜！",
+   "id": "Selamat!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "やったー",
    "romaji": "yattā",
    "en": "Yay!",
@@ -5167,6 +5391,44 @@
    "en": "Don't worry about it!",
    "zh-TW": "別介意",
    "id": "Santuy!",
+   "aliases": {
+    "en": [
+     "don't worry",
+     "don't worry about that"
+    ],
+    "id": [
+     "gpp",
+     "gapapa",
+     "gapapa kok"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "どまどま",
+   "romaji": "domadoma",
+   "en": "Don't worry about it!",
+   "zh-TW": "別介意",
+   "id": "Santuy!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "どまー",
+   "romaji": "domā",
+   "en": "Don't worry about it!",
+   "zh-TW": "別介意",
+   "id": "Santuy!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "どまいです",
+   "romaji": "domai desu",
+   "en": "Don't worry about it!",
+   "zh-TW": "別介意",
+   "id": "Santuy!",
    "mode": "phrase",
    "src": "curated"
   },
@@ -5180,7 +5442,52 @@
    "src": "curated"
   },
   {
+   "ja": "こんばんはー",
+   "romaji": "konbanwā",
+   "en": "Good evening!",
+   "zh-TW": "晚上好",
+   "id": "Malem",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "こんばんわ",
+   "romaji": "konbanwa",
+   "en": "Good evening!",
+   "zh-TW": "晚上好",
+   "id": "Malem",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "こんばんわー",
+   "romaji": "konbanwā",
+   "en": "Good evening!",
+   "zh-TW": "晚上好",
+   "id": "Malem",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "こんばんわあ",
+   "romaji": "konbanwaa",
+   "en": "Good evening!",
+   "zh-TW": "晚上好",
+   "id": "Malem",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
    "ja": "おまたせしました",
+   "romaji": "omatase shimashita",
+   "en": "Sorry for the delay!",
+   "zh-TW": "抱歉耽擱了",
+   "id": "Maap udah nungguin!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "お待たせしました",
    "romaji": "omatase shimashita",
    "en": "Sorry for the delay!",
    "zh-TW": "抱歉耽擱了",
@@ -5230,11 +5537,12 @@
   {
    "ja": "ワイプしませんか?",
    "romaji": "waipu shimasen ka?",
-   "en": "Shall we wipe?",
+   "en": "Would you like to wipe it?",
    "zh-TW": "要不要團滅重來？",
    "id": "gas bundir",
    "aliases": {
     "en": [
+     "shall we wipe?",
      "should we wipe?"
     ],
     "id": [
@@ -5316,6 +5624,491 @@
      "yoi"
     ]
    },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "〆ますね",
+   "romaji": "shimemasu ne",
+   "en": "I will close it",
+   "zh-TW": "我要截止招募囉。",
+   "id": "aku kunci slotnya",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "はじまってる",
+   "romaji": "hajimatteru",
+   "en": "It already started",
+   "zh-TW": "已經開始了。",
+   "id": "udah mulai",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "むずかしい",
+   "romaji": "muzukashii",
+   "en": "It's so difficult",
+   "zh-TW": "好難喔。",
+   "id": "susah banget",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "まちがえました",
+   "romaji": "machigaemashita",
+   "en": "My mistake",
+   "zh-TW": "我搞錯了。",
+   "id": "maap salahku",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "他いませんか？",
+   "romaji": "hoka imasen ka?",
+   "en": "Anyone else?",
+   "zh-TW": "還有其他人嗎？",
+   "id": "ada yg mau lagi?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "えええ？",
+   "romaji": "eee?",
+   "en": "ehhh?",
+   "zh-TW": "欸欸欸？",
+   "id": "eh?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "{role}空いてますか？",
+   "romaji": "{role} aitemasu ka?",
+   "en": "is {role} available?",
+   "zh-TW": "{role}還有位置嗎？",
+   "id": "slot {role} ada kah?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "左とり抜け",
+   "romaji": "hidari tori nuke",
+   "en": "L>R",
+   "zh-TW": "先左後右",
+   "id": "L>R",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "{lap}周",
+   "romaji": "{lap} shū",
+   "en": "{lap} times",
+   "zh-TW": "{lap}輪",
+   "id": "{lap} kali",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "{role}希望です",
+   "romaji": "{role} kibō desu",
+   "en": "I'd like the {role} spot",
+   "zh-TW": "想要{role}的位置",
+   "id": "mau spot {role}",
+   "aliases": {
+    "en": [
+     "i'm locking {role} spot"
+    ],
+    "id": [
+     "kunci spot {role}"
+    ]
+   },
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "あるある",
+   "romaji": "aruaru",
+   "en": "relatable",
+   "zh-TW": "超有同感。",
+   "id": "bisa dimengerti",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "お集まりいただきありがとうございます",
+   "romaji": "oatsumari itadaki arigatō gozaimasu",
+   "en": "Thank you for joining us!",
+   "zh-TW": "謝謝大家來參加！",
+   "id": "Makasih sudah datang!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "お集まりいただきありがとです",
+   "romaji": "oatsumari itadaki arigato desu",
+   "en": "Thank you for joining us!",
+   "zh-TW": "謝謝大家來參加！",
+   "id": "Makasih sudah datang!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いってらっしゃい",
+   "romaji": "itterasshai",
+   "en": "Take care!",
+   "zh-TW": "慢走～",
+   "id": "Hati-hati ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いてらです",
+   "romaji": "itera desu",
+   "en": "Take care!",
+   "zh-TW": "慢走～",
+   "id": "Hati-hati ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いてら",
+   "romaji": "itera",
+   "en": "Take care!",
+   "zh-TW": "慢走～",
+   "id": "Hati-hati ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "うん",
+   "romaji": "un",
+   "en": "Yeah.",
+   "zh-TW": "嗯。",
+   "id": "Iya.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "うんうん",
+   "romaji": "un'un",
+   "en": "Yeah, yeah.",
+   "zh-TW": "嗯嗯。",
+   "id": "Iya, iya.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "あら",
+   "romaji": "ara",
+   "en": "Oh my!",
+   "zh-TW": "哎呀！",
+   "id": "Waduh!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "あらら",
+   "romaji": "arara",
+   "en": "Oh my!",
+   "zh-TW": "哎呀！",
+   "id": "Waduh!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いきます",
+   "romaji": "ikimasu",
+   "en": "Let's go!",
+   "zh-TW": "出發！",
+   "id": "Ayo jalan!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ではいきます",
+   "romaji": "dewa ikimasu",
+   "en": "Let's go!",
+   "zh-TW": "出發！",
+   "id": "Ayo jalan!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いきまーす",
+   "romaji": "ikimāsu",
+   "en": "Let's go!",
+   "zh-TW": "出發！",
+   "id": "Ayo jalan!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いくか",
+   "romaji": "iku ka",
+   "en": "Shall we go?",
+   "zh-TW": "要走了嗎？",
+   "id": "Jalan?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "どんどんいきます",
+   "romaji": "dondon ikimasu",
+   "en": "I'll keep going!",
+   "zh-TW": "我會一直往前推！",
+   "id": "Aku lanjut terus ya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "かなしみ",
+   "romaji": "kanashimi",
+   "en": "Sorrow...",
+   "zh-TW": "好難過…",
+   "id": "Sedih…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "こんにちは",
+   "romaji": "konnichiwa",
+   "en": "Hello!",
+   "zh-TW": "你好！",
+   "id": "Halo!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "指揮ありがとうございました",
+   "romaji": "shiki arigatō gozaimashita",
+   "en": "Thank you for leading!",
+   "zh-TW": "謝謝指揮！",
+   "id": "Makasih sudah mimpin!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "どちらでも",
+   "romaji": "dochira demo",
+   "en": "Either is fine.",
+   "zh-TW": "都可以。",
+   "id": "Terserah.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "カッコイイ",
+   "romaji": "kakkoii",
+   "en": "So cool!",
+   "zh-TW": "好帥！",
+   "id": "Keren!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ひぇ",
+   "romaji": "hye",
+   "en": "Yikes!",
+   "zh-TW": "好可怕！",
+   "id": "Ngeri!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ヒェ",
+   "romaji": "hye",
+   "en": "Yikes!",
+   "zh-TW": "好可怕！",
+   "id": "Ngeri!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ヒエ",
+   "romaji": "hie",
+   "en": "Yikes!",
+   "zh-TW": "好可怕！",
+   "id": "Ngeri!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "まじすか",
+   "romaji": "maji su ka",
+   "en": "Are you serious?",
+   "zh-TW": "真的假的？",
+   "id": "Serius?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "マジカーーー",
+   "romaji": "majikā",
+   "en": "Are you serious?",
+   "zh-TW": "真的假的？",
+   "id": "Serius?",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ですです",
+   "romaji": "desu desu",
+   "en": "Yes, exactly.",
+   "zh-TW": "對對。",
+   "id": "Iya, bener.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "そそ",
+   "romaji": "soso",
+   "en": "Yes, exactly.",
+   "zh-TW": "對對。",
+   "id": "Iya, bener.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "ですね",
+   "romaji": "desu ne",
+   "en": "Indeed.",
+   "zh-TW": "是啊。",
+   "id": "Iya ya.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "やばめ",
+   "romaji": "yabame",
+   "en": "Looks bad...",
+   "zh-TW": "有點不妙…",
+   "id": "Agak gawat nih…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "グヌヌ",
+   "romaji": "gununu",
+   "en": "Grr...",
+   "zh-TW": "可惡…",
+   "id": "Grr…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いや",
+   "romaji": "iya",
+   "en": "Nah.",
+   "zh-TW": "不是啦。",
+   "id": "Nggak.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "勝ったな",
+   "romaji": "katta na",
+   "en": "We've got this.",
+   "zh-TW": "贏定了。",
+   "id": "Menang nih.",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "長い間お待ちいただきありがとう",
+   "romaji": "nagai aida omachi itadaki arigatō",
+   "en": "Thank you for waiting so long!",
+   "zh-TW": "謝謝大家等這麼久！",
+   "id": "Makasih sudah nunggu lama!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "あー",
+   "romaji": "ā",
+   "en": "Ah...",
+   "zh-TW": "啊…",
+   "id": "Ah…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おお",
+   "romaji": "ō",
+   "en": "Ooh!",
+   "zh-TW": "喔喔！",
+   "id": "Wah!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "おー",
+   "romaji": "ō",
+   "en": "Ooh!",
+   "zh-TW": "喔喔！",
+   "id": "Wah!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "いたすぎる",
+   "romaji": "itasugiru",
+   "en": "That hurts so much.",
+   "zh-TW": "好痛…",
+   "id": "Sakit banget…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "むりや",
+   "romaji": "muri ya",
+   "en": "It's impossible...",
+   "zh-TW": "不可能啦…",
+   "id": "Mustahil…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "むねん・・・",
+   "romaji": "munen",
+   "en": "Alas...",
+   "zh-TW": "可惜…",
+   "id": "Sayang sekali…",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "がんばれー",
+   "romaji": "ganbarē",
+   "en": "Good luck!",
+   "zh-TW": "加油～",
+   "id": "Semangat!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "すごい",
+   "romaji": "sugoi",
+   "en": "Amazing!",
+   "zh-TW": "好厲害！",
+   "id": "Hebat!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "羽おめです",
+   "romaji": "hane ome desu",
+   "en": "Congrats on the wings!",
+   "zh-TW": "恭喜拿到翅膀！",
+   "id": "Selamat dapat sayapnya!",
+   "mode": "phrase",
+   "src": "curated"
+  },
+  {
+   "ja": "2周目行きます",
+   "romaji": "nishūme ikimasu",
+   "en": "Going for a second run!",
+   "zh-TW": "第二輪走起！",
+   "id": "Lanjut putaran kedua!",
    "mode": "phrase",
    "src": "curated"
   }

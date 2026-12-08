@@ -140,7 +140,7 @@ public static class ReferenceSpans
             if (i % 2 == 1)
             {
                 if (afterLine)
-                    output.Append(Punctuate(part));
+                    output.Append(Unrepeated(output, Punctuate(part)));
                 else
                     pendingBreak = part;
                 continue;
@@ -342,6 +342,13 @@ public static class ReferenceSpans
 
         return sb.ToString().Replace(" ", string.Empty);
     }
+
+    /// <summary>
+    /// The marks typed after a whole-line entry, less the one the entry already ends with:
+    /// 他いませんか？ followed by "?" stays 他いませんか？, not 他いませんか？？ ("?!" still adds ！).
+    /// </summary>
+    private static string Unrepeated(StringBuilder output, string marks) =>
+        output.Length > 0 && marks.Length > 0 && Punctuate(output[^1].ToString()) == marks[..1] ? marks[1..] : marks;
 
     private static bool IsPunctuation(char c) => char.IsPunctuation(c) || c is '〜' or '~';
 

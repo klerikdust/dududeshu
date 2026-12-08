@@ -40,6 +40,8 @@ public sealed class UserGlossary
     private Dictionary<string, (string Japanese, string Lang, bool IsTerm)> toJapanese = new(StringComparer.Ordinal);
     // The same, for the entries that are terms only: what /jp may swap inside a sentence.
     private Dictionary<string, (string Japanese, string Lang, bool IsTerm)> termsToJapanese = new(StringComparer.Ordinal);
+    // Wordings with slots ("is {role} available?"), matched as whole lines only.
+    private List<(GlossarySlots.Pattern Pattern, string Japanese, string Lang)> slotted = new();
     private DateTime loadedWriteTime;
 
     public UserGlossary(string configDirectory)
@@ -76,11 +78,13 @@ public sealed class UserGlossary
     {
         lock (gate)
         {
-            if (toJapanese.Count == 0 || string.IsNullOrWhiteSpace(text))
+            if ((toJapanese.Count == 0 && slotted.Count == 0) || string.IsNullOrWhiteSpace(text))
                 return null;
 
             if (toJapanese.TryGetValue(FfxivGlossary.ReverseKey(text), out var whole))
                 return (whole.Japanese, whole.Lang);
+            if (FillSlots(text) is { } filled)
+                return filled;
 
             var sb = new StringBuilder();
             string? lang = null;
@@ -95,18 +99,52 @@ public sealed class UserGlossary
                 }
                 if (string.IsNullOrWhiteSpace(part))
                     continue;
-                if (!toJapanese.TryGetValue(FfxivGlossary.ReverseKey(part), out var hit))
+                if (toJapanese.TryGetValue(FfxivGlossary.ReverseKey(part), out var hit))
+                {
+                    sb.Append(hit.Japanese);
+                    lang ??= hit.Lang;
+                }
+                else if (FillSlots(part) is { } line)
+                {
+                    sb.Append(line.Japanese);
+                    lang ??= line.Lang;
+                }
+                else
+                {
                     return null;
-                sb.Append(hit.Japanese);
-                lang ??= hit.Lang;
+                }
             }
 
             return lang == null ? null : (sb.ToString(), lang);
         }
     }
 
-    /// <summary>The entry whose wording is exactly <paramref name="text"/>, for a whole part of a /jp line.</summary>
-    public ReferenceHit? Lookup(string text) => Find(toJapanese, text);
+    /// <summary>
+    /// The entry whose wording is exactly <paramref name="text"/>, or whose wording with
+    /// slots fits it, for a whole part of a /jp line.
+    /// </summary>
+    public ReferenceHit? Lookup(string text)
+    {
+        if (Find(toJapanese, text) is { } hit)
+            return hit;
+        lock (gate)
+            return FillSlots(text) is { } line ? new ReferenceHit(line.Japanese, line.Lang, false) : null;
+    }
+
+    // The Japanese of the first wording with slots that fits text, its values written in.
+    // Callers hold the lock.
+    private (string Japanese, string Lang)? FillSlots(string text)
+    {
+        if (slotted.Count == 0)
+            return null;
+        var key = FfxivGlossary.ReverseKey(text);
+        foreach (var (pattern, japanese, lang) in slotted)
+        {
+            if (pattern.Match(key) is { } values)
+                return (GlossarySlots.Fill(japanese, values), lang);
+        }
+        return null;
+    }
 
     /// <summary>The term entry whose wording is exactly <paramref name="text"/>, for words inside a /jp line.</summary>
     public ReferenceHit? LookupTerm(string text) => Find(termsToJapanese, text);
@@ -232,8 +270,63 @@ public sealed class UserGlossary
     // and any entry's own rendering wins over another entry's alias.
     private void Indexed()
     {
-        toJapanese = Index(entries);
-        termsToJapanese = Index(entries.Where(e => !e.IsPhrase));
+        var plain = entries.Where(e => !HasSlots(e)).ToList();
+        toJapanese = Index(plain);
+        termsToJapanese = Index(plain.Where(e => !e.IsPhrase));
+        slotted = SlotIndex(entries.Where(HasSlots).ToList());
+    }
+
+    private static bool HasSlots(UserGlossaryEntry entry) =>
+        GlossarySlots.Has(entry.Japanese) || GlossarySlots.Has(entry.English) ||
+        GlossarySlots.Has(entry.Chinese) || GlossarySlots.Has(entry.Indonesian);
+
+    // The wordings of entries with slots. As in Index, a later entry wins and any
+    // entry's own wording comes before another entry's alias. An entry whose
+    // wordings don't share the same slots is left out: a slot can't be filled
+    // from a wording that doesn't have it.
+    private static List<(GlossarySlots.Pattern, string, string)> SlotIndex(IReadOnlyList<UserGlossaryEntry> source)
+    {
+        var usable = new List<UserGlossaryEntry>();
+        foreach (var entry in source.Reverse())
+        {
+            if (GlossarySlots.Agree(entry.Japanese, [entry.English, entry.Chinese, entry.Indonesian]))
+                usable.Add(entry);
+            else
+                Warn($"[dudu的書] Personal entry '{entry.Japanese ?? entry.English}' is not used: " +
+                     "its Japanese needs {slots}, and every other wording the same ones.");
+        }
+
+        var list = new List<(GlossarySlots.Pattern, string, string)>();
+        void Add(UserGlossaryEntry entry, string? text, string lang)
+        {
+            if (!string.IsNullOrWhiteSpace(text) && GlossarySlots.Same(entry.Japanese, text) &&
+                GlossarySlots.Compile(text, FfxivGlossary.ReverseKey) is { } pattern)
+                list.Add((pattern, entry.Japanese!.Trim(), lang));
+        }
+
+        foreach (var entry in usable)
+        {
+            Add(entry, entry.English, "en");
+            Add(entry, entry.Chinese, "zh-TW");
+            Add(entry, entry.Indonesian, "id");
+        }
+        foreach (var entry in usable)
+            foreach (var (lang, aliases) in entry.Aliases ?? new())
+                foreach (var alias in aliases)
+                    Add(entry, alias, lang);
+        return list;
+    }
+
+    private static void Warn(string message)
+    {
+        try
+        {
+            Plugin.Log?.Warning(message);
+        }
+        catch
+        {
+            // Plugin services are unavailable in standalone build/test contexts.
+        }
     }
 
     private static Dictionary<string, (string, string, bool)> Index(IEnumerable<UserGlossaryEntry> source)
