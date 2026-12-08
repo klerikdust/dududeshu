@@ -103,6 +103,7 @@ Two pages sit next to Settings in the rail:
 How the glossary is used:
 
 - **Parts of a line** : when no source knows your whole `/jp` line, the parts they do know are used and Google translates the rest: `/jp Paladin, can you stop?` → ナイトさん、やめてもらえますか？, `/jp Thanks for the party, see you!` → PTをありがとう、またね！.
+- **Blanks in an entry** : write `{role}` or `{lap}` in an entry and one entry covers every value. With `is {role} available?` = `{role}空いてますか？`, `/jp is D3 available?` → D3空いてますか？, and an incoming `H1空いてますか` reads "is H1 available?". `{role}` takes MT, ST, H1, H2 and D1–D4; any other name takes a number (`{lap}周` = `{lap} times`). Nothing else fills a blank, so other lines are left to Google.
 
 ---
 
